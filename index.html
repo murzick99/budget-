@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Мій бюджет</title>
+<meta name="claude:search" content="Особистий бюджет з кількома сальдо (рахунками, картками): облік доходів і витрат у різних валютах, окремі таблиці й історія для кожного сальдо, курси валют, світла й темна тема, мови українська, англійська, польська. Працює на телефоні й комп’ютері.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Бюджет">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d1d1f;--mut:#76736b;--line:#e6e2d9;--acc:#2f6f5e;--on:#fff;--in:#2a8a58;--out:#c4553d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121413;--card:#1b1e1c;--tx:#eeeee9;--mut:#9a9a92;--line:#2b2f2c;--acc:#5fc2a5;--on:#0e1411;--in:#5fc08a;--out:#e8836c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121413;--card:#1b1e1c;--tx:#eeeee9;--mut:#9a9a92;--line:#2b2f2c;--acc:#5fc2a5;--on:#0e1411;--in:#5fc08a;--out:#e8836c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px 96px;overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.mo{display:flex;align-items:center;gap:6px;font-weight:600;font-size:18px;text-transform:capitalize}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.lbl{color:var(--mut);font-size:13px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.5px;margin:2px 0 8px}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.in{color:var(--in)}.out{color:var(--out)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.cat{margin:12px 0 0}
+h3{margin:0 0 4px;font-size:16px}
+label{display:block;color:var(--mut);font-size:13px;margin:12px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px}
+input[type=date]{display:block;min-width:0;max-width:100%;height:46px;-webkit-appearance:none;appearance:none;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+.vw{margin-bottom:12px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px}
+.rg label{margin:0 0 3px}
+.rec{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.rec:last-child{border-bottom:0}.rec div{flex:1;min-width:0}.rec small{display:block;color:var(--mut)}
+.del{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mut);font-size:13px}.del.ask{color:var(--out);border-color:var(--out);font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:10px;border-radius:9px;font-weight:600}
+.seg button.on{background:var(--acc);color:var(--on)}
+.main{width:100%;margin-top:16px;background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:13px;font-weight:700}
+.sec{width:100%;margin-top:12px;background:none;border:1px solid var(--line);border-radius:12px;padding:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{color:var(--mut);font-weight:500;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td small{display:block;color:var(--mut);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+td:nth-child(n+3) small{max-width:none}
+tfoot td{font-weight:700;border-bottom:0}
+.x{background:none;border:1px solid var(--line);border-radius:8px;color:var(--out);font-size:15px;padding:4px 9px}
+.x.ask{font-weight:700}
+.empty{color:var(--mut);text-align:center;padding:20px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:flex;width:100%;max-width:640px}
+nav button{flex:1;background:none;border:0;padding:10px 4px 12px;color:var(--mut);font-size:12px}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--acc);font-weight:700}
+.chip{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bal{cursor:pointer}.bal.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.bal .big{font-size:26px;margin:6px 0}
+.rowb{display:flex;gap:8px;margin-top:10px}.rowb button{flex:1;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="mo"><button class="ib" data-a="prev" aria-label="‹">‹</button><span id="mn"></span><button class="ib" data-a="next" aria-label="›">›</button></div>
+<button class="ib" id="th" data-a="theme" aria-label="Theme"></button>
+</header>
+<main id="v"></main>
+</div>
+<nav><div></div></nav>
+<script>
+const $=s=>document.querySelector(s);
+const p=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tod=()=>{const d=new Date();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const CUR={UAH:'₴',USD:'$',EUR:'€',PLN:'zł',GBP:'£'},CK=Object.keys(CUR),FOR=['USD','EUR','PLN','GBP'];
+const LOC={uk:'uk-UA',en:'en-GB',pl:'pl-PL'};
+const CO=['food','home','utils','transport','fun','health','clothes','other'],CI=['salary','side','gift','otherin'];
+const OLD={'Їжа':'food','Житло':'home','Комунальні':'utils','Транспорт':'transport','Розваги':'fun','Здоров’я':'health','Одяг':'clothes','Інше':'other','Зарплата':'salary','Підробіток':'side','Подарунок':'gift'};
+const T={
+uk:{nb:'Сальдо',home:'Огляд',add:'Додати',tbl:'Таблиця',left:'Залишилось',in:'Дохід',ex:'Витрата',exs:'Витрати',spent:'Витрачено {0}% доходу',perday:'Можна витрачати близько {0} на день (днів залишилось: {1})',where:'Куди йдуть гроші',noexp:'Витрат за цей місяць ще немає',recent:'Останні записи',norec:'Записів ще немає',del:'Видалити',sure:'Точно?',byc:'Залишок за валютами',sep:'Окремо за валютами',tog:'Разом у {0}',rates:'Курси валют',rsub:'Вартість 1 одиниці в {0}',upd:'Оновити курси зараз',sLive:'Курси оновлено автоматично: {0}',sMan:'Курси змінено вручну',sSnap:'Вбудовані курси НБУ від 08.12.2026',sErr:'. Автооновлення зараз недоступне, використовуються збережені курси',sBusy:'Оновлюю курси…',amt:'Сума',cur:'Валюта',cat:'Категорія',date:'Дата',note:'Нотатка (необов’язково)',ph:'Наприклад, «АТБ»',colB:'Сальдо',tot:'Разом',nom:'Записів за цей місяць ще немає',bt:'Ваші сальдо',bs:'Оберіть головне сальдо: з ним ви працюватимете далі',bnew:'Нове сальдо',name:'Назва',bph:'Наприклад, картка Mono',bcur:'Основна валюта',mk:'Створити',edit:'Змінити',save:'Зберегти',act:'Активне',sure2:'Точно? Усі записи цього сальдо зникнуть',lang:'Мова',def:'Основне',UAH:'Гривня',USD:'Долар',EUR:'Євро',PLN:'Злотий',GBP:'Фунт',c_food:'Їжа',c_home:'Житло',c_utils:'Комунальні',c_transport:'Транспорт',c_fun:'Розваги',c_health:'Здоров’я',c_clothes:'Одяг',c_other:'Інше',c_salary:'Зарплата',c_side:'Підробіток',c_gift:'Подарунок',c_otherin:'Інше'},
+en:{nb:'Balances',home:'Overview',add:'Add',tbl:'Table',left:'Left',in:'Income',ex:'Expense',exs:'Expenses',spent:'Spent {0}% of income',perday:'You can spend about {0} per day ({1} days left)',where:'Where the money goes',noexp:'No expenses this month yet',recent:'Recent entries',norec:'No entries yet',del:'Delete',sure:'Sure?',byc:'Balance by currency',sep:'Separately by currency',tog:'Together in {0}',rates:'Exchange rates',rsub:'Value of 1 unit in {0}',upd:'Update rates now',sLive:'Rates updated automatically: {0}',sMan:'Rates changed manually',sSnap:'Built-in NBU rates from 08.12.2026',sErr:'. Auto-update is unavailable now, saved rates are used',sBusy:'Updating rates…',amt:'Amount',cur:'Currency',cat:'Category',date:'Date',note:'Note (optional)',ph:'E.g. “Tesco”',colB:'Balance',tot:'Total',nom:'No entries this month yet',bt:'Your balances',bs:'Choose the main balance to work with',bnew:'New balance',name:'Name',bph:'E.g. Mono card',bcur:'Main currency',mk:'Create',edit:'Edit',save:'Save',act:'Active',sure2:'Sure? All entries of this balance will be lost',lang:'Language',def:'Main',UAH:'Hryvnia',USD:'Dollar',EUR:'Euro',PLN:'Zloty',GBP:'Pound',c_food:'Food',c_home:'Housing',c_utils:'Utilities',c_transport:'Transport',c_fun:'Fun',c_health:'Health',c_clothes:'Clothes',c_other:'Other',c_salary:'Salary',c_side:'Side income',c_gift:'Gift',c_otherin:'Other'},
+pl:{nb:'Salda',home:'Przegląd',add:'Dodaj',tbl:'Tabela',left:'Pozostało',in:'Przychód',ex:'Wydatek',exs:'Wydatki',spent:'Wydano {0}% przychodu',perday:'Możesz wydawać około {0} dziennie (dni do końca: {1})',where:'Na co idą pieniądze',noexp:'Brak wydatków w tym miesiącu',recent:'Ostatnie wpisy',norec:'Brak wpisów',del:'Usuń',sure:'Na pewno?',byc:'Saldo według walut',sep:'Osobno według walut',tog:'Razem w {0}',rates:'Kursy walut',rsub:'Wartość 1 jednostki w {0}',upd:'Aktualizuj kursy',sLive:'Kursy zaktualizowano automatycznie: {0}',sMan:'Kursy zmieniono ręcznie',sSnap:'Wbudowane kursy NBU z 08.12.2026',sErr:'. Automatyczna aktualizacja jest niedostępna, używane są zapisane kursy',sBusy:'Aktualizuję kursy…',amt:'Kwota',cur:'Waluta',cat:'Kategoria',date:'Data',note:'Notatka (opcjonalnie)',ph:'Np. „Biedronka”',colB:'Saldo',tot:'Razem',nom:'Brak wpisów w tym miesiącu',bt:'Twoje salda',bs:'Wybierz główne saldo, z którym pracujesz',bnew:'Nowe saldo',name:'Nazwa',bph:'Np. karta Mono',bcur:'Waluta główna',mk:'Utwórz',edit:'Zmień',save:'Zapisz',act:'Aktywne',sure2:'Na pewno? Wszystkie wpisy tego salda znikną',lang:'Język',def:'Główne',UAH:'Hrywna',USD:'Dolar',EUR:'Euro',PLN:'Złoty',GBP:'Funt',c_food:'Jedzenie',c_home:'Mieszkanie',c_utils:'Opłaty',c_transport:'Transport',c_fun:'Rozrywka',c_health:'Zdrowie',c_clothes:'Ubrania',c_other:'Inne',c_salary:'Pensja',c_side:'Dodatkowe',c_gift:'Prezent',c_otherin:'Inne'}};
+let S={tx:[],bals:[],act:0,theme:'auto',view:'all',lang:'uk',cur:'UAH',rates:{USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36},rt:{src:'snap',ts:'2026-12-08'}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('budget-v1')||'{}'))}catch(e){}
+if(!T[S.lang])S.lang='uk';
+if(S.view!=='sep')S.view='all';
+if(!S.bals.length)S.bals=[{id:1,name:T[S.lang].def,cur:'UAH'}];
+if(!S.bals.some(b=>b.id===S.act))S.act=S.bals[0].id;
+S.tx.forEach(t=>{if(!CUR[t.cur])t.cur='UAH';if(!t.bid)t.bid=S.bals[0].id;if(OLD[t.cat])t.cat=(t.cat==='Інше'&&t.type==='in')?'otherin':OLD[t.cat]});
+const save=()=>{try{localStorage.setItem('budget-v1',JSON.stringify(S))}catch(e){}};
+const t=(k,...a)=>((T[S.lang]||T.uk)[k]??T.uk[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const B=()=>S.bals.find(b=>b.id===S.act)||S.bals[0];
+const R=c=>c==='UAH'?1:S.rates[c];
+const cv=(a,f,to)=>f===to?a:a*R(f)/R(to);
+const fm=(n,c)=>n.toLocaleString(LOC[S.lang],{maximumFractionDigits:2})+' '+CUR[c];
+let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,ed=null,rerr=false,busy=false,draft={amt:'',note:'',date:tod(),cat:'',cur:''};
+const ICON={auto:'◐',light:'☀',dark:'☾'};
+function applyTheme(){
+  if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',S.theme);
+  $('#th').textContent=ICON[S.theme];
+}
+function sum(list,to){
+  let inc=0,out=0,by={};
+  list.forEach(x=>{const a=to?cv(x.amt,x.cur,to):x.amt;if(x.type==='in')inc+=a;else{out+=a;by[x.cat]=(by[x.cat]||0)+a}});
+  return {inc,out,by};
+}
+const cn=k=>t('c_'+k);
+function block(s,c,lbl,y,m){
+  const left=s.inc-s.out,pct=s.inc>0?Math.min(100,s.out/s.inc*100):(s.out>0?100:0);
+  let hint='';
+  if(ym===tod().slice(0,7)&&left>0){const dl=new Date(y,m,0).getDate()-new Date().getDate()+1;hint=`<div class="lbl" style="margin-top:8px">${t('perday',fm(left/dl,c),dl)}</div>`}
+  let h=`<div class="card">${lbl?`<h3>${lbl}</h3>`:''}<div class="lbl">${t('left')}</div><div class="big ${left<0?'out':''}">${fm(left,c)}</div>
+  <div class="row"><span class="in">${t('in')} ${fm(s.inc,c)}</span><span class="out">${t('exs')} ${fm(s.out,c)}</span></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><div class="lbl">${t('spent',Math.round(pct))}</div>${hint}</div>`;
+  const rows=Object.entries(s.by).sort((a,b)=>b[1]-a[1]);
+  h+=`<div class="card"><h3>${t('where')}${lbl?' · '+CUR[c]:''}</h3>`;
+  h+=rows.length?rows.map(([k,v])=>`<div class="cat"><div class="row"><span>${esc(cn(k))}</span><span>${fm(v,c)} <span class="lbl">· ${Math.round(v/s.out*100)}%</span></span></div><div class="bar"><i style="width:${v/s.out*100}%"></i></div></div>`).join(''):`<div class="empty">${t('noexp')}</div>`;
+  return h+'</div>';
+}
+function tbl(rows,to,c,lbl){
+  let run=0,inc=0,out=0;
+  let h=`<div class="card"><h3>${lbl}</h3><div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('cat')}</th><th>${t('in')}</th><th>${t('ex')}</th><th>${t('colB')}</th><th></th></tr></thead><tbody>`;
+  rows.forEach(x=>{
+    const a=to?cv(x.amt,x.cur,to):x.amt,isIn=x.type==='in';
+    run+=isIn?a:-a;if(isIn)inc+=a;else out+=a;
+    const o=to&&x.cur!==to?`<small>${fm(x.amt,x.cur)}</small>`:'';
+    h+=`<tr><td>${x.date.slice(8)}.${x.date.slice(5,7)}</td><td>${esc(cn(x.cat))}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="in">${isIn?fm(a,c)+o:''}</td><td class="out">${isIn?'':fm(a,c)+o}</td><td class="${run<0?'out':''}">${fm(run,c)}</td><td><button class="x${ask===x.id?' ask':''}" data-a="del" data-id="${x.id}">${ask===x.id?'?':'🗑'}</button></td></tr>`;
+  });
+  return h+`</tbody><tfoot><tr><td colspan="2">${t('tot')}</td><td class="in">${fm(inc,c)}</td><td class="out">${fm(out,c)}</td><td class="${inc-out<0?'out':''}">${fm(inc-out,c)}</td><td></td></tr></tfoot></table></div></div>`;
+}
+function status(){
+  const r=S.rt;let s;
+  if(busy)s=t('sBusy');
+  else if(r.src==='live')s=t('sLive',new Date(r.ts).toLocaleString(LOC[S.lang],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));
+  else if(r.src==='manual')s=t('sMan');
+  else s=t('sSnap');
+  if(rerr&&!busy)s+=t('sErr');
+  return s;
+}
+const optC=(sel)=>CK.map(c=>`<option value="${c}"${c===sel?' selected':''}>${CUR[c]} ${esc(t(c))}</option>`).join('');
+function render(){
+  document.documentElement.lang=S.lang;
+  const [y,m]=ym.split('-').map(Number),b=B(),base=b.cur;
+  $('#mn').textContent=new Date(y,m-1,1).toLocaleDateString(LOC[S.lang],{month:'long',year:'numeric'});
+  $('nav div').innerHTML=[['bal','▤','nb'],['home','◔','home'],['add','＋','add'],['tbl','☰','tbl']].map(([k,i,l])=>`<button data-a="tab" data-t="${k}" class="${tab===k?'on':''}"><b>${i}</b>${t(l)}</button>`).join('');
+  const inM=x=>x.date.startsWith(ym);
+  const list=S.tx.filter(x=>x.bid===b.id&&inM(x)).sort((a,c)=>a.date.localeCompare(c.date)||a.id-c.id);
+  const used=CK.filter(c=>list.some(x=>x.cur===c)),sep=S.view==='sep';
+  const chip=`<button class="chip" data-a="tab" data-t="bal">▤ ${esc(b.name)} · ${CUR[base]} ›</button>`;
+  const vw=chip+`<select class="vw" id="vw"><option value="sep"${sep?' selected':''}>${t('sep')}</option><option value="all"${sep?'':' selected'}>${t('tog',esc(t(base))+' '+CUR[base])}</option></select>`;
+  let h='';
+  if(tab==='bal'){
+    h+=`<div class="card"><h3>${t('bt')}</h3><div class="lbl">${t('bs')}</div></div>`;
+    S.bals.forEach(x=>{
+      const s=sum(S.tx.filter(z=>z.bid===x.id&&inM(z)),x.cur),l=s.inc-s.out;
+      if(ed===x.id)h+=`<div class="card"><label for="en">${t('name')}</label><input id="en" type="text" value="${esc(x.name)}"><label for="ec">${t('bcur')}</label><select id="ec">${optC(x.cur)}</select><div class="rowb"><button class="sec" data-a="save" data-id="${x.id}">${t('save')}</button>${S.bals.length>1?`<button class="sec out" data-a="delb" data-id="${x.id}">${askb===x.id?t('sure2'):t('del')}</button>`:''}</div></div>`;
+      else h+=`<div class="card bal${x.id===b.id?' on':''}" data-a="pick" data-id="${x.id}"><div class="row"><b>${esc(x.name)}</b><span class="lbl">${x.id===b.id?t('act'):CUR[x.cur]}</span></div><div class="big ${l<0?'out':''}">${fm(l,x.cur)}</div><div class="lbl">${t('left')}</div><div class="rowb"><button class="sec" data-a="edit" data-id="${x.id}">${t('edit')}</button></div></div>`;
+    });
+    h+=`<div class="card"><h3>${t('bnew')}</h3><label for="nn">${t('name')}</label><input id="nn" type="text" placeholder="${esc(t('bph'))}"><label for="nc">${t('bcur')}</label><select id="nc">${optC(S.cur)}</select><button class="main" data-a="mk">${t('mk')}</button></div>`;
+    h+=`<div class="card"><label for="lg" style="margin-top:0">${t('lang')}</label><select id="lg"><option value="uk"${S.lang==='uk'?' selected':''}>Українська</option><option value="en"${S.lang==='en'?' selected':''}>English</option><option value="pl"${S.lang==='pl'?' selected':''}>Polski</option></select></div>`;
+  }
+  if(tab==='home'){
+    h+=vw;
+    if(sep)(used.length?used:[base]).forEach(c=>{h+=block(sum(list.filter(x=>x.cur===c),null),c,esc(t(c))+' '+CUR[c],y,m)});
+    else{
+      h+=block(sum(list,base),base,'',y,m);
+      if(used.length>1||(used.length===1&&used[0]!==base))h+=`<div class="card"><h3>${t('byc')}</h3>`+used.map(c=>{const s=sum(list.filter(x=>x.cur===c),null),l=s.inc-s.out;return `<div class="row" style="padding:6px 0"><span>${esc(t(c))}</span><span class="${l<0?'out':''}">${fm(l,c)}</span></div>`}).join('')+'</div>';
+    }
+    h+=`<div class="card"><h3>${t('recent')}</h3>`;
+    h+=list.length?list.slice().reverse().slice(0,8).map(x=>`<div class="rec"><div>${esc(cn(x.cat))}${x.note?` · ${esc(x.note)}`:''}<small>${x.date.slice(8)}.${x.date.slice(5,7)}</small></div><b class="${x.type==='in'?'in':'out'}">${x.type==='in'?'+':'−'}${fm(x.amt,x.cur)}</b><button class="del${ask===x.id?' ask':''}" data-a="del" data-id="${x.id}">${ask===x.id?t('sure'):t('del')}</button></div>`).join(''):`<div class="empty">${t('norec')}</div>`;
+    h+='</div>';
+    h+=`<div class="card"><h3>${t('rates')}</h3><div class="lbl">${t('rsub',esc(t(base))+' '+CUR[base])}</div><div class="rg">${CK.filter(c=>c!==base).map(c=>`<div><label for="r${c}">${esc(t(c))} ${CUR[c]}</label><input id="r${c}" data-r="${c}" type="number" inputmode="decimal" step="0.0001" value="${Number((R(c)/R(base)).toFixed(4))}"></div>`).join('')}</div>
+    <div class="lbl" style="margin-top:10px">${status()}</div><button class="sec" data-a="upd">${t('upd')}</button></div>`;
+  }
+  if(tab==='add'){
+    const cats=ft==='in'?CI:CO;if(!cats.includes(draft.cat))draft.cat=cats[0];if(!CUR[draft.cur])draft.cur=base;
+    h+=chip+`<div class="card"><div class="seg"><button data-a="type" data-t="in" class="${ft==='in'?'on':''}">${t('in')}</button><button data-a="type" data-t="out" class="${ft==='out'?'on':''}">${t('ex')}</button></div>
+    <div class="two"><div><label for="amt">${t('amt')}</label><input id="amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="${esc(draft.amt)}"></div>
+    <div><label for="cr">${t('cur')}</label><select id="cr">${optC(draft.cur)}</select></div></div>
+    <label for="cat">${t('cat')}</label><select id="cat">${cats.map(c=>`<option value="${c}"${c===draft.cat?' selected':''}>${esc(cn(c))}</option>`).join('')}</select>
+    <label for="dt">${t('date')}</label><input id="dt" type="date" value="${draft.date}">
+    <label for="nt">${t('note')}</label><input id="nt" type="text" placeholder="${esc(t('ph'))}" value="${esc(draft.note)}">
+    <button class="main" data-a="add">${t('add')}</button></div>`;
+  }
+  if(tab==='tbl'){
+    h+=vw;
+    if(!list.length)h+=`<div class="card"><div class="empty">${t('nom')}</div></div>`;
+    else if(sep)used.forEach(c=>{h+=tbl(list.filter(x=>x.cur===c),null,c,esc(t(c))+' '+CUR[c])});
+    else h+=tbl(list,base,base,esc(t(base))+' '+CUR[base]);
+  }
+  $('#v').innerHTML=h;
+}
+function grab(){
+  if(tab!=='add'||!$('#amt'))return;
+  draft.amt=$('#amt').value;draft.cat=$('#cat').value;draft.date=$('#dt').value;draft.note=$('#nt').value;draft.cur=$('#cr').value;
+}
+function applyRates(n,src){grab();S.rates=Object.assign({},S.rates,n);S.rt={src,ts:new Date().toISOString()};rerr=false;save();render();}
+async function upd(){
+  if(busy)return;busy=true;rerr=false;if(tab==='home')render();
+  const ok=n=>FOR.every(c=>Number.isFinite(n[c])&&n[c]>0);
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/UAH');const j=await r.json();
+    const n={};FOR.forEach(c=>n[c]=1/j.rates[c]);if(!ok(n))throw 0;busy=false;applyRates(n,'live');return;
+  }catch(e){}
+  try{
+    const r=await fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json');const j=await r.json();
+    const n={};FOR.forEach(c=>{const x=j.find(z=>z.cc===c);n[c]=x?Number(x.rate):NaN});if(!ok(n))throw 0;busy=false;applyRates(n,'live');return;
+  }catch(e){}
+  busy=false;rerr=true;if(tab==='home'){grab();render()}
+}
+document.addEventListener('click',e=>{
+  const bt=e.target.closest('[data-a]');if(!bt)return;
+  const a=bt.dataset.a,id=+bt.dataset.id;
+  if(a==='tab'){grab();tab=bt.dataset.t;ask=null;askb=null;ed=null;}
+  else if(a==='prev'||a==='next'){
+    grab();let [y,m]=ym.split('-').map(Number);m+=a==='next'?1:-1;
+    if(m<1){m=12;y--}if(m>12){m=1;y++}ym=y+'-'+p(m);ask=null;
+  }
+  else if(a==='theme'){S.theme={auto:'light',light:'dark',dark:'auto'}[S.theme];save();applyTheme();return;}
+  else if(a==='type'){grab();ft=bt.dataset.t;draft.cat='';}
+  else if(a==='upd'){upd();return;}
+  else if(a==='pick'){S.act=id;save();tab='home';}
+  else if(a==='edit'){ed=id;askb=null;}
+  else if(a==='save'){const x=S.bals.find(z=>z.id===id);if(x){x.name=$('#en').value.trim()||x.name;x.cur=$('#ec').value;save();}ed=null;askb=null;}
+  else if(a==='delb'){
+    if(askb===id){S.bals=S.bals.filter(z=>z.id!==id);S.tx=S.tx.filter(z=>z.bid!==id);if(S.act===id)S.act=S.bals[0].id;save();ed=null;askb=null;}else askb=id;
+  }
+  else if(a==='mk'){
+    const nm=$('#nn').value.trim()||(t('bnew')+' '+(S.bals.length+1)),nb={id:Date.now(),name:nm,cur:$('#nc').value};
+    S.bals.push(nb);S.act=nb.id;S.cur=nb.cur;save();tab='home';
+  }
+  else if(a==='add'){
+    grab();const v=parseFloat(String(draft.amt).replace(',','.'));
+    if(!(v>0)||!draft.date){$('#amt').focus();return;}
+    S.tx.push({id:Date.now(),bid:B().id,type:ft,amt:v,cur:draft.cur,cat:draft.cat,note:draft.note.trim(),date:draft.date});S.cur=draft.cur;save();
+    ym=draft.date.slice(0,7);draft={amt:'',note:'',date:tod(),cat:'',cur:''};tab='home';
+  }
+  else if(a==='del'){
+    if(ask===id){S.tx=S.tx.filter(z=>z.id!==id);save();ask=null;}else ask=id;
+  }
+  render();
+});
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(x.id==='vw'){S.view=x.value;save();render();}
+  else if(x.id==='lg'){S.lang=x.value;save();render();}
+  else if(x.dataset.r){
+    const v=parseFloat(String(x.value).replace(',','.')),c=x.dataset.r,base=B().cur;
+    if(v>0){
+      if(base==='UAH')S.rates[c]=v;else if(c==='UAH')S.rates[base]=1/v;else S.rates[c]=v*R(base);
+      S.rt={src:'manual',ts:new Date().toISOString()};save();
+    }
+    render();
+  }
+});
+applyTheme();render();upd();
+setInterval(upd,30*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S.rt.src!=='live'||Date.now()-new Date(S.rt.ts)>600000)upd()});
+</script>
+</body>
+</html>
