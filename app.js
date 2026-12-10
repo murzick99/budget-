@@ -10,18 +10,19 @@ const OLD={'Їжа':'food','Житло':'home','Комунальні':'utils','�
 const COL=['#2f7d68','#3b6fb6','#c4553d','#8a5fb3','#d49a2a','#4a4f57'];
 const IC={bal:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.3"/>',home:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',tbl:'<path d="M4 6h16M4 12h16M4 18h16"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
 const T={
-uk:{closeBal:'Баланс на кінець місяця',open:'З минулого',net:'Сальдо місяця',pctLine:'Витрати {0} доходів · Заощадження {1}',histBal:'За курсами операцій: {0}',init:'Початковий баланс',initNote:'Валюту не можна змінити, поки є записи',rateThen:'Курс на момент запису',rateNow:'Курс зараз',eqThen:'Еквівалент тоді',eqNow:'Еквівалент зараз',diff:'Різниця',approx:'Приблизно: точний курс на момент запису невідомий (старий запис)',liveSrc:'Джерело: онлайн-курс',snapSrc:'Джерело: вбудований курс НБУ',rateHint:'Курс зараз: 1 {0} = {1}',badAmt:'Введіть коректну суму та дату',saveErr:'Не вдалося зберегти дані на цьому пристрої',dropped:'Пропущено некоректних записів: {0}',editing:'Редагування запису',stale:'курси застарілі (понад 24 год)',rstSure:'Точно замінити всі дані?',deleted:'Видалено',saved:'Збережено',nb:'Сальдо',home:'Огляд',add:'Додати',tbl:'Таблиця',set:'Налаштування',left:'Залишилось',in:'Дохід',ex:'Витрата',exs:'Витрати',spent:'Витрачено {0}% доходу',perday:'Можна витрачати близько {0} на день (днів залишилось: {1})',where:'Куди йдуть гроші',noexp:'Витрат за цей місяць ще немає',recent:'Останні записи',norec:'Записів ще немає',del:'Видалити',sure:'Точно?',byc:'Залишок за валютами',vAll:'Разом {0}',vSep:'За валютами',rates:'Курси валют',upd:'Оновити',sLive:'Оновлено: {0}',sSnap:'Вбудовані курси НБУ від 08.12.2026',sOff:'Немає інтернету. Використовуються останні збережені курси',sErr:'Не вдалося оновити. Використовуються останні збережені курси',sBusy:'Оновлюю…',okr:'Курси оновлено',amt:'Сума',cur:'Валюта',cat:'Категорія',date:'Дата',note:'Нотатка (необов’язково)',ph:'Наприклад, «АТБ»',added:'Додано',colB:'Сальдо',tot:'Разом',nom:'Записів за цей місяць ще немає',bt:'Ваші сальдо',bs:'Торкніться сальдо, щоб працювати з ним: записи додаватимуться саме в нього',bnew:'Нове сальдо',name:'Назва',bph:'Наприклад, картка Mono',bcur:'Основна валюта',color:'Колір',mk:'Створити',edit:'Змінити',save:'Зберегти',cancel:'Скасувати',act:'Активне',sure2:'Точно? Усі записи цього сальдо зникнуть',picked:'Активне сальдо: {0}',theme:'Тема',tA:'Авто',tL:'Світла',tD:'Темна',lang:'Мова',data:'Дані й резервна копія',dnote:'Записи зберігаються лише на цьому пристрої. Зробіть копію, щоб не втратити їх.',bkp:'Скопіювати копію',rst:'Відновити з копії',rstPh:'Вставте сюди текст копії',copied:'Копію скопійовано',bad:'Не вдалося прочитати копію',rdone:'Відновлено',def:'Основне',UAH:'Гривня',USD:'Долар',EUR:'Євро',PLN:'Злотий',GBP:'Фунт',c_food:'Їжа',c_home:'Житло',c_utils:'Комунальні',c_transport:'Транспорт',c_fun:'Розваги',c_health:'Здоров’я',c_clothes:'Одяг',c_other:'Інше',c_salary:'Зарплата',c_side:'Підробіток',c_gift:'Подарунок',c_otherin:'Інше'},
-en:{closeBal:'Balance at month end',open:'Carried over',net:'Month net',pctLine:'Spent {0} of income · Saved {1}',histBal:'At transaction-time rates: {0}',init:'Initial balance',initNote:'Currency can’t be changed while entries exist',rateThen:'Rate when recorded',rateNow:'Rate now',eqThen:'Equivalent then',eqNow:'Equivalent now',diff:'Difference',approx:'Approximate: the exact rate at the time is unknown (old entry)',liveSrc:'Source: online rate',snapSrc:'Source: built-in NBU rate',rateHint:'Rate now: 1 {0} = {1}',badAmt:'Enter a valid amount and date',saveErr:'Could not save data on this device',dropped:'Invalid entries skipped: {0}',editing:'Editing entry',stale:'rates are outdated (over 24 h)',rstSure:'Really replace all data?',deleted:'Deleted',saved:'Saved',nb:'Balances',home:'Overview',add:'Add',tbl:'Table',set:'Settings',left:'Left',in:'Income',ex:'Expense',exs:'Expenses',spent:'Spent {0}% of income',perday:'You can spend about {0} per day ({1} days left)',where:'Where the money goes',noexp:'No expenses this month yet',recent:'Recent entries',norec:'No entries yet',del:'Delete',sure:'Sure?',byc:'Balance by currency',vAll:'Total {0}',vSep:'By currency',rates:'Exchange rates',upd:'Update',sLive:'Updated: {0}',sSnap:'Built-in NBU rates from 08.12.2026',sOff:'No internet. Last saved rates are used',sErr:'Could not update. Last saved rates are used',sBusy:'Updating…',okr:'Rates updated',amt:'Amount',cur:'Currency',cat:'Category',date:'Date',note:'Note (optional)',ph:'E.g. “Tesco”',added:'Added',colB:'Balance',tot:'Total',nom:'No entries this month yet',bt:'Your balances',bs:'Tap a balance to work with it: new entries go into it',bnew:'New balance',name:'Name',bph:'E.g. Mono card',bcur:'Main currency',color:'Color',mk:'Create',edit:'Edit',save:'Save',cancel:'Cancel',act:'Active',sure2:'Sure? All entries of this balance will be lost',picked:'Active balance: {0}',theme:'Theme',tA:'Auto',tL:'Light',tD:'Dark',lang:'Language',data:'Data and backup',dnote:'Entries are stored only on this device. Make a copy so you don’t lose them.',bkp:'Copy backup',rst:'Restore from backup',rstPh:'Paste the backup text here',copied:'Backup copied',bad:'Could not read the backup',rdone:'Restored',def:'Main',UAH:'Hryvnia',USD:'Dollar',EUR:'Euro',PLN:'Zloty',GBP:'Pound',c_food:'Food',c_home:'Housing',c_utils:'Utilities',c_transport:'Transport',c_fun:'Fun',c_health:'Health',c_clothes:'Clothes',c_other:'Other',c_salary:'Salary',c_side:'Side income',c_gift:'Gift',c_otherin:'Other'},
-pl:{closeBal:'Saldo na koniec miesiąca',open:'Z poprzednich',net:'Wynik miesiąca',pctLine:'Wydatki {0} przychodów · Oszczędności {1}',histBal:'Wg kursów z dnia operacji: {0}',init:'Saldo początkowe',initNote:'Waluty nie można zmienić, dopóki są wpisy',rateThen:'Kurs w chwili zapisu',rateNow:'Kurs teraz',eqThen:'Równowartość wtedy',eqNow:'Równowartość teraz',diff:'Różnica',approx:'Przybliżone: dokładny kurs z tamtej chwili jest nieznany (stary wpis)',liveSrc:'Źródło: kurs online',snapSrc:'Źródło: wbudowany kurs NBU',rateHint:'Kurs teraz: 1 {0} = {1}',badAmt:'Wpisz poprawną kwotę i datę',saveErr:'Nie udało się zapisać danych na tym urządzeniu',dropped:'Pominięto niepoprawnych wpisów: {0}',editing:'Edycja wpisu',stale:'kursy są nieaktualne (ponad 24 h)',rstSure:'Na pewno zastąpić wszystkie dane?',deleted:'Usunięto',saved:'Zapisano',nb:'Salda',home:'Przegląd',add:'Dodaj',tbl:'Tabela',set:'Ustawienia',left:'Pozostało',in:'Przychód',ex:'Wydatek',exs:'Wydatki',spent:'Wydano {0}% przychodu',perday:'Możesz wydawać około {0} dziennie (dni do końca: {1})',where:'Na co idą pieniądze',noexp:'Brak wydatków w tym miesiącu',recent:'Ostatnie wpisy',norec:'Brak wpisów',del:'Usuń',sure:'Na pewno?',byc:'Saldo według walut',vAll:'Razem {0}',vSep:'Wg walut',rates:'Kursy walut',upd:'Odśwież',sLive:'Zaktualizowano: {0}',sSnap:'Wbudowane kursy NBU z 08.12.2026',sOff:'Brak internetu. Używane są ostatnio zapisane kursy',sErr:'Nie udało się zaktualizować. Używane są ostatnio zapisane kursy',sBusy:'Aktualizuję…',okr:'Kursy zaktualizowane',amt:'Kwota',cur:'Waluta',cat:'Kategoria',date:'Data',note:'Notatka (opcjonalnie)',ph:'Np. „Biedronka”',added:'Dodano',colB:'Saldo',tot:'Razem',nom:'Brak wpisów w tym miesiącu',bt:'Twoje salda',bs:'Dotknij salda, aby z nim pracować: nowe wpisy trafią do niego',bnew:'Nowe saldo',name:'Nazwa',bph:'Np. karta Mono',bcur:'Waluta główna',color:'Kolor',mk:'Utwórz',edit:'Zmień',save:'Zapisz',cancel:'Anuluj',act:'Aktywne',sure2:'Na pewno? Wszystkie wpisy tego salda znikną',picked:'Aktywne saldo: {0}',theme:'Motyw',tA:'Auto',tL:'Jasny',tD:'Ciemny',lang:'Język',data:'Dane i kopia zapasowa',dnote:'Wpisy są zapisane tylko na tym urządzeniu. Zrób kopię, aby ich nie stracić.',bkp:'Skopiuj kopię',rst:'Przywróć z kopii',rstPh:'Wklej tutaj tekst kopii',copied:'Skopiowano kopię',bad:'Nie udało się odczytać kopii',rdone:'Przywrócono',def:'Główne',UAH:'Hrywna',USD:'Dolar',EUR:'Euro',PLN:'Złoty',GBP:'Funt',c_food:'Jedzenie',c_home:'Mieszkanie',c_utils:'Opłaty',c_transport:'Transport',c_fun:'Rozrywka',c_health:'Zdrowie',c_clothes:'Ubrania',c_other:'Inne',c_salary:'Pensja',c_side:'Dodatkowe',c_gift:'Prezent',c_otherin:'Inne'}};
+uk:{dcur:'Валюта режиму «Разом»',dcn:'Авто: валюта вибраного сальдо. Інша валюта перераховується за курсом зараз.',closeBal:'Баланс на кінець місяця',open:'З минулого',net:'Сальдо місяця',pctLine:'Витрати {0} доходів · Заощадження {1}',histBal:'За курсами операцій: {0}',init:'Початковий баланс',initNote:'Валюту не можна змінити, поки є записи',rateThen:'Курс на момент запису',rateNow:'Курс зараз',eqThen:'Еквівалент тоді',eqNow:'Еквівалент зараз',diff:'Різниця',approx:'Приблизно: точний курс на момент запису невідомий (старий запис)',liveSrc:'Джерело: онлайн-курс',snapSrc:'Джерело: вбудований курс НБУ',rateHint:'Курс зараз: 1 {0} = {1}',badAmt:'Введіть коректну суму та дату',saveErr:'Не вдалося зберегти дані на цьому пристрої',dropped:'Пропущено некоректних записів: {0}',editing:'Редагування запису',stale:'курси застарілі (понад 24 год)',rstSure:'Точно замінити всі дані?',deleted:'Видалено',saved:'Збережено',nb:'Сальдо',home:'Огляд',add:'Додати',tbl:'Таблиця',set:'Налаштування',left:'Залишилось',in:'Дохід',ex:'Витрата',exs:'Витрати',spent:'Витрачено {0}% доходу',perday:'Можна витрачати близько {0} на день (днів залишилось: {1})',where:'Куди йдуть гроші',noexp:'Витрат за цей місяць ще немає',recent:'Останні записи',norec:'Записів ще немає',del:'Видалити',sure:'Точно?',byc:'Залишок за валютами',vAll:'Разом {0}',vSep:'За валютами',rates:'Курси валют',upd:'Оновити',sLive:'Оновлено: {0}',sSnap:'Вбудовані курси НБУ від 08.12.2026',sOff:'Немає інтернету. Використовуються останні збережені курси',sErr:'Не вдалося оновити. Використовуються останні збережені курси',sBusy:'Оновлюю…',okr:'Курси оновлено',amt:'Сума',cur:'Валюта',cat:'Категорія',date:'Дата',note:'Нотатка (необов’язково)',ph:'Наприклад, «АТБ»',added:'Додано',colB:'Сальдо',tot:'Разом',nom:'Записів за цей місяць ще немає',bt:'Ваші сальдо',bs:'Торкніться сальдо, щоб працювати з ним: записи додаватимуться саме в нього',bnew:'Нове сальдо',name:'Назва',bph:'Наприклад, картка Mono',bcur:'Основна валюта',color:'Колір',mk:'Створити',edit:'Змінити',save:'Зберегти',cancel:'Скасувати',act:'Активне',sure2:'Точно? Усі записи цього сальдо зникнуть',picked:'Активне сальдо: {0}',theme:'Тема',tA:'Авто',tL:'Світла',tD:'Темна',lang:'Мова',data:'Дані й резервна копія',dnote:'Записи зберігаються лише на цьому пристрої. Зробіть копію, щоб не втратити їх.',bkp:'Скопіювати копію',rst:'Відновити з копії',rstPh:'Вставте сюди текст копії',copied:'Копію скопійовано',bad:'Не вдалося прочитати копію',rdone:'Відновлено',def:'Основне',UAH:'Гривня',USD:'Долар',EUR:'Євро',PLN:'Злотий',GBP:'Фунт',c_food:'Їжа',c_home:'Житло',c_utils:'Комунальні',c_transport:'Транспорт',c_fun:'Розваги',c_health:'Здоров’я',c_clothes:'Одяг',c_other:'Інше',c_salary:'Зарплата',c_side:'Підробіток',c_gift:'Подарунок',c_otherin:'Інше'},
+en:{dcur:'“Total” view currency',dcn:'Auto: currency of the selected balance. Another currency is converted at the current rate.',closeBal:'Balance at month end',open:'Carried over',net:'Month net',pctLine:'Spent {0} of income · Saved {1}',histBal:'At transaction-time rates: {0}',init:'Initial balance',initNote:'Currency can’t be changed while entries exist',rateThen:'Rate when recorded',rateNow:'Rate now',eqThen:'Equivalent then',eqNow:'Equivalent now',diff:'Difference',approx:'Approximate: the exact rate at the time is unknown (old entry)',liveSrc:'Source: online rate',snapSrc:'Source: built-in NBU rate',rateHint:'Rate now: 1 {0} = {1}',badAmt:'Enter a valid amount and date',saveErr:'Could not save data on this device',dropped:'Invalid entries skipped: {0}',editing:'Editing entry',stale:'rates are outdated (over 24 h)',rstSure:'Really replace all data?',deleted:'Deleted',saved:'Saved',nb:'Balances',home:'Overview',add:'Add',tbl:'Table',set:'Settings',left:'Left',in:'Income',ex:'Expense',exs:'Expenses',spent:'Spent {0}% of income',perday:'You can spend about {0} per day ({1} days left)',where:'Where the money goes',noexp:'No expenses this month yet',recent:'Recent entries',norec:'No entries yet',del:'Delete',sure:'Sure?',byc:'Balance by currency',vAll:'Total {0}',vSep:'By currency',rates:'Exchange rates',upd:'Update',sLive:'Updated: {0}',sSnap:'Built-in NBU rates from 08.12.2026',sOff:'No internet. Last saved rates are used',sErr:'Could not update. Last saved rates are used',sBusy:'Updating…',okr:'Rates updated',amt:'Amount',cur:'Currency',cat:'Category',date:'Date',note:'Note (optional)',ph:'E.g. “Tesco”',added:'Added',colB:'Balance',tot:'Total',nom:'No entries this month yet',bt:'Your balances',bs:'Tap a balance to work with it: new entries go into it',bnew:'New balance',name:'Name',bph:'E.g. Mono card',bcur:'Main currency',color:'Color',mk:'Create',edit:'Edit',save:'Save',cancel:'Cancel',act:'Active',sure2:'Sure? All entries of this balance will be lost',picked:'Active balance: {0}',theme:'Theme',tA:'Auto',tL:'Light',tD:'Dark',lang:'Language',data:'Data and backup',dnote:'Entries are stored only on this device. Make a copy so you don’t lose them.',bkp:'Copy backup',rst:'Restore from backup',rstPh:'Paste the backup text here',copied:'Backup copied',bad:'Could not read the backup',rdone:'Restored',def:'Main',UAH:'Hryvnia',USD:'Dollar',EUR:'Euro',PLN:'Zloty',GBP:'Pound',c_food:'Food',c_home:'Housing',c_utils:'Utilities',c_transport:'Transport',c_fun:'Fun',c_health:'Health',c_clothes:'Clothes',c_other:'Other',c_salary:'Salary',c_side:'Side income',c_gift:'Gift',c_otherin:'Other'},
+pl:{dcur:'Waluta widoku „Razem”',dcn:'Auto: waluta wybranego salda. Inna waluta jest przeliczana po aktualnym kursie.',closeBal:'Saldo na koniec miesiąca',open:'Z poprzednich',net:'Wynik miesiąca',pctLine:'Wydatki {0} przychodów · Oszczędności {1}',histBal:'Wg kursów z dnia operacji: {0}',init:'Saldo początkowe',initNote:'Waluty nie można zmienić, dopóki są wpisy',rateThen:'Kurs w chwili zapisu',rateNow:'Kurs teraz',eqThen:'Równowartość wtedy',eqNow:'Równowartość teraz',diff:'Różnica',approx:'Przybliżone: dokładny kurs z tamtej chwili jest nieznany (stary wpis)',liveSrc:'Źródło: kurs online',snapSrc:'Źródło: wbudowany kurs NBU',rateHint:'Kurs teraz: 1 {0} = {1}',badAmt:'Wpisz poprawną kwotę i datę',saveErr:'Nie udało się zapisać danych na tym urządzeniu',dropped:'Pominięto niepoprawnych wpisów: {0}',editing:'Edycja wpisu',stale:'kursy są nieaktualne (ponad 24 h)',rstSure:'Na pewno zastąpić wszystkie dane?',deleted:'Usunięto',saved:'Zapisano',nb:'Salda',home:'Przegląd',add:'Dodaj',tbl:'Tabela',set:'Ustawienia',left:'Pozostało',in:'Przychód',ex:'Wydatek',exs:'Wydatki',spent:'Wydano {0}% przychodu',perday:'Możesz wydawać około {0} dziennie (dni do końca: {1})',where:'Na co idą pieniądze',noexp:'Brak wydatków w tym miesiącu',recent:'Ostatnie wpisy',norec:'Brak wpisów',del:'Usuń',sure:'Na pewno?',byc:'Saldo według walut',vAll:'Razem {0}',vSep:'Wg walut',rates:'Kursy walut',upd:'Odśwież',sLive:'Zaktualizowano: {0}',sSnap:'Wbudowane kursy NBU z 08.12.2026',sOff:'Brak internetu. Używane są ostatnio zapisane kursy',sErr:'Nie udało się zaktualizować. Używane są ostatnio zapisane kursy',sBusy:'Aktualizuję…',okr:'Kursy zaktualizowane',amt:'Kwota',cur:'Waluta',cat:'Kategoria',date:'Data',note:'Notatka (opcjonalnie)',ph:'Np. „Biedronka”',added:'Dodano',colB:'Saldo',tot:'Razem',nom:'Brak wpisów w tym miesiącu',bt:'Twoje salda',bs:'Dotknij salda, aby z nim pracować: nowe wpisy trafią do niego',bnew:'Nowe saldo',name:'Nazwa',bph:'Np. karta Mono',bcur:'Waluta główna',color:'Kolor',mk:'Utwórz',edit:'Zmień',save:'Zapisz',cancel:'Anuluj',act:'Aktywne',sure2:'Na pewno? Wszystkie wpisy tego salda znikną',picked:'Aktywne saldo: {0}',theme:'Motyw',tA:'Auto',tL:'Jasny',tD:'Ciemny',lang:'Język',data:'Dane i kopia zapasowa',dnote:'Wpisy są zapisane tylko na tym urządzeniu. Zrób kopię, aby ich nie stracić.',bkp:'Skopiuj kopię',rst:'Przywróć z kopii',rstPh:'Wklej tutaj tekst kopii',copied:'Skopiowano kopię',bad:'Nie udało się odczytać kopii',rdone:'Przywrócono',def:'Główne',UAH:'Hrywna',USD:'Dolar',EUR:'Euro',PLN:'Złoty',GBP:'Funt',c_food:'Jedzenie',c_home:'Mieszkanie',c_utils:'Opłaty',c_transport:'Transport',c_fun:'Rozrywka',c_health:'Zdrowie',c_clothes:'Ubrania',c_other:'Inne',c_salary:'Pensja',c_side:'Dodatkowe',c_gift:'Prezent',c_otherin:'Inne'}};
 /* ---- стан і збереження ---- */
 const K='budget-v1',KS='rb-set',VER=2,DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
-let ST={theme:'auto',lang:'uk'};
+let ST={theme:'auto',lang:'uk',dc:'auto'};
 let D={v:VER,tx:[],bals:[],act:0,view:'all',cur:'UAH',rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
 const blank=()=>({amt:'',note:'',date:tod(),cat:'',cur:''});
 let draft=blank();
 const t=(k,...a)=>((T[ST.lang]||T.uk)[k]??T.uk[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function toast(m){const e=$('#toast');if(!e)return;e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+const lcur=()=>({uk:'UAH',en:'USD',pl:'PLN'}[ST.lang]||'UAH');
 const mn=a=>Math.round(a*1e6)/1e6;
 const R=c=>c==='UAH'?1:D.rates[c];
 const uids=new Set();let seq=0;
@@ -38,7 +39,7 @@ function norm(d){
   let drop=0;
   const ids=new Set();
   const bals=(Array.isArray(d.bals)?d.bals:[]).filter(b=>b&&typeof b==='object').map((b,i)=>({id:Number.isSafeInteger(b.id)?b.id:0,name:String(b.name||'').slice(0,30)||T[ST.lang].def,cur:CUR[b.cur]?b.cur:'UAH',color:COL.includes(b.color)?b.color:COL[i%COL.length],init:Number.isSafeInteger(b.init)?b.init:0}));
-  if(!bals.length)bals.push({id:0,name:T[ST.lang].def,cur:'UAH',color:COL[0],init:0});
+  if(!bals.length)bals.push({id:0,name:T[ST.lang].def,cur:lcur(),color:COL[0],init:0});
   bals.forEach(b=>{if(!b.id||ids.has(b.id))b.id=uid();ids.add(b.id);uids.add(b.id)});
   const bm=new Map(bals.map(b=>[b.id,b])),tx=[];
   (Array.isArray(d.tx)?d.tx:[]).forEach(x=>{
@@ -64,6 +65,7 @@ try{if(raw&&!(o.v>=VER)&&!localStorage.getItem(K+'-pre2'))localStorage.setItem(K
 Object.assign(D,o);
 try{const s=JSON.parse(localStorage.getItem(KS)||'null');if(s)Object.assign(ST,s);else{if(o.theme)ST.theme=o.theme;if(o.lang)ST.lang=o.lang}}catch(e){}
 if(!T[ST.lang])ST.lang='uk';
+if(ST.dc!=='auto'&&!CUR[ST.dc])ST.dc='auto';
 if(!['auto','light','dark'].includes(ST.theme))ST.theme='auto';
 if(!D.rates||typeof D.rates!=='object')D.rates={};
 FOR.forEach(c=>{if(!(D.rates[c]>0))D.rates[c]=DEF[c]});
@@ -77,6 +79,7 @@ saveD();saveS();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if(dropped)setTimeout(()=>toast(t('dropped',dropped)),600);
 /* ---- допоміжне ---- */
+const dcur=()=>CUR[ST.dc]?ST.dc:B().cur;
 const B=()=>D.bals.find(b=>b.id===D.act)||D.bals[0];
 const fm=(c,cu)=>(c/100).toLocaleString(LOC[ST.lang],{minimumFractionDigits:2,maximumFractionDigits:2})+' '+CUR[cu];
 const fr=(n,cu)=>n.toLocaleString(LOC[ST.lang],{maximumFractionDigits:n<1?6:4})+' '+CUR[cu];
@@ -90,22 +93,25 @@ function applyTheme(){
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0e1211':'#f4f2ec';
 }
 /* Усі суми — цілі в мінорних одиницях (копійки/центи). eq — еквівалент у валюті рахунку за курсом на момент запису. */
-function calc(b,ymv){
+function calc(b,ymv,dc){
+  dc=dc||b.cur;
   const end=ymv+'-31',start=ymv+'-01',P={};
   const g=c=>P[c]||(P[c]={open:c===b.cur?b.init:0,close:c===b.cur?b.init:0,inc:0,out:0,by:{}});
-  const H={open:b.init,close:b.init,inc:0,out:0,by:{}};
+  const cvt=x=>dc===b.cur?x.eq:(x.cur===dc?x.a:Math.round(x.eq*R(b.cur)/R(dc)));
+  const i0=dc===b.cur?b.init:Math.round(b.init*R(b.cur)/R(dc));
+  const H={open:i0,close:i0,inc:0,out:0,by:{}};
   D.tx.forEach(x=>{
     if(x.bid!==b.id||x.date>end)return;
-    const s=x.type==='in'?1:-1,p=g(x.cur);
-    H.close+=s*x.eq;p.close+=s*x.a;
-    if(x.date<start){H.open+=s*x.eq;p.open+=s*x.a}
+    const s=x.type==='in'?1:-1,p=g(x.cur),hv=cvt(x);
+    H.close+=s*hv;p.close+=s*x.a;
+    if(x.date<start){H.open+=s*hv;p.open+=s*x.a}
     else{
-      const k=s>0?'inc':'out';H[k]+=x.eq;p[k]+=x.a;
-      if(s<0){H.by[x.cat]=(H.by[x.cat]||0)+x.eq;p.by[x.cat]=(p.by[x.cat]||0)+x.a}
+      const k=s>0?'inc':'out';H[k]+=hv;p[k]+=x.a;
+      if(s<0){H.by[x.cat]=(H.by[x.cat]||0)+hv;p.by[x.cat]=(p.by[x.cat]||0)+x.a}
     }
   });
   g(b.cur);
-  H.now=Object.entries(P).reduce((z,[c,p])=>z+Math.round(p.close*R(c)/R(b.cur)),0);
+  H.now=Object.entries(P).reduce((z,[c,p])=>z+Math.round(p.close*R(c)/R(dc)),0);
   return {H,P};
 }
 const monthList=b=>D.tx.filter(x=>x.bid===b.id&&x.date.startsWith(ym)).sort((a,c)=>a.date.localeCompare(c.date)||a.c-c.c||a.id-c.id);
@@ -126,13 +132,13 @@ function cats(by,out,c){
   const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
   return `<div class="card"><h3>${t('where')}</h3>`+(rows.length?rows.map(([k,v])=>`<div class="cat"><div class="row"><span>${esc(cn(k))}</span><span>${fm(v,c)} <span class="lbl">· ${pf(v/out*100)}</span></span></div><div class="bar"><i style="width:${v/out*100}%"></i></div></div>`).join(''):`<div class="empty">${t('noexp')}</div>`)+'</div>';
 }
-function tbl(rows,useEq,c,lbl,open,base){
+function tbl(rows,useEq,c,lbl,open,base,b){
   let run=open,inc=0,out=0;
   let h=`<div class="card"><h3>${lbl}</h3><div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('cat')}</th><th>${t('in')}</th><th>${t('ex')}</th><th>${t('colB')}</th></tr></thead><tbody><tr class="o"><td></td><td>${t('open')}</td><td></td><td></td><td>${fm(open,c)}</td></tr>`;
   rows.forEach(x=>{
-    const isIn=x.type==='in',v=useEq?x.eq:x.a;
+    const isIn=x.type==='in',v=useEq?(c===b.cur?x.eq:(x.cur===c?x.a:Math.round(x.eq*R(b.cur)/R(c)))):x.a;
     run+=isIn?v:-v;if(isIn)inc+=v;else out+=v;
-    const sub=useEq&&x.cur!==base?`<small>${fm(x.a,x.cur)} × ${fr(x.rate,base)}${x.ap?' ≈':''}</small>`:'';
+    const sub=useEq&&x.cur!==c?`<small>${fm(x.a,x.cur)}${c===b.cur?` × ${fr(x.rate,base)}${x.ap?' ≈':''}`:' ≈'}</small>`:'';
     h+=`<tr data-a="txd" data-id="${x.id}"><td>${x.date.slice(8)}.${x.date.slice(5,7)}</td><td>${esc(cn(x.cat))}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="in">${isIn?fm(v,c)+sub:''}</td><td class="out">${isIn?'':fm(v,c)+sub}</td><td class="${run<0?'out':''}">${fm(run,c)}</td></tr>`;
   });
   return h+`</tbody><tfoot><tr><td colspan="2">${t('tot')}</td><td class="in">${fm(inc,c)}</td><td class="out">${fm(out,c)}</td><td class="${run<0?'out':''}">${fm(run,c)}</td></tr></tfoot></table></div></div>`;
@@ -160,16 +166,16 @@ function tabBal(){
   return h+`<button class="main" data-a="new">＋ ${t('bnew')}</button>`;
 }
 function tabHome(b,y,m){
-  const {H,P}=calc(b,ym),base=b.cur,sep=D.view==='sep',list=monthList(b);
+  const dc=dcur(),{H,P}=calc(b,ym,dc),base=b.cur,sep=D.view==='sep',list=monthList(b);
   const cs=CK.filter(c=>P[c]&&(c===base||P[c].open||P[c].close||P[c].inc||P[c].out));
-  let h=seg([['all',t('vAll',CUR[base])],['sep',t('vSep')]],D.view,'view');
+  let h=seg([['all',t('vAll',CUR[dc])],['sep',t('vSep')]],D.view,'view');
   if(sep)cs.forEach(c=>{const p=P[c];h+=hero(p,c,esc(t(c))+' '+CUR[c],null,y,m)+cats(p.by,p.out,c)});
   else{
-    h+=hero(H,base,esc(b.name),H.now,y,m)+cats(H.by,H.out,base);
-    if(cs.some(c=>c!==base))h+=`<div class="card"><h3>${t('byc')}</h3>`+cs.map(c=>{const p=P[c];return `<div class="row" style="padding:6px 0"><span>${esc(t(c))}</span><span class="${p.close<0?'out':''}">${fm(p.close,c)}${c!==base?` <span class="lbl">≈ ${fm(Math.round(p.close*R(c)/R(base)),base)}</span>`:''}</span></div>`}).join('')+'</div>';
+    h+=hero(H,dc,esc(b.name),H.now,y,m)+cats(H.by,H.out,dc);
+    if(cs.some(c=>c!==dc))h+=`<div class="card"><h3>${t('byc')}</h3>`+cs.map(c=>{const p=P[c];return `<div class="row" style="padding:6px 0"><span>${esc(t(c))}</span><span class="${p.close<0?'out':''}">${fm(p.close,c)}${c!==dc?` <span class="lbl">≈ ${fm(Math.round(p.close*R(c)/R(dc)),dc)}</span>`:''}</span></div>`}).join('')+'</div>';
   }
   h+=`<div class="card"><h3>${t('recent')}</h3>`+(list.length?list.slice().reverse().slice(0,8).map(x=>recRow(x,b)).join(''):`<div class="empty">${t('norec')}</div>`)+'</div>';
-  h+=`<div class="card"><div class="row"><h3>${t('rates')}</h3><button class="lnk" data-a="upd">↻ ${t('upd')}</button></div><div class="rg">${CK.filter(c=>c!==base).map(c=>`<div class="rt"><span>1 ${CUR[c]}</span><b>${fr(rnow(c,base),base)}</b></div>`).join('')}</div><div class="lbl">${status()}</div></div>`;
+  h+=`<div class="card"><div class="row"><h3>${t('rates')}</h3><button class="lnk" data-a="upd">↻ ${t('upd')}</button></div><div class="rg">${CK.filter(c=>c!==dc).map(c=>`<div class="rt"><span>1 ${CUR[c]}</span><b>${fr(rnow(c,dc),dc)}</b></div>`).join('')}</div><div class="lbl">${status()}</div></div>`;
   return h;
 }
 function tabAdd(b){
@@ -185,16 +191,17 @@ function tabAdd(b){
   <button class="main" data-a="add">${editId?t('save'):t('add')}</button>${editId?`<button class="sec" data-a="cedit">${t('cancel')}</button>`:''}</div>`;
 }
 function tabTbl(b){
-  const {H,P}=calc(b,ym),base=b.cur,sep=D.view==='sep',list=monthList(b);
-  let h=seg([['all',t('vAll',CUR[base])],['sep',t('vSep')]],D.view,'view');
+  const dc=dcur(),{H,P}=calc(b,ym,dc),base=b.cur,sep=D.view==='sep',list=monthList(b);
+  let h=seg([['all',t('vAll',CUR[dc])],['sep',t('vSep')]],D.view,'view');
   if(!list.length&&!H.open)return h+`<div class="card"><div class="empty">${t('nom')}</div></div>`;
-  if(sep)CK.filter(c=>P[c]&&(list.some(x=>x.cur===c)||P[c].open)).forEach(c=>{h+=tbl(list.filter(x=>x.cur===c),false,c,esc(t(c))+' '+CUR[c],P[c].open,base)});
-  else h+=tbl(list,true,base,esc(b.name)+' · '+CUR[base],H.open,base);
+  if(sep)CK.filter(c=>P[c]&&(list.some(x=>x.cur===c)||P[c].open)).forEach(c=>{h+=tbl(list.filter(x=>x.cur===c),false,c,esc(t(c))+' '+CUR[c],P[c].open,base,b)});
+  else h+=tbl(list,true,dc,esc(b.name)+' · '+CUR[dc],H.open,base,b);
   return h;
 }
 function tabSet(){
   return `<div class="card"><h3>${t('theme')}</h3>${segS(seg([['auto',t('tA')],['light',t('tL')],['dark',t('tD')]],ST.theme,'theme'))}</div>
   <div class="card"><h3>${t('lang')}</h3>${segS(seg([['uk','Українська'],['en','English'],['pl','Polski']],ST.lang,'lang'))}</div>
+  <div class="card"><h3>${t('dcur')}</h3><div class="lbl">${t('dcn')}</div>${segS(seg([['auto','Auto'],...CK.map(c=>[c,CUR[c]])],ST.dc,'dc'))}</div>
   <div class="card"><h3>${t('data')}</h3><div class="lbl">${t('dnote')}</div><button class="sec" data-a="bkp">${t('bkp')}</button>
   <label for="rs">${t('rst')}</label><textarea id="rs" rows="3" placeholder="${esc(t('rstPh'))}"></textarea><button class="sec${askR?' dng':''}" data-a="rstGo">${askR?t('rstSure'):t('rst')}</button></div>`;
 }
@@ -272,9 +279,10 @@ document.addEventListener('click',e=>{
   else if(a==='view'){D.view=v;saveD()}
   else if(a==='theme'){ST.theme=v;saveS();applyTheme()}
   else if(a==='lang'){ST.lang=v;saveS()}
+  else if(a==='dc'){ST.dc=v;saveS()}
   else if(a==='pick'){D.act=id;saveD();toast(t('picked',B().name))}
   else if(a==='edit'){const x=D.bals.find(z=>z.id===id);if(!x)return;M={k:'bal',id,name:x.name,cur:x.cur,color:x.color,init:(x.init/100).toFixed(2)};askb=null;renderModal();return}
-  else if(a==='new'){M={k:'bal',id:0,name:'',cur:D.cur,color:COL[D.bals.length%COL.length],init:'0'};askb=null;renderModal();return}
+  else if(a==='new'){M={k:'bal',id:0,name:'',cur:lcur(),color:COL[D.bals.length%COL.length],init:'0'};askb=null;renderModal();return}
   else if(a==='mcol'){grabM();M.color=v;renderModal();return}
   else if(a==='close'){closeM();return}
   else if(a==='msave'){
