@@ -5,24 +5,25 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tod=()=>{const d=new Date();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 const CUR={UAH:'₴',USD:'$',EUR:'€',PLN:'zł',GBP:'£'},CK=Object.keys(CUR),FOR=CK.filter(c=>c!=='UAH');
 const LOC={uk:'uk-UA',en:'en-GB',pl:'pl-PL'};
-const CO=['food','home','utils','transport','fun','health','clothes','other'],CI=['salary','side','gift','otherin'];
+const CO=['food','home','utils','transport','fun','health','clothes','fee','other'],CI=['salary','side','gift','otherin'];
 const OLD={'Їжа':'food','Житло':'home','Комунальні':'utils','Транспорт':'transport','Розваги':'fun','Здоров’я':'health','Одяг':'clothes','Інше':'other','Зарплата':'salary','Підробіток':'side','Подарунок':'gift'};
 const COL=['#2f7d68','#3b6fb6','#c4553d','#8a5fb3','#d49a2a','#4a4f57'];
 const IC={bal:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.3"/>',home:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',tbl:'<path d="M4 6h16M4 12h16M4 18h16"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
 const T={
-uk:{rateMan:'Курс операції (необов’язково)',rateManH:'Порожнє поле: поточний курс. Введіть фактичний курс, якщо він інший. Загальні курси не змінюються.',rateManE:'Змінюйте, лише якщо для запису потрібен інший курс.',badRate:'Некоректний курс',erSrc:'Джерело курсу: open.er-api.com',nbuSrc:'Джерело курсу: НБУ',manSrc:'Курс введено вручну',cap:'Загальний капітал (усі сальдо)',capN:'На кінець місяця, за курсами зараз',apN:'Операцій із приблизним курсом: {0} (старі записи без історичного курсу)',pdate:'дані від {0}',acc:'Рахунок',dcur:'Валюта режиму «Разом»',dcn:'Авто: валюта вибраного сальдо. Інша валюта перераховується за курсом зараз.',closeBal:'Баланс на кінець місяця',open:'З минулого',net:'Сальдо місяця',pctLine:'Витрати {0} доходів · Заощадження {1}',histBal:'За курсами операцій: {0}',init:'Початковий баланс',initNote:'Валюту не можна змінити, поки є записи',rateThen:'Курс на момент запису',rateNow:'Курс зараз',eqThen:'Еквівалент тоді',eqNow:'Еквівалент зараз',diff:'Різниця',approx:'Приблизно: точний курс на момент запису невідомий (старий запис)',liveSrc:'Джерело: онлайн-курс',snapSrc:'Джерело: вбудований курс НБУ',rateHint:'Курс зараз: 1 {0} = {1}',badAmt:'Введіть коректну суму та дату',saveErr:'Не вдалося зберегти дані на цьому пристрої',dropped:'Пропущено некоректних записів: {0}',editing:'Редагування запису',stale:'курси застарілі (понад 24 год)',rstSure:'Точно замінити всі дані?',deleted:'Видалено',saved:'Збережено',nb:'Сальдо',home:'Огляд',add:'Додати',tbl:'Таблиця',set:'Налаштування',left:'Залишилось',in:'Дохід',ex:'Витрата',exs:'Витрати',spent:'Витрачено {0}% доходу',perday:'Можна витрачати близько {0} на день (днів залишилось: {1})',where:'Куди йдуть гроші',noexp:'Витрат за цей місяць ще немає',recent:'Останні записи',norec:'Записів ще немає',del:'Видалити',sure:'Точно?',byc:'Залишок за валютами',vAll:'Разом {0}',vSep:'За валютами',rates:'Курси валют',upd:'Оновити',sLive:'Оновлено: {0}',sSnap:'Вбудовані курси НБУ від 08.12.2026',sOff:'Немає інтернету. Використовуються останні збережені курси',sErr:'Не вдалося оновити. Використовуються останні збережені курси',sBusy:'Оновлюю…',okr:'Курси оновлено',amt:'Сума',cur:'Валюта',cat:'Категорія',date:'Дата',note:'Нотатка (необов’язково)',ph:'Наприклад, «АТБ»',added:'Додано',colB:'Сальдо',tot:'Разом',nom:'Записів за цей місяць ще немає',bt:'Ваші сальдо',bs:'Торкніться сальдо, щоб працювати з ним: записи додаватимуться саме в нього',bnew:'Нове сальдо',name:'Назва',bph:'Наприклад, картка Mono',bcur:'Основна валюта',color:'Колір',mk:'Створити',edit:'Змінити',save:'Зберегти',cancel:'Скасувати',act:'Активне',sure2:'Точно? Усі записи цього сальдо зникнуть',picked:'Активне сальдо: {0}',theme:'Тема',tA:'Авто',tL:'Світла',tD:'Темна',lang:'Мова',data:'Дані й резервна копія',dnote:'Записи зберігаються лише на цьому пристрої. Зробіть копію, щоб не втратити їх.',bkp:'Скопіювати копію',rst:'Відновити з копії',rstPh:'Вставте сюди текст копії',copied:'Копію скопійовано',bad:'Не вдалося прочитати копію',rdone:'Відновлено',def:'Основне',UAH:'Гривня',USD:'Долар',EUR:'Євро',PLN:'Злотий',GBP:'Фунт',c_food:'Їжа',c_home:'Житло',c_utils:'Комунальні',c_transport:'Транспорт',c_fun:'Розваги',c_health:'Здоров’я',c_clothes:'Одяг',c_other:'Інше',c_salary:'Зарплата',c_side:'Підробіток',c_gift:'Подарунок',c_otherin:'Інше'},
-en:{rateMan:'Rate for this entry (optional)',rateManH:'Empty: current rate. Enter the actual rate if it differs. Global rates are not changed.',rateManE:'Change only if this entry needs another rate.',badRate:'Invalid rate',erSrc:'Rate source: open.er-api.com',nbuSrc:'Rate source: NBU',manSrc:'Rate entered manually',cap:'Total capital (all balances)',capN:'At month end, at current rates',apN:'Entries with an approximate rate: {0} (old entries without a historical rate)',pdate:'data from {0}',acc:'Account',dcur:'“Total” view currency',dcn:'Auto: currency of the selected balance. Another currency is converted at the current rate.',closeBal:'Balance at month end',open:'Carried over',net:'Month net',pctLine:'Spent {0} of income · Saved {1}',histBal:'At transaction-time rates: {0}',init:'Initial balance',initNote:'Currency can’t be changed while entries exist',rateThen:'Rate when recorded',rateNow:'Rate now',eqThen:'Equivalent then',eqNow:'Equivalent now',diff:'Difference',approx:'Approximate: the exact rate at the time is unknown (old entry)',liveSrc:'Source: online rate',snapSrc:'Source: built-in NBU rate',rateHint:'Rate now: 1 {0} = {1}',badAmt:'Enter a valid amount and date',saveErr:'Could not save data on this device',dropped:'Invalid entries skipped: {0}',editing:'Editing entry',stale:'rates are outdated (over 24 h)',rstSure:'Really replace all data?',deleted:'Deleted',saved:'Saved',nb:'Balances',home:'Overview',add:'Add',tbl:'Table',set:'Settings',left:'Left',in:'Income',ex:'Expense',exs:'Expenses',spent:'Spent {0}% of income',perday:'You can spend about {0} per day ({1} days left)',where:'Where the money goes',noexp:'No expenses this month yet',recent:'Recent entries',norec:'No entries yet',del:'Delete',sure:'Sure?',byc:'Balance by currency',vAll:'Total {0}',vSep:'By currency',rates:'Exchange rates',upd:'Update',sLive:'Updated: {0}',sSnap:'Built-in NBU rates from 08.12.2026',sOff:'No internet. Last saved rates are used',sErr:'Could not update. Last saved rates are used',sBusy:'Updating…',okr:'Rates updated',amt:'Amount',cur:'Currency',cat:'Category',date:'Date',note:'Note (optional)',ph:'E.g. “Tesco”',added:'Added',colB:'Balance',tot:'Total',nom:'No entries this month yet',bt:'Your balances',bs:'Tap a balance to work with it: new entries go into it',bnew:'New balance',name:'Name',bph:'E.g. Mono card',bcur:'Main currency',color:'Color',mk:'Create',edit:'Edit',save:'Save',cancel:'Cancel',act:'Active',sure2:'Sure? All entries of this balance will be lost',picked:'Active balance: {0}',theme:'Theme',tA:'Auto',tL:'Light',tD:'Dark',lang:'Language',data:'Data and backup',dnote:'Entries are stored only on this device. Make a copy so you don’t lose them.',bkp:'Copy backup',rst:'Restore from backup',rstPh:'Paste the backup text here',copied:'Backup copied',bad:'Could not read the backup',rdone:'Restored',def:'Main',UAH:'Hryvnia',USD:'Dollar',EUR:'Euro',PLN:'Zloty',GBP:'Pound',c_food:'Food',c_home:'Housing',c_utils:'Utilities',c_transport:'Transport',c_fun:'Fun',c_health:'Health',c_clothes:'Clothes',c_other:'Other',c_salary:'Salary',c_side:'Side income',c_gift:'Gift',c_otherin:'Other'},
-pl:{rateMan:'Kurs operacji (opcjonalnie)',rateManH:'Puste: aktualny kurs. Wpisz faktyczny kurs, jeśli jest inny. Kursy ogólne się nie zmieniają.',rateManE:'Zmieniaj tylko, jeśli wpis wymaga innego kursu.',badRate:'Niepoprawny kurs',erSrc:'Źródło kursu: open.er-api.com',nbuSrc:'Źródło kursu: NBU',manSrc:'Kurs wpisany ręcznie',cap:'Całkowity kapitał (wszystkie salda)',capN:'Na koniec miesiąca, po aktualnych kursach',apN:'Wpisy z przybliżonym kursem: {0} (stare wpisy bez kursu historycznego)',pdate:'dane z {0}',acc:'Konto',dcur:'Waluta widoku „Razem”',dcn:'Auto: waluta wybranego salda. Inna waluta jest przeliczana po aktualnym kursie.',closeBal:'Saldo na koniec miesiąca',open:'Z poprzednich',net:'Wynik miesiąca',pctLine:'Wydatki {0} przychodów · Oszczędności {1}',histBal:'Wg kursów z dnia operacji: {0}',init:'Saldo początkowe',initNote:'Waluty nie można zmienić, dopóki są wpisy',rateThen:'Kurs w chwili zapisu',rateNow:'Kurs teraz',eqThen:'Równowartość wtedy',eqNow:'Równowartość teraz',diff:'Różnica',approx:'Przybliżone: dokładny kurs z tamtej chwili jest nieznany (stary wpis)',liveSrc:'Źródło: kurs online',snapSrc:'Źródło: wbudowany kurs NBU',rateHint:'Kurs teraz: 1 {0} = {1}',badAmt:'Wpisz poprawną kwotę i datę',saveErr:'Nie udało się zapisać danych na tym urządzeniu',dropped:'Pominięto niepoprawnych wpisów: {0}',editing:'Edycja wpisu',stale:'kursy są nieaktualne (ponad 24 h)',rstSure:'Na pewno zastąpić wszystkie dane?',deleted:'Usunięto',saved:'Zapisano',nb:'Salda',home:'Przegląd',add:'Dodaj',tbl:'Tabela',set:'Ustawienia',left:'Pozostało',in:'Przychód',ex:'Wydatek',exs:'Wydatki',spent:'Wydano {0}% przychodu',perday:'Możesz wydawać około {0} dziennie (dni do końca: {1})',where:'Na co idą pieniądze',noexp:'Brak wydatków w tym miesiącu',recent:'Ostatnie wpisy',norec:'Brak wpisów',del:'Usuń',sure:'Na pewno?',byc:'Saldo według walut',vAll:'Razem {0}',vSep:'Wg walut',rates:'Kursy walut',upd:'Odśwież',sLive:'Zaktualizowano: {0}',sSnap:'Wbudowane kursy NBU z 08.12.2026',sOff:'Brak internetu. Używane są ostatnio zapisane kursy',sErr:'Nie udało się zaktualizować. Używane są ostatnio zapisane kursy',sBusy:'Aktualizuję…',okr:'Kursy zaktualizowane',amt:'Kwota',cur:'Waluta',cat:'Kategoria',date:'Data',note:'Notatka (opcjonalnie)',ph:'Np. „Biedronka”',added:'Dodano',colB:'Saldo',tot:'Razem',nom:'Brak wpisów w tym miesiącu',bt:'Twoje salda',bs:'Dotknij salda, aby z nim pracować: nowe wpisy trafią do niego',bnew:'Nowe saldo',name:'Nazwa',bph:'Np. karta Mono',bcur:'Waluta główna',color:'Kolor',mk:'Utwórz',edit:'Zmień',save:'Zapisz',cancel:'Anuluj',act:'Aktywne',sure2:'Na pewno? Wszystkie wpisy tego salda znikną',picked:'Aktywne saldo: {0}',theme:'Motyw',tA:'Auto',tL:'Jasny',tD:'Ciemny',lang:'Język',data:'Dane i kopia zapasowa',dnote:'Wpisy są zapisane tylko na tym urządzeniu. Zrób kopię, aby ich nie stracić.',bkp:'Skopiuj kopię',rst:'Przywróć z kopii',rstPh:'Wklej tutaj tekst kopii',copied:'Skopiowano kopię',bad:'Nie udało się odczytać kopii',rdone:'Przywrócono',def:'Główne',UAH:'Hrywna',USD:'Dolar',EUR:'Euro',PLN:'Złoty',GBP:'Funt',c_food:'Jedzenie',c_home:'Mieszkanie',c_utils:'Opłaty',c_transport:'Transport',c_fun:'Rozrywka',c_health:'Zdrowie',c_clothes:'Ubrania',c_other:'Inne',c_salary:'Pensja',c_side:'Dodatkowe',c_gift:'Prezent',c_otherin:'Inne'}};
+uk:{trfL:'Перекази (власні рахунки)',c_fee:'Комісії',c_transfer:'Переказ',trf:'Переказ',from:'Звідки',to:'Куди',sentA:'Сума списання',recvA:'Сума отримання',rateTr:'Курс переказу (необов’язково)',rateTrS:'Курс переказу',rateTrH:'порожнє: поточний курс. Введіть курс або суму отримання.',fee:'Комісія (необов’язково)',feeS:'Комісія',badTr:'Оберіть два різні сальдо',needTwo:'Для переказу потрібно щонайменше два сальдо',trDo:'Переказати',trDone:'Переказ збережено',rateMan:'Курс операції (необов’язково)',rateManH:'Порожнє поле: поточний курс. Введіть фактичний курс, якщо він інший. Загальні курси не змінюються.',rateManE:'Змінюйте, лише якщо для запису потрібен інший курс.',badRate:'Некоректний курс',erSrc:'Джерело курсу: open.er-api.com',nbuSrc:'Джерело курсу: НБУ',manSrc:'Курс введено вручну',cap:'Загальний капітал (усі сальдо)',capN:'На кінець місяця, за курсами зараз',apN:'Операцій із приблизним курсом: {0} (старі записи без історичного курсу)',pdate:'дані від {0}',acc:'Рахунок',dcur:'Валюта режиму «Разом»',dcn:'Авто: валюта вибраного сальдо. Інша валюта перераховується за курсом зараз.',closeBal:'Баланс на кінець місяця',open:'З минулого',net:'Сальдо місяця',pctLine:'Витрати {0} доходів · Заощадження {1}',histBal:'За курсами операцій: {0}',init:'Початковий баланс',initNote:'Валюту не можна змінити, поки є записи',rateThen:'Курс на момент запису',rateNow:'Курс зараз',eqThen:'Еквівалент тоді',eqNow:'Еквівалент зараз',diff:'Різниця',approx:'Приблизно: точний курс на момент запису невідомий (старий запис)',liveSrc:'Джерело: онлайн-курс',snapSrc:'Джерело: вбудований курс НБУ',rateHint:'Курс зараз: 1 {0} = {1}',badAmt:'Введіть коректну суму та дату',saveErr:'Не вдалося зберегти дані на цьому пристрої',dropped:'Пропущено некоректних записів: {0}',editing:'Редагування запису',stale:'курси застарілі (понад 24 год)',rstSure:'Точно замінити всі дані?',deleted:'Видалено',saved:'Збережено',nb:'Сальдо',home:'Огляд',add:'Додати',tbl:'Таблиця',set:'Налаштування',left:'Залишилось',in:'Дохід',ex:'Витрата',exs:'Витрати',spent:'Витрачено {0}% доходу',perday:'Можна витрачати близько {0} на день (днів залишилось: {1})',where:'Куди йдуть гроші',noexp:'Витрат за цей місяць ще немає',recent:'Останні записи',norec:'Записів ще немає',del:'Видалити',sure:'Точно?',byc:'Залишок за валютами',vAll:'Разом {0}',vSep:'За валютами',rates:'Курси валют',upd:'Оновити',sLive:'Оновлено: {0}',sSnap:'Вбудовані курси НБУ від 08.12.2026',sOff:'Немає інтернету. Використовуються останні збережені курси',sErr:'Не вдалося оновити. Використовуються останні збережені курси',sBusy:'Оновлюю…',okr:'Курси оновлено',amt:'Сума',cur:'Валюта',cat:'Категорія',date:'Дата',note:'Нотатка (необов’язково)',ph:'Наприклад, «АТБ»',added:'Додано',colB:'Сальдо',tot:'Разом',nom:'Записів за цей місяць ще немає',bt:'Ваші сальдо',bs:'Торкніться сальдо, щоб працювати з ним: записи додаватимуться саме в нього',bnew:'Нове сальдо',name:'Назва',bph:'Наприклад, картка Mono',bcur:'Основна валюта',color:'Колір',mk:'Створити',edit:'Змінити',save:'Зберегти',cancel:'Скасувати',act:'Активне',sure2:'Точно? Усі записи цього сальдо зникнуть. Другі частини переказів в інших сальдо стануть звичайними записами',picked:'Активне сальдо: {0}',theme:'Тема',tA:'Авто',tL:'Світла',tD:'Темна',lang:'Мова',data:'Дані й резервна копія',dnote:'Записи зберігаються лише на цьому пристрої. Зробіть копію, щоб не втратити їх.',bkp:'Скопіювати копію',rst:'Відновити з копії',rstPh:'Вставте сюди текст копії',copied:'Копію скопійовано',bad:'Не вдалося прочитати копію',rdone:'Відновлено',def:'Основне',UAH:'Гривня',USD:'Долар',EUR:'Євро',PLN:'Злотий',GBP:'Фунт',c_food:'Їжа',c_home:'Житло',c_utils:'Комунальні',c_transport:'Транспорт',c_fun:'Розваги',c_health:'Здоров’я',c_clothes:'Одяг',c_other:'Інше',c_salary:'Зарплата',c_side:'Підробіток',c_gift:'Подарунок',c_otherin:'Інше'},
+en:{trfL:'Transfers (own accounts)',c_fee:'Fees',c_transfer:'Transfer',trf:'Transfer',from:'From',to:'To',sentA:'Amount sent',recvA:'Amount received',rateTr:'Transfer rate (optional)',rateTrS:'Transfer rate',rateTrH:'empty: current rate. Enter a rate or the received amount.',fee:'Fee (optional)',feeS:'Fee',badTr:'Choose two different balances',needTwo:'You need at least two balances to transfer',trDo:'Transfer',trDone:'Transfer saved',rateMan:'Rate for this entry (optional)',rateManH:'Empty: current rate. Enter the actual rate if it differs. Global rates are not changed.',rateManE:'Change only if this entry needs another rate.',badRate:'Invalid rate',erSrc:'Rate source: open.er-api.com',nbuSrc:'Rate source: NBU',manSrc:'Rate entered manually',cap:'Total capital (all balances)',capN:'At month end, at current rates',apN:'Entries with an approximate rate: {0} (old entries without a historical rate)',pdate:'data from {0}',acc:'Account',dcur:'“Total” view currency',dcn:'Auto: currency of the selected balance. Another currency is converted at the current rate.',closeBal:'Balance at month end',open:'Carried over',net:'Month net',pctLine:'Spent {0} of income · Saved {1}',histBal:'At transaction-time rates: {0}',init:'Initial balance',initNote:'Currency can’t be changed while entries exist',rateThen:'Rate when recorded',rateNow:'Rate now',eqThen:'Equivalent then',eqNow:'Equivalent now',diff:'Difference',approx:'Approximate: the exact rate at the time is unknown (old entry)',liveSrc:'Source: online rate',snapSrc:'Source: built-in NBU rate',rateHint:'Rate now: 1 {0} = {1}',badAmt:'Enter a valid amount and date',saveErr:'Could not save data on this device',dropped:'Invalid entries skipped: {0}',editing:'Editing entry',stale:'rates are outdated (over 24 h)',rstSure:'Really replace all data?',deleted:'Deleted',saved:'Saved',nb:'Balances',home:'Overview',add:'Add',tbl:'Table',set:'Settings',left:'Left',in:'Income',ex:'Expense',exs:'Expenses',spent:'Spent {0}% of income',perday:'You can spend about {0} per day ({1} days left)',where:'Where the money goes',noexp:'No expenses this month yet',recent:'Recent entries',norec:'No entries yet',del:'Delete',sure:'Sure?',byc:'Balance by currency',vAll:'Total {0}',vSep:'By currency',rates:'Exchange rates',upd:'Update',sLive:'Updated: {0}',sSnap:'Built-in NBU rates from 08.12.2026',sOff:'No internet. Last saved rates are used',sErr:'Could not update. Last saved rates are used',sBusy:'Updating…',okr:'Rates updated',amt:'Amount',cur:'Currency',cat:'Category',date:'Date',note:'Note (optional)',ph:'E.g. “Tesco”',added:'Added',colB:'Balance',tot:'Total',nom:'No entries this month yet',bt:'Your balances',bs:'Tap a balance to work with it: new entries go into it',bnew:'New balance',name:'Name',bph:'E.g. Mono card',bcur:'Main currency',color:'Color',mk:'Create',edit:'Edit',save:'Save',cancel:'Cancel',act:'Active',sure2:'Sure? All entries of this balance will be lost. Matching parts of transfers in other balances become regular entries',picked:'Active balance: {0}',theme:'Theme',tA:'Auto',tL:'Light',tD:'Dark',lang:'Language',data:'Data and backup',dnote:'Entries are stored only on this device. Make a copy so you don’t lose them.',bkp:'Copy backup',rst:'Restore from backup',rstPh:'Paste the backup text here',copied:'Backup copied',bad:'Could not read the backup',rdone:'Restored',def:'Main',UAH:'Hryvnia',USD:'Dollar',EUR:'Euro',PLN:'Zloty',GBP:'Pound',c_food:'Food',c_home:'Housing',c_utils:'Utilities',c_transport:'Transport',c_fun:'Fun',c_health:'Health',c_clothes:'Clothes',c_other:'Other',c_salary:'Salary',c_side:'Side income',c_gift:'Gift',c_otherin:'Other'},
+pl:{trfL:'Przelewy (własne konta)',c_fee:'Prowizje',c_transfer:'Przelew',trf:'Przelew',from:'Z konta',to:'Na konto',sentA:'Kwota wysłana',recvA:'Kwota otrzymana',rateTr:'Kurs przelewu (opcjonalnie)',rateTrS:'Kurs przelewu',rateTrH:'puste: aktualny kurs. Wpisz kurs lub kwotę otrzymaną.',fee:'Prowizja (opcjonalnie)',feeS:'Prowizja',badTr:'Wybierz dwa różne salda',needTwo:'Do przelewu potrzebne są co najmniej dwa salda',trDo:'Przelej',trDone:'Zapisano przelew',rateMan:'Kurs operacji (opcjonalnie)',rateManH:'Puste: aktualny kurs. Wpisz faktyczny kurs, jeśli jest inny. Kursy ogólne się nie zmieniają.',rateManE:'Zmieniaj tylko, jeśli wpis wymaga innego kursu.',badRate:'Niepoprawny kurs',erSrc:'Źródło kursu: open.er-api.com',nbuSrc:'Źródło kursu: NBU',manSrc:'Kurs wpisany ręcznie',cap:'Całkowity kapitał (wszystkie salda)',capN:'Na koniec miesiąca, po aktualnych kursach',apN:'Wpisy z przybliżonym kursem: {0} (stare wpisy bez kursu historycznego)',pdate:'dane z {0}',acc:'Konto',dcur:'Waluta widoku „Razem”',dcn:'Auto: waluta wybranego salda. Inna waluta jest przeliczana po aktualnym kursie.',closeBal:'Saldo na koniec miesiąca',open:'Z poprzednich',net:'Wynik miesiąca',pctLine:'Wydatki {0} przychodów · Oszczędności {1}',histBal:'Wg kursów z dnia operacji: {0}',init:'Saldo początkowe',initNote:'Waluty nie można zmienić, dopóki są wpisy',rateThen:'Kurs w chwili zapisu',rateNow:'Kurs teraz',eqThen:'Równowartość wtedy',eqNow:'Równowartość teraz',diff:'Różnica',approx:'Przybliżone: dokładny kurs z tamtej chwili jest nieznany (stary wpis)',liveSrc:'Źródło: kurs online',snapSrc:'Źródło: wbudowany kurs NBU',rateHint:'Kurs teraz: 1 {0} = {1}',badAmt:'Wpisz poprawną kwotę i datę',saveErr:'Nie udało się zapisać danych na tym urządzeniu',dropped:'Pominięto niepoprawnych wpisów: {0}',editing:'Edycja wpisu',stale:'kursy są nieaktualne (ponad 24 h)',rstSure:'Na pewno zastąpić wszystkie dane?',deleted:'Usunięto',saved:'Zapisano',nb:'Salda',home:'Przegląd',add:'Dodaj',tbl:'Tabela',set:'Ustawienia',left:'Pozostało',in:'Przychód',ex:'Wydatek',exs:'Wydatki',spent:'Wydano {0}% przychodu',perday:'Możesz wydawać około {0} dziennie (dni do końca: {1})',where:'Na co idą pieniądze',noexp:'Brak wydatków w tym miesiącu',recent:'Ostatnie wpisy',norec:'Brak wpisów',del:'Usuń',sure:'Na pewno?',byc:'Saldo według walut',vAll:'Razem {0}',vSep:'Wg walut',rates:'Kursy walut',upd:'Odśwież',sLive:'Zaktualizowano: {0}',sSnap:'Wbudowane kursy NBU z 08.12.2026',sOff:'Brak internetu. Używane są ostatnio zapisane kursy',sErr:'Nie udało się zaktualizować. Używane są ostatnio zapisane kursy',sBusy:'Aktualizuję…',okr:'Kursy zaktualizowane',amt:'Kwota',cur:'Waluta',cat:'Kategoria',date:'Data',note:'Notatka (opcjonalnie)',ph:'Np. „Biedronka”',added:'Dodano',colB:'Saldo',tot:'Razem',nom:'Brak wpisów w tym miesiącu',bt:'Twoje salda',bs:'Dotknij salda, aby z nim pracować: nowe wpisy trafią do niego',bnew:'Nowe saldo',name:'Nazwa',bph:'Np. karta Mono',bcur:'Waluta główna',color:'Kolor',mk:'Utwórz',edit:'Zmień',save:'Zapisz',cancel:'Anuluj',act:'Aktywne',sure2:'Na pewno? Wszystkie wpisy tego salda znikną. Drugie części przelewów na innych saldach staną się zwykłymi wpisami',picked:'Aktywne saldo: {0}',theme:'Motyw',tA:'Auto',tL:'Jasny',tD:'Ciemny',lang:'Język',data:'Dane i kopia zapasowa',dnote:'Wpisy są zapisane tylko na tym urządzeniu. Zrób kopię, aby ich nie stracić.',bkp:'Skopiuj kopię',rst:'Przywróć z kopii',rstPh:'Wklej tutaj tekst kopii',copied:'Skopiowano kopię',bad:'Nie udało się odczytać kopii',rdone:'Przywrócono',def:'Główne',UAH:'Hrywna',USD:'Dolar',EUR:'Euro',PLN:'Złoty',GBP:'Funt',c_food:'Jedzenie',c_home:'Mieszkanie',c_utils:'Opłaty',c_transport:'Transport',c_fun:'Rozrywka',c_health:'Zdrowie',c_clothes:'Ubrania',c_other:'Inne',c_salary:'Pensja',c_side:'Dodatkowe',c_gift:'Prezent',c_otherin:'Inne'}};
 /* ---- стан і збереження ---- */
 const K='budget-v1',KS='rb-set',VER=2,DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
 let D={v:VER,tx:[],bals:[],act:0,view:'all',cur:'UAH',rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
-let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
-const blank=()=>({amt:'',note:'',date:tod(),cat:'',cur:'',bid:0,rate:''});
+let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
+const blank=()=>({amt:'',note:'',date:tod(),cat:'',cur:'',bid:0,rate:'',from:0,to:0,recv:'',fee:''});
 let draft=blank();
 const t=(k,...a)=>((T[ST.lang]||T.uk)[k]??T.uk[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function toast(m){const e=$('#toast');if(!e)return;e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
 const lcur=()=>({uk:'UAH',en:'USD',pl:'PLN'}[ST.lang]||'UAH');
+const DEFN=['Основне','Main','Główne'];
 const mn=a=>Math.round(a*1e10)/1e10;
 const RSRC=['live','er','nbu','snap','man'];
 const conv=(a,r)=>{const sg=a<0?-1:1;return sg*Number((BigInt(Math.abs(a))*BigInt(Math.round(r*1e10))+5000000000n)/10000000000n)};
@@ -42,23 +43,29 @@ const rnow=(c,base)=>mn(R(c)/R(base));
 function norm(d){
   let drop=0;
   const ids=new Set();
-  const bals=(Array.isArray(d.bals)?d.bals:[]).filter(b=>b&&typeof b==='object').map((b,i)=>({id:Number.isSafeInteger(b.id)?b.id:0,name:String(b.name||'').slice(0,30)||T[ST.lang].def,cur:CUR[b.cur]?b.cur:'UAH',color:COL.includes(b.color)?b.color:COL[i%COL.length],init:Number.isSafeInteger(b.init)?b.init:0}));
-  if(!bals.length)bals.push({id:0,name:T[ST.lang].def,cur:lcur(),color:COL[0],init:0});
+  const bals=(Array.isArray(d.bals)?d.bals:[]).filter(b=>b&&typeof b==='object').map((b,i)=>({id:Number.isSafeInteger(b.id)?b.id:0,name:String(b.name||'').slice(0,30)||T[ST.lang].def,cur:CUR[b.cur]?b.cur:'UAH',color:COL.includes(b.color)?b.color:COL[i%COL.length],init:Number.isSafeInteger(b.init)?b.init:0,dn:(b.dn||!String(b.name||'').trim()||DEFN.includes(String(b.name).trim()))?1:0}));
+  if(!bals.length)bals.push({id:0,name:T[ST.lang].def,cur:lcur(),color:COL[0],init:0,dn:1});
   bals.forEach(b=>{if(!b.id||ids.has(b.id))b.id=uid();ids.add(b.id);uids.add(b.id)});
   const bm=new Map(bals.map(b=>[b.id,b])),tx=[];
   (Array.isArray(d.tx)?d.tx:[]).forEach(x=>{
     if(!x||typeof x!=='object'){drop++;return}
-    const b=bm.get(x.bid)||bals[0],type=x.type==='in'?'in':x.type==='out'?'out':null;
+    const b=bm.get(x.bid)||bals[0],type=['in','out','tin','tout'].includes(x.type)?x.type:null,isT=type==='tin'||type==='tout';
     const cur=x.cur===undefined?'UAH':(CUR[x.cur]?x.cur:null);
     let a=Number.isSafeInteger(x.a)?x.a:(x.a===undefined&&Number.isFinite(Number(x.amt))?Math.round(Number(x.amt)*100):0);
     if(!type||!cur||!(a>0)||!validDate(x.date)){drop++;return}
     let cat=OLD[x.cat]||x.cat;if(x.cat==='Інше'&&type==='in')cat='otherin';
-    if(!(type==='in'?CI:CO).includes(cat))cat=type==='in'?'otherin':'other';
+    if(isT)cat='transfer';else if(!(type==='in'?CI:CO).includes(cat))cat=type==='in'?'otherin':'other';
     let rate=x.rate>0?mn(x.rate):0,eq=Number.isSafeInteger(x.eq)&&x.eq>0?x.eq:0,ap=!!x.ap;
     if(cur===b.cur){rate=1;eq=a;ap=false}
     else if(!rate||!eq){rate=rnow(cur,b.cur);eq=conv(a,rate);ap=true}
     const id=Number.isSafeInteger(x.id)&&!ids.has(x.id)?x.id:uid();ids.add(id);uids.add(id);
-    tx.push({id,bid:b.id,type,a,cur,cat,note:String(x.note||'').slice(0,200),date:x.date,rate,eq,ap,rs:RSRC.includes(x.rs)?x.rs:'snap',c:Number(x.c)||0,e:Number(x.e)||0});
+    tx.push({id,bid:b.id,type,a,cur,cat,note:String(x.note||'').slice(0,200),date:x.date,rate,eq,ap,rs:RSRC.includes(x.rs)?x.rs:'snap',c:Number(x.c)||0,e:Number(x.e)||0,gid:Number.isSafeInteger(x.gid)&&x.gid>0?x.gid:0,trate:x.trate>0?mn(x.trate):0,trs:RSRC.includes(x.trs)?x.trs:'snap'});
+  });
+  const gs={};tx.forEach(x=>{if(x.gid&&(x.type==='tin'||x.type==='tout')){const q=gs[x.gid]||(gs[x.gid]={tin:0,tout:0});q[x.type]++}});
+  tx.forEach(x=>{
+    const tr=x.type==='tin'||x.type==='tout',q=gs[x.gid],okp=q&&q.tin===1&&q.tout===1;
+    if(tr&&!okp){x.type=x.type==='tin'?'in':'out';x.cat=x.type==='in'?'otherin':'other';x.gid=0;x.trate=0}
+    else if(!tr&&x.gid&&!okp)x.gid=0;
   });
   return {bals,tx,drop};
 }
@@ -84,12 +91,19 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 if(dropped)setTimeout(()=>toast(t('dropped',dropped)),600);
 /* ---- допоміжне ---- */
 const dcur=()=>CUR[ST.dc]?ST.dc:B().cur;
+const bn=b=>b.dn?t('def'):b.name;
 const B=()=>D.bals.find(b=>b.id===D.act)||D.bals[0];
 const fm=(c,cu)=>(c/100).toLocaleString(LOC[ST.lang],{minimumFractionDigits:2,maximumFractionDigits:2})+' '+CUR[cu];
 const fr=(n,cu)=>n.toLocaleString(LOC[ST.lang],{maximumFractionDigits:n<1?6:4})+' '+CUR[cu];
 const pf=n=>n.toLocaleString(LOC[ST.lang],{maximumFractionDigits:1})+'%';
 const sg=n=>(n>0?'+':n<0?'−':'')+'';
 const cn=k=>t('c_'+k);
+const isTr=x=>x.type==='tin'||x.type==='tout';
+const catLabel=x=>{
+  if(!isTr(x))return cn(x.cat);
+  const q=D.tx.find(z=>z.gid===x.gid&&z.id!==x.id&&isTr(z)),qb=q&&D.bals.find(z=>z.id===q.bid);
+  return cn('transfer')+(qb?(x.type==='tout'?' → ':' ← ')+bn(qb):'');
+};
 function applyTheme(){
   if(ST.theme==='auto')document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme',ST.theme);
@@ -100,19 +114,20 @@ function applyTheme(){
 function calc(b,ymv,dc){
   dc=dc||b.cur;
   const end=ymv+'-31',start=ymv+'-01',P={};
-  const g=c=>P[c]||(P[c]={open:c===b.cur?b.init:0,close:c===b.cur?b.init:0,inc:0,out:0,by:{}});
+  const g=c=>P[c]||(P[c]={open:c===b.cur?b.init:0,close:c===b.cur?b.init:0,inc:0,out:0,tr:0,by:{}});
   const cvt=x=>dc===b.cur?x.eq:(x.cur===dc?x.a:cvr(x.eq,b.cur,dc));
   const i0=dc===b.cur?b.init:cvr(b.init,b.cur,dc);
-  const H={open:i0,close:i0,inc:0,out:0,by:{}};
+  const H={open:i0,close:i0,inc:0,out:0,tr:0,by:{}};
   D.tx.forEach(x=>{
     if(x.bid!==b.id||x.date>end)return;
-    const s=x.type==='in'?1:-1,p=g(x.cur),hv=cvt(x);
+    const s=(x.type==='in'||x.type==='tin')?1:-1,p=g(x.cur),hv=cvt(x);
     H.close+=s*hv;p.close+=s*x.a;
     if(x.date<start){H.open+=s*hv;p.open+=s*x.a}
-    else{
+    else if(x.type==='in'||x.type==='out'){
       const k=s>0?'inc':'out';H[k]+=hv;p[k]+=x.a;
       if(s<0){H.by[x.cat]=(H.by[x.cat]||0)+hv;p.by[x.cat]=(p.by[x.cat]||0)+x.a}
     }
+    else if(isTr(x)){H.tr+=s*hv;p.tr+=s*x.a}
   });
   g(b.cur);
   H.now=Object.entries(P).reduce((z,[c,p])=>z+cvr(p.close,c,dc),0);
@@ -129,7 +144,7 @@ function hero(s,c,lbl,now,y,m){
   return `<section class="hero"><div class="hl">${t('closeBal')} · ${lbl}</div><div class="hbig">${fm(bal,c)}</div>
   <div class="hrow"><span>${t('open')} ${fm(s.open,c)}</span><span>${t('net')} ${net>0?'+':''}${fm(net,c)}</span></div>
   <div class="hrow" style="margin-top:4px"><span>▲ ${t('in')} ${fm(s.inc,c)}</span><span>▼ ${t('exs')} ${fm(s.out,c)}</span></div>
-  <div class="hbar"><i style="width:${pe==null?0:Math.min(100,Math.max(0,pe))}%"></i></div><div class="hs">${t('pctLine',pe==null?'—':pf(pe),ps==null?'—':pf(ps))}</div>
+  ${s.tr?`<div class="hs" style="margin-top:4px">${t('trfL')}: ${s.tr>0?'+':''}${fm(s.tr,c)}</div>`:''}<div class="hbar"><i style="width:${pe==null?0:Math.min(100,Math.max(0,pe))}%"></i></div><div class="hs">${t('pctLine',pe==null?'—':pf(pe),ps==null?'—':pf(ps))}</div>
   ${now!=null&&now!==s.close?`<div class="hs">${t('histBal',fm(s.close,c))}</div>`:''}${hint}</section>`;
 }
 function cats(by,out,c){
@@ -140,10 +155,10 @@ function tbl(rows,useEq,c,lbl,open,base,b){
   let run=open,inc=0,out=0;
   let h=`<div class="card"><h3>${lbl}</h3><div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('cat')}</th><th>${t('in')}</th><th>${t('ex')}</th><th>${t('colB')}</th></tr></thead><tbody><tr class="o"><td></td><td>${t('open')}</td><td></td><td></td><td>${fm(open,c)}</td></tr>`;
   rows.forEach(x=>{
-    const isIn=x.type==='in',v=useEq?(c===b.cur?x.eq:(x.cur===c?x.a:cvr(x.eq,b.cur,c))):x.a;
-    run+=isIn?v:-v;if(isIn)inc+=v;else out+=v;
+    const isIn=x.type==='in'||x.type==='tin',trn=isTr(x),v=useEq?(c===b.cur?x.eq:(x.cur===c?x.a:cvr(x.eq,b.cur,c))):x.a;
+    run+=isIn?v:-v;if(!trn){if(isIn)inc+=v;else out+=v}
     const sub=useEq&&x.cur!==c?`<small>${fm(x.a,x.cur)}${c===b.cur?` × ${fr(x.rate,base)}${x.ap?' ≈':''}`:' ≈'}</small>`:'';
-    h+=`<tr data-a="txd" data-id="${x.id}"><td>${x.date.slice(8)}.${x.date.slice(5,7)}</td><td>${esc(cn(x.cat))}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="in">${isIn?fm(v,c)+sub:''}</td><td class="out">${isIn?'':fm(v,c)+sub}</td><td class="${run<0?'out':''}">${fm(run,c)}</td></tr>`;
+    h+=`<tr data-a="txd" data-id="${x.id}"><td>${x.date.slice(8)}.${x.date.slice(5,7)}</td><td>${esc(catLabel(x))}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="${trn?'mut':'in'}">${isIn?fm(v,c)+sub:''}</td><td class="${trn?'mut':'out'}">${isIn?'':fm(v,c)+sub}</td><td class="${run<0?'out':''}">${fm(run,c)}</td></tr>`;
   });
   return h+`</tbody><tfoot><tr><td colspan="2">${t('tot')}</td><td class="in">${fm(inc,c)}</td><td class="out">${fm(out,c)}</td><td class="${run<0?'out':''}">${fm(run,c)}</td></tr></tfoot></table></div></div>`;
 }
@@ -164,13 +179,13 @@ function capCard(){
   return `<div class="card"><h3>${t('cap')}</h3><div class="lbl">${t('capN')}</div>`+CK.map(X=>{const v=Object.entries(nat).reduce((z,[c,n])=>z+cvr(n,c,X),0);return `<div class="row" style="padding:6px 0"><span>${esc(t(X))}</span><b class="${v<0?'out':''}">${fm(v,X)}</b></div>`}).join('')+'</div>';
 }
 const optC=(sel,dis)=>`<select id="mc"${dis?' disabled':''}>`+CK.map(c=>`<option value="${c}"${c===sel?' selected':''}>${CUR[c]} ${esc(t(c))}</option>`).join('')+'</select>';
-const recRow=(x,b)=>`<div class="rec" data-a="txd" data-id="${x.id}"><div>${esc(cn(x.cat))}${x.note?` · ${esc(x.note)}`:''}<small>${x.date.slice(8)}.${x.date.slice(5,7)}${x.cur!==b.cur?` · ${x.ap?'≈ ':''}${fm(x.eq,b.cur)} · ×${fr(x.rate,b.cur)}`:''}</small></div><b class="${x.type==='in'?'in':'out'}">${x.type==='in'?'+':'−'}${fm(x.a,x.cur)}</b></div>`;
+const recRow=(x,b)=>`<div class="rec" data-a="txd" data-id="${x.id}"><div>${esc(catLabel(x))}${x.note?` · ${esc(x.note)}`:''}<small>${x.date.slice(8)}.${x.date.slice(5,7)}${x.cur!==b.cur?` · ${x.ap?'≈ ':''}${fm(x.eq,b.cur)} · ×${fr(x.rate,b.cur)}`:''}</small></div><b class="${isTr(x)?'mut':x.type==='in'?'in':'out'}">${x.type==='in'||x.type==='tin'?'+':'−'}${fm(x.a,x.cur)}</b></div>`;
 /* ---- вкладки ---- */
 function tabBal(){
   let h=`<div class="ptitle">${t('bt')}</div><p class="sub">${t('bs')}</p>`;
   D.bals.forEach(x=>{
     const {H}=calc(x,ym),on=x.id===D.act;
-    h+=`<div class="card bc${on?' on':''}" style="--bc:${x.color}" data-a="pick" data-id="${x.id}"><div class="row"><div><b>${esc(x.name)}</b><div class="lbl">${esc(t(x.cur))} ${CUR[x.cur]}</div></div>${on?`<span class="badge">✓ ${t('act')}</span>`:''}</div>
+    h+=`<div class="card bc${on?' on':''}" style="--bc:${x.color}" data-a="pick" data-id="${x.id}"><div class="row"><div><b>${esc(bn(x))}</b><div class="lbl">${esc(t(x.cur))} ${CUR[x.cur]}</div></div>${on?`<span class="badge">✓ ${t('act')}</span>`:''}</div>
     <div class="bnum ${H.now<0?'out':''}">${fm(H.now,x.cur)}</div>
     <div class="row lbl"><span>▲ ${fm(H.inc,x.cur)} &nbsp; ▼ ${fm(H.out,x.cur)}</span><button class="lnk" data-a="edit" data-id="${x.id}">${t('edit')}</button></div>
     ${on?`<div class="qa"><button data-a="tab" data-t="home">${t('home')}</button><button class="pri" data-a="tab" data-t="add">＋ ${t('add')}</button></div>`:''}</div>`;
@@ -183,7 +198,7 @@ function tabHome(b,y,m){
   let h=seg([['all',t('vAll',CUR[dc])],['sep',t('vSep')]],D.view,'view');
   if(sep)cs.forEach(c=>{const p=P[c];h+=hero(p,c,esc(t(c))+' '+CUR[c],null,y,m)+cats(p.by,p.out,c)});
   else{
-    h+=hero(H,dc,esc(b.name),H.now,y,m)+cats(H.by,H.out,dc);
+    h+=hero(H,dc,esc(bn(b)),H.now,y,m)+cats(H.by,H.out,dc);
     if(cs.some(c=>c!==dc))h+=`<div class="card"><h3>${t('byc')}</h3>`+cs.map(c=>{const p=P[c];return `<div class="row" style="padding:6px 0"><span>${esc(t(c))}</span><span class="${p.close<0?'out':''}">${fm(p.close,c)}${c!==dc?` <span class="lbl">≈ ${fm(cvr(p.close,c,dc),dc)}</span>`:''}</span></div>`}).join('')+'</div>';
   }
   h+=capCard();
@@ -191,15 +206,34 @@ function tabHome(b,y,m){
   h+=`<div class="card"><div class="row"><h3>${t('rates')}</h3><button class="lnk" data-a="upd">↻ ${t('upd')}</button></div><div class="rg">${CK.filter(c=>c!==dc).map(c=>`<div class="rt"><span>1 ${CUR[c]}</span><b>${fr(rnow(c,dc),dc)}</b></div>`).join('')}</div><div class="lbl">${status()}</div>${D.tx.some(x=>x.bid===b.id&&x.ap)?`<div class="lbl" style="margin-top:6px">≈ ${t('apN',D.tx.filter(x=>x.bid===b.id&&x.ap).length)}</div>`:''}</div>`;
   return h;
 }
+function tabTr(b){
+  const sg3=editG?'':seg([['in',t('in')],['out',t('ex')],['tr',t('trf')]],ft,'type');
+  if(D.bals.length<2)return `<div class="card">${sg3}<div class="empty">${t('needTwo')}</div><button class="main" data-a="new">＋ ${t('bnew')}</button></div>`;
+  if(!D.bals.some(z=>z.id===draft.from))draft.from=b.id;
+  if(draft.to===draft.from||!D.bals.some(z=>z.id===draft.to))draft.to=(D.bals.find(z=>z.id!==draft.from)||{}).id;
+  const fa=D.bals.find(z=>z.id===draft.from),ta=D.bals.find(z=>z.id===draft.to),fx=fa.cur!==ta.cur;
+  const chips=(k,sel)=>`<div class="chips">${D.bals.map(z=>`<button class="chip${z.id===sel?' on':''}" data-a="${k}" data-id="${z.id}">${esc(bn(z))} · ${CUR[z.cur]}</button>`).join('')}</div>`;
+  return `<div class="card">${editG?`<h3>${t('editing')}</h3>`:''}${sg3}
+  <label style="margin-top:${editG?'14':'0'}px">${t('from')}</label>${chips('tfrom',fa.id)}
+  <label>${t('to')}</label>${chips('tto',ta.id)}
+  <label for="amt">${t('sentA')} (${CUR[fa.cur]})</label><input id="amt" class="amt" type="text" inputmode="decimal" placeholder="0" value="${esc(draft.amt)}">
+  ${fx?`<label for="rv">${t('recvA')} (${CUR[ta.cur]})</label><input id="rv" type="text" inputmode="decimal" placeholder="0" value="${esc(draft.recv||'')}">
+  <label for="rt">${t('rateTr')}</label><input id="rt" type="text" inputmode="decimal" placeholder="${esc(String(rnow(fa.cur,ta.cur)))}" value="${esc(draft.rate||'')}"><div class="lbl">1 ${CUR[fa.cur]} = ${fr(rnow(fa.cur,ta.cur),ta.cur)} · ${t('rateTrH')}</div>`:''}
+  <label for="fee">${t('fee')} (${CUR[fa.cur]})</label><input id="fee" type="text" inputmode="decimal" placeholder="0" value="${esc(draft.fee||'')}">
+  <label for="dt">${t('date')}</label><input id="dt" type="date" value="${draft.date}">
+  <label for="nt">${t('note')}</label><input id="nt" type="text" maxlength="200" placeholder="${esc(t('ph'))}" value="${esc(draft.note)}">
+  <button class="main" data-a="add">${editG?t('save'):t('trDo')}</button>${editG?`<button class="sec" data-a="cedit">${t('cancel')}</button>`:''}</div>`;
+}
 function tabAdd(b){
+  if(ft==='tr')return tabTr(b);
   const cs=ft==='in'?CI:CO;if(!cs.includes(draft.cat))draft.cat=cs[0];if(!CUR[draft.cur])draft.cur=b.cur;
   const ex=editId&&D.tx.find(z=>z.id===editId);
   if(ex&&!D.bals.some(z=>z.id===draft.bid))draft.bid=ex.bid;
   const tb=ex?D.bals.find(z=>z.id===draft.bid):b;
   const rh=draft.cur===tb.cur?'':(ex&&ex.cur===draft.cur&&ex.bid===tb.id?`<div class="lbl">${t('rateThen')}: 1 ${CUR[draft.cur]} = ${fr(ex.rate,tb.cur)}${ex.ap?' ≈':''}</div>`:`<div class="lbl">${t('rateHint',CUR[draft.cur],fr(rnow(draft.cur,tb.cur),tb.cur))}</div>`);
   const rin=draft.cur!==tb.cur?`<label for="rt">${t('rateMan')}</label><input id="rt" type="text" inputmode="decimal" placeholder="${esc(String(rnow(draft.cur,tb.cur)))}" value="${esc(draft.rate||'')}"><div class="lbl">${t(ex?'rateManE':'rateManH')}</div>`:'';
-  const accs=ex&&D.bals.length>1?`<label>${t('acc')}</label><div class="chips">${D.bals.map(z=>`<button class="chip${z.id===draft.bid?' on':''}" data-a="pbid" data-id="${z.id}">${esc(z.name)} · ${CUR[z.cur]}</button>`).join('')}</div>`:'';
-  return `<div class="card">${editId?`<h3>${t('editing')}</h3>`:''}${seg([['in',t('in')],['out',t('ex')]],ft,'type')}${accs}
+  const accs=ex&&D.bals.length>1?`<label>${t('acc')}</label><div class="chips">${D.bals.map(z=>`<button class="chip${z.id===draft.bid?' on':''}" data-a="pbid" data-id="${z.id}">${esc(bn(z))} · ${CUR[z.cur]}</button>`).join('')}</div>`:'';
+  return `<div class="card">${editId?`<h3>${t('editing')}</h3>`:''}${seg(editId?[['in',t('in')],['out',t('ex')]]:[['in',t('in')],['out',t('ex')],['tr',t('trf')]],ft,'type')}${accs}
   <label for="amt"${accs?'':' style="margin-top:0"'}>${t('amt')}</label><input id="amt" class="amt" type="text" inputmode="decimal" placeholder="0" value="${esc(draft.amt)}">
   <label>${t('cur')}</label><div class="chips">${CK.map(c=>`<button class="chip${c===draft.cur?' on':''}" data-a="pcur" data-v="${c}">${CUR[c]} ${c}</button>`).join('')}</div>${rh}${rin}
   <label>${t('cat')}</label><div class="chips">${cs.map(c=>`<button class="chip${c===draft.cat?' on':''}" data-a="pcat" data-v="${c}">${esc(cn(c))}</button>`).join('')}</div>
@@ -212,7 +246,7 @@ function tabTbl(b){
   let h=seg([['all',t('vAll',CUR[dc])],['sep',t('vSep')]],D.view,'view');
   if(!list.length&&!H.open)return h+`<div class="card"><div class="empty">${t('nom')}</div></div>`;
   if(sep)CK.filter(c=>P[c]&&(list.some(x=>x.cur===c)||P[c].open)).forEach(c=>{h+=tbl(list.filter(x=>x.cur===c),false,c,esc(t(c))+' '+CUR[c],P[c].open,base,b)});
-  else h+=tbl(list,true,dc,esc(b.name)+' · '+CUR[dc],H.open,base,b);
+  else h+=tbl(list,true,dc,esc(bn(b))+' · '+CUR[dc],H.open,base,b);
   return h;
 }
 function tabSet(){
@@ -227,7 +261,7 @@ function render(){
   const b=B(),[y,m]=ym.split('-').map(Number);
   let h='';
   if(tab==='set')h+=`<div class="ptitle">${t('set')}</div>`;
-  else h+=`<button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${esc(b.name)}</span><em>${CUR[b.cur]}</em></button><div class="mnav"><button class="ib" data-a="prev" aria-label="‹">‹</button><b>${new Date(y,m-1,1).toLocaleDateString(LOC[ST.lang],{month:'long',year:'numeric'})}</b><button class="ib" data-a="next" aria-label="›">›</button></div>`;
+  else h+=`<button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><div class="mnav"><button class="ib" data-a="prev" aria-label="‹">‹</button><b>${new Date(y,m-1,1).toLocaleDateString(LOC[ST.lang],{month:'long',year:'numeric'})}</b><button class="ib" data-a="next" aria-label="›">›</button></div>`;
   h+={bal:()=>tabBal(),home:()=>tabHome(b,y,m),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:tabSet}[tab]();
   $('#app').innerHTML=h;
   $('#nav').innerHTML=['bal','home','add','tbl','set'].map(k=>`<button data-a="tab" data-t="${k}" class="${tab===k?'on':''}"><svg viewBox="0 0 24 24">${IC[k]}</svg>${t(k==='bal'?'nb':k)}</button>`).join('');
@@ -244,10 +278,51 @@ function txSheet(x,b){
   }
   return h+`<button class="main" data-a="txedit">${t('edit')}</button><button class="sec dng" data-a="txdel">${askb===x.id?t('sure'):t('del')}</button><button class="sec" data-a="close">${t('cancel')}</button>`;
 }
+function trSheet(gid){
+  const L=D.tx.filter(z=>z.gid===gid),o=L.find(z=>z.type==='tout'),i=L.find(z=>z.type==='tin'),f=L.find(z=>z.cat==='fee'&&z.type==='out');
+  if(!o||!i)return null;
+  const fa=D.bals.find(z=>z.id===o.bid),ta=D.bals.find(z=>z.id===i.bid);if(!fa||!ta)return null;
+  const d=o.date,kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  let h=`<h3 style="font-size:20px">${t('trf')} · ${d.slice(8)}.${d.slice(5,7)}.${d.slice(0,4)}</h3>`+kv(t('from'),esc(bn(fa)))+kv(t('to'),esc(bn(ta)))+kv(t('sentA'),fm(o.a,o.cur))+kv(t('recvA'),fm(i.a,i.cur));
+  if(o.cur!==i.cur)h+=kv(t('rateTrS'),`1 ${CUR[o.cur]} = ${fr(o.trate||mn(i.a/o.a),i.cur)}`)+`<div class="lbl">${t({live:'liveSrc',er:'erSrc',nbu:'nbuSrc',man:'manSrc'}[o.trs]||'snapSrc')}</div>`;
+  if(f)h+=kv(t('feeS'),fm(f.a,f.cur));
+  if(o.note)h+=`<div class="lbl" style="margin-top:8px">${esc(o.note)}</div>`;
+  return h+`<button class="main" data-a="tredit">${t('edit')}</button><button class="sec dng" data-a="trdel">${askb===gid?t('sure'):t('del')}</button><button class="sec" data-a="close">${t('cancel')}</button>`;
+}
+function saveTr(){
+  grab();
+  const fa=D.bals.find(z=>z.id===draft.from),ta=D.bals.find(z=>z.id===draft.to);
+  if(!fa||!ta||fa.id===ta.id){toast(t('badTr'));return false}
+  const sent=parseMoney(draft.amt,false),feeS=String(draft.fee||'').trim(),fee=feeS?parseMoney(feeS,false):0;
+  if(!sent||sent<=0||!validDate(draft.date)||fee===null){toast(t('badAmt'));return false}
+  const old=editG?D.tx.filter(z=>z.gid===editG):[],lo=old.find(z=>z.type==='tout'),li=old.find(z=>z.type==='tin'),lf=old.find(z=>z.cat==='fee'&&z.type==='out');
+  let recv=sent,trate=1,trs='snap';
+  if(fa.cur!==ta.cur){
+    const rvS=String(draft.recv||'').trim(),rv=rvS?parseMoney(rvS,false):null,rr=parseRate(draft.rate);
+    if(rvS&&!(rv>0)){toast(t('badAmt'));return false}
+    if(Number.isNaN(rr)){toast(t('badRate'));return false}
+    if(rv){recv=rv;trate=mn(rv/sent);trs='man'}
+    else if(rr){
+      const un=lo&&li&&lo.cur===fa.cur&&li.cur===ta.cur&&li.trate===rr&&lo.a===sent;
+      trate=rr;trs=un?lo.trs:'man';recv=un?li.a:conv(sent,rr);
+    }else{trate=rnow(fa.cur,ta.cur);recv=conv(sent,trate);trs=D.rt.src==='live'?(D.rt.by||'live'):'snap'}
+    if(!(recv>0)){toast(t('badAmt'));return false}
+  }
+  const now=Date.now(),sig=['tr',editG||0,fa.id,ta.id,sent,recv,fee,draft.date,draft.note.trim()].join('|');
+  if(sig===lastSig&&now-lastAt<2500)return false;
+  lastSig=sig;lastAt=now;
+  const gid=editG||uid(),note=draft.note.trim().slice(0,200);
+  const base={gid,cat:'transfer',note,date:draft.date,rate:1,ap:false,rs:'snap',c:(lo&&lo.c)||now,e:now,trate,trs};
+  const recs=[Object.assign({},base,{id:(lo&&lo.id)||uid(),bid:fa.id,type:'tout',a:sent,cur:fa.cur,eq:sent}),Object.assign({},base,{id:(li&&li.id)||uid(),bid:ta.id,type:'tin',a:recv,cur:ta.cur,eq:recv})];
+  if(fee>0)recs.push({id:(lf&&lf.id)||uid(),gid,bid:fa.id,type:'out',a:fee,cur:fa.cur,cat:'fee',note,date:draft.date,rate:1,eq:fee,ap:false,rs:'snap',c:(lf&&lf.c)||now,e:now,trate:0,trs:'snap'});
+  D.tx=D.tx.filter(z=>z.gid!==gid).concat(recs);
+  saveD();ym=draft.date.slice(0,7);editG=null;draft=blank();tab='home';toast(t('trDone'));return true;
+}
 function renderModal(){
   if(!M){$('#modal').innerHTML='';return}
   let h;
-  if(M.k==='tx'){const x=D.tx.find(z=>z.id===M.id);if(!x){M=null;$('#modal').innerHTML='';return}h=txSheet(x,B())}
+  if(M.k==='tr'){h=trSheet(M.gid);if(!h){M=null;$('#modal').innerHTML='';return}}
+  else if(M.k==='tx'){const x=D.tx.find(z=>z.id===M.id);if(!x){M=null;$('#modal').innerHTML='';return}h=txSheet(x,B())}
   else{
     const locked=M.id&&D.tx.some(z=>z.bid===M.id),del=M.id&&D.bals.length>1;
     h=`<h3 style="font-size:20px">${M.id?t('edit'):t('bnew')}</h3>
@@ -261,7 +336,7 @@ function renderModal(){
   }
   $('#modal').innerHTML=`<div class="ov"><div class="sheet">${h}</div></div>`;
 }
-function grab(){if(tab==='add'&&$('#amt')){draft.amt=$('#amt').value;draft.date=$('#dt').value;draft.note=$('#nt').value;if($('#rt'))draft.rate=$('#rt').value}}
+function grab(){if(tab==='add'&&$('#amt')){if($('#rv'))draft.recv=$('#rv').value;if($('#fee'))draft.fee=$('#fee').value;draft.amt=$('#amt').value;draft.date=$('#dt').value;draft.note=$('#nt').value;if($('#rt'))draft.rate=$('#rt').value}}
 function grabM(){if(M&&M.k==='bal'&&$('#mn')){M.name=$('#mn').value;M.cur=$('#mc').value;M.init=$('#mi').value}}
 const soft=()=>{grab();render()};
 const closeM=()=>{M=null;askb=null;renderModal()};
@@ -288,7 +363,7 @@ document.addEventListener('click',e=>{
   if(e.target.classList&&e.target.classList.contains('ov')){closeM();return}
   const bt=e.target.closest('[data-a]');if(!bt)return;
   const a=bt.dataset.a,id=+bt.dataset.id,v=bt.dataset.v;
-  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&editId){editId=null;draft=blank()}tab=bt.dataset.t;askR=false}
+  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank()}tab=bt.dataset.t;askR=false}
   else if(a==='prev'||a==='next'){
     grab();let [y,m]=ym.split('-').map(Number);m+=a==='next'?1:-1;
     if(m<1){m=12;y--}if(m>12){m=1;y++}ym=y+'-'+p(m);
@@ -297,8 +372,8 @@ document.addEventListener('click',e=>{
   else if(a==='theme'){ST.theme=v;saveS();applyTheme()}
   else if(a==='lang'){ST.lang=v;saveS()}
   else if(a==='dc'){ST.dc=v;saveS()}
-  else if(a==='pick'){D.act=id;saveD();toast(t('picked',B().name))}
-  else if(a==='edit'){const x=D.bals.find(z=>z.id===id);if(!x)return;M={k:'bal',id,name:x.name,cur:x.cur,color:x.color,init:(x.init/100).toFixed(2)};askb=null;renderModal();return}
+  else if(a==='pick'){D.act=id;saveD();toast(t('picked',bn(B())))}
+  else if(a==='edit'){const x=D.bals.find(z=>z.id===id);if(!x)return;M={k:'bal',id,name:bn(x),cur:x.cur,color:x.color,init:(x.init/100).toFixed(2)};askb=null;renderModal();return}
   else if(a==='new'){M={k:'bal',id:0,name:'',cur:lcur(),color:COL[D.bals.length%COL.length],init:'0'};askb=null;renderModal();return}
   else if(a==='mcol'){grabM();M.color=v;renderModal();return}
   else if(a==='close'){closeM();return}
@@ -306,15 +381,29 @@ document.addEventListener('click',e=>{
     grabM();const ini=parseMoney(M.init.trim()||'0',true);
     if(ini===null){toast(t('badAmt'));return}
     const nm=M.name.trim().slice(0,30)||(t('bnew')+' '+(D.bals.length+1));
-    if(M.id){const x=D.bals.find(z=>z.id===M.id);if(x){x.name=nm;if(!D.tx.some(z=>z.bid===x.id))x.cur=M.cur;x.color=M.color;x.init=ini}}
-    else{const nb={id:uid(),name:nm,cur:M.cur,color:M.color,init:ini};D.bals.push(nb);D.act=nb.id;D.cur=nb.cur}
+    if(M.id){const x=D.bals.find(z=>z.id===M.id);if(x){if(nm!==bn(x)){x.name=nm;x.dn=0}if(!D.tx.some(z=>z.bid===x.id))x.cur=M.cur;x.color=M.color;x.init=ini}}
+    else{const nb={id:uid(),name:nm,cur:M.cur,color:M.color,init:ini,dn:0};D.bals.push(nb);D.act=nb.id;D.cur=nb.cur}
     saveD();closeM();
   }
   else if(a==='mdel'){
-    if(askb===M.id){D.bals=D.bals.filter(z=>z.id!==M.id);D.tx=D.tx.filter(z=>z.bid!==M.id);if(D.act===M.id)D.act=D.bals[0].id;saveD();closeM()}
+    if(askb===M.id){
+      const gone=new Set(D.tx.filter(z=>z.bid===M.id&&z.gid).map(z=>z.gid));
+      D.tx.forEach(z=>{if(z.bid!==M.id&&z.gid&&gone.has(z.gid)){if(isTr(z)){z.type=z.type==='tin'?'in':'out';z.cat=z.type==='in'?'otherin':'other';z.trate=0}z.gid=0}});
+      D.bals=D.bals.filter(z=>z.id!==M.id);D.tx=D.tx.filter(z=>z.bid!==M.id);if(D.act===M.id)D.act=D.bals[0].id;saveD();closeM()}
     else{askb=M.id;grabM();renderModal();return}
   }
-  else if(a==='txd'){M={k:'tx',id};askb=null;renderModal();return}
+  else if(a==='txd'){const x0=D.tx.find(z=>z.id===id);M=x0&&x0.gid?{k:'tr',gid:x0.gid}:{k:'tx',id};askb=null;renderModal();return}
+  else if(a==='trdel'){
+    if(askb===M.gid){D.tx=D.tx.filter(z=>z.gid!==M.gid);saveD();closeM();toast(t('deleted'))}
+    else{askb=M.gid;renderModal();return}
+  }
+  else if(a==='tredit'){
+    const L=D.tx.filter(z=>z.gid===M.gid),o=L.find(z=>z.type==='tout'),i=L.find(z=>z.type==='tin'),f=L.find(z=>z.cat==='fee'&&z.type==='out');
+    if(!o||!i)return;
+    editG=M.gid;editId=null;ft='tr';
+    draft={amt:(o.a/100).toFixed(2),note:o.note,date:o.date,cat:'',cur:'',bid:0,from:o.bid,to:i.bid,recv:'',rate:o.cur!==i.cur&&o.trate?String(o.trate):'',fee:f?(f.a/100).toFixed(2):''};
+    tab='add';closeM();
+  }
   else if(a==='txdel'){
     if(askb===M.id){D.tx=D.tx.filter(z=>z.id!==M.id);saveD();closeM();toast(t('deleted'))}
     else{askb=M.id;renderModal();return}
@@ -323,12 +412,15 @@ document.addEventListener('click',e=>{
     const x=D.tx.find(z=>z.id===M.id);if(!x)return;
     editId=x.id;ft=x.type;draft={amt:(x.a/100).toFixed(2),note:x.note,date:x.date,cat:x.cat,cur:x.cur,bid:x.bid,rate:x.cur!==(D.bals.find(z=>z.id===x.bid)||B()).cur?String(x.rate):''};tab='add';closeM();
   }
-  else if(a==='cedit'){editId=null;draft=blank();tab='home'}
-  else if(a==='type'){grab();ft=v;draft.cat=''}
+  else if(a==='cedit'){editId=null;editG=null;draft=blank();tab='home'}
+  else if(a==='type'){grab();const was=ft;ft=v;draft.cat='';if(was==='tr'||v==='tr')draft.rate=''}
   else if(a==='pcat'){grab();draft.cat=v}
   else if(a==='pcur'){grab();draft.cur=v;draft.rate=''}
   else if(a==='pbid'){grab();draft.bid=id;draft.rate=''}
+  else if(a==='tfrom'){grab();draft.from=id;if(draft.to===id)draft.to=(D.bals.find(z=>z.id!==id)||{}).id;draft.recv='';draft.rate=''}
+  else if(a==='tto'){grab();draft.to=id;if(draft.from===id)draft.from=(D.bals.find(z=>z.id!==id)||{}).id;draft.recv='';draft.rate=''}
   else if(a==='upd'){upd(true);return}
+  else if(a==='add'&&ft==='tr'){if(!saveTr())return}
   else if(a==='add'){
     grab();const am=parseMoney(draft.amt,false),b=B();
     if(!am||am<=0||!validDate(draft.date)){toast(t('badAmt'));$('#amt').focus();return}
