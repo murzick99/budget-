@@ -83,3 +83,8 @@ tfoot td{font-weight:700;border-bottom:0}
 tr.o td{color:var(--mut)}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 select:disabled{opacity:.6}
+.mut{color:var(--mut)}
+.ah{display:flex;align-items:center;gap:10px}
+.ico{font-size:28px;line-height:1}
+.arch{opacity:.78}
+.chip{font-size:15px}
