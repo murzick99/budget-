@@ -128,3 +128,10 @@ select:disabled{opacity:.6}
 .ar2 .an{flex:1;min-width:0}.ar2 .an b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ar2 small{display:block;color:var(--mut);font-size:12px}
 .ar2 .av{text-align:right;flex:none}
+.at th:nth-child(2),.at td:nth-child(2){text-align:right}
+.at td:first-child{white-space:nowrap}
+.at tbody tr.sel{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.sh{font-weight:600;color:var(--mut);font-size:12.5px;white-space:nowrap}.sh.on{color:var(--acc)}
+.bw{overflow-x:auto}.bars{display:block;width:100%;height:auto}
+.bi{fill:var(--in)}.bo{fill:var(--out)}.bsel{fill:var(--acc);opacity:.13}.bl{font-size:8px;fill:var(--mut)}.hit{fill:transparent;cursor:pointer}
