@@ -1,19 +1,25 @@
-/* Service Worker R Бюджет. Мережа першою (завжди свіжа версія), кеш — для офлайну. */
-const V='1.9.0',C='rb-'+V;
+/* R Бюджет: атомарна установка офлайн-оболонки. */
+const V='2.0.0-rc.1',C='rb-'+V;
 const A=['./','index.html','theme.js','style.css','app.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const base=self.registration.scope;
+const shell=new Set(A.map(u=>new URL(u,base).href));
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(C).then(c=>Promise.allSettled(A.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));
+  // addAll is atomic: a missing critical asset rejects installation.
+  e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(new URL(u,base),{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('rb-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',e=>{
-  const r=e.request;
-  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-  e.respondWith(
-    fetch(r,{cache:'no-cache'}).then(res=>{
-      if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}
-      return res;
-    }).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):Response.error())))
-  );
+  const r=e.request,u=new URL(r.url);
+  if(r.method!=='GET'||u.origin!==location.origin)return;
+  u.search='';u.hash='';
+  if(!shell.has(u.href))return;
+  // Serve a consistent release; reg.update() checks the versioned worker.
+  e.respondWith(caches.open(C).then(async c=>{
+    const cached=await c.match(u.href);
+    if(cached)return cached;
+    if(r.mode==='navigate'){const index=await c.match(new URL('index.html',base));if(index)return index}
+    return fetch(r);
+  }));
 });

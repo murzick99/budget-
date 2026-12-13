@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const p=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tod=()=>{const d=new Date();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
-const CUR={UAH:'₴',USD:'$',EUR:'€',PLN:'zł',GBP:'£'},CK=Object.keys(CUR),FOR=CK.filter(c=>c!=='UAH');
+const CUR=Object.assign(Object.create(null),{UAH:'₴',USD:'$',EUR:'€',PLN:'zł',GBP:'£'}),CK=Object.keys(CUR),FOR=CK.filter(c=>c!=='UAH');
 const LOC={uk:'uk-UA',en:'en-GB',pl:'pl-PL'};
 const CO=['food','home','utils','transport','fun','health','clothes','fee','other'],CI=['salary','side','gift','otherin'];
 const OLD={'Їжа':'food','Житло':'home','Комунальні':'utils','Транспорт':'transport','Розваги':'fun','Здоров’я':'health','Одяг':'clothes','Інше':'other','Зарплата':'salary','Підробіток':'side','Подарунок':'gift'};
@@ -14,7 +14,10 @@ uk:{bkT:'Резервна копія',bkNote:'Файл містить усі р�
 en:{bkT:'Backup',bkNote:'The file contains all accounts and transactions. Keep it outside this device.',bkDl:'Download JSON file',bkShare:'Share / save to Files',bkCopy:'Copy text',bkLast:'Last backup: {0}',bkNever:'No backup yet',bkRem:'Make a backup: data is stored only on this device.',bkDone:'Backup saved',bkFail:'Could not create the file. Try “Copy text”.',later:'Later',csvT:'Export to CSV',csvAll:'All transactions',csvFlt:'By analytics filters',csvDone:'CSV file created',csvNone:'No transactions to export',csvNote:'UTF-8, comma-separated, amounts with a dot. Opens in Excel and Google Sheets.',impT:'Import backup',impPick:'Backup file (JSON) or text',impChk:'Check',impOk:'Backup read: accounts {0}, transactions {1}',impPer:'Transactions period: {0} – {1}',impDrop:'Invalid records skipped: {0}',impLeg:'Old format without checksum: integrity not verified',impApply:'Replace current data',impSure:'Really replace all data? The current data will be kept for recovery',impDone:'Data replaced',eEmpty:'Empty file',eJson:'Not valid JSON: the file is damaged or truncated',eFormat:'Unknown backup format',eNewer:'The backup was made by a newer version. Update the app',eSum:'Checksum mismatch: the file is damaged',eBig:'File is too large',eNone:'The backup has no usable records',rstT:'Recovery',rstSnap:'Restore from auto-backup ({0})',rstPre:'Undo the last data replacement ({0})',rstOk2:'Data restored',stoT:'Storage',stoUse:'Used {0} KB (≈{1}% of the browser limit) · transactions {2}',stoPers:'Protected from browser auto-cleanup: {0}',yes:'yes',no:'no',dgT:'Danger zone',delAll:'Delete all data',delSure:'Really delete ALL data? Make a backup first. The last state can be restored',delDone:'Data deleted',warnSave:'Data was not saved on this device! Make a backup.',warnBtn:'Save backup',lockT:'Could not read the data',recCorr:'Saved data is damaged. Nothing was deleted: the original stays in storage. Restore from the auto-backup or import a backup file.',recNew:'This data was created by a newer version of the app. Update the app (close and reopen) so nothing is lost.',recCopy:'Copy the stored text',recFresh:'Start from scratch',recFreshSure:'Sure? The old data will be kept separately',updT:'A new version is available',updBtn:'Update',ver:'Version {0} · data schema {1}',prevP:'Previous',nextP:'Next',ana:'Analytics',fCur:'Filter: transaction currency',fRep:'Report currency',allCur:'All currencies',cmpT:'Comparison with the previous period',cmpH:'Metric',noPrev:'Comparison is unavailable for “All time”',newL:'new',expC:'Expenses by category',incC:'Income by category',tTable:'table',tCat:'Category',tSum:'Amount',tShare:'Share',tCnt:'Count',tChg:'Change',assAcc:'Assets by account',assCur:'Assets by currency',liabL:'Liabilities',monT:'Income and expenses by month',capT2:'Total capital over time',drillT:'Transactions: {0}',dclr:'clear',histBtn:'Full account history (table)',pp:'pp',opsN:'Number of transactions',dMon:'Month',dWeek:'Week',dYear:'Year',dAll:'All time',dCust:'Custom',dFrom:'From',dTo:'To',allAcc:'All accounts',capTot:'Total capital',dchg:'Change over period',cap5:'Balance in five currencies at period end (at current rates)',incs:'Income',kNet:'Net balance',kSpent:'Spent, % of income',kSave:'Saved, % of income',kDaily:'Daily budget',dailyN:'bank and cash ÷ days left in period',chartT:'Capital over time',pieT:'Expenses by category',accsT:'Accounts',recT:'Recent transactions',catF:'Category: {0}',noData:'No data for this period',noExp:'No expenses in this period',ty_bank:'Bank account',ty_cash:'Cash',ty_savings:'Savings',ty_deposit:'Deposit',ty_invest:'Investments',ty_credit:'Credit account',ty_other:'Other',assets:'Assets',liab:'Liabilities',capNet:'Net capital (all accounts)',shareA:'share of assets',liabB:'liability',hist:'History',archive:'Archive',unarch:'Restore from archive',archived:'Archive',arInfo:'Archived accounts take no new entries, but their funds stay in the capital.',arNote:'Account is archived: new entries are unavailable. Restore it via “Edit”.',lastAct:'You can’t archive the last active account',type:'Account type',icon:'Icon',credHint:'Enter the debt as a negative number, e.g. −5000',archivedT:'Account archived',unarchedT:'Account restored',trfL:'Transfers (own accounts)',c_fee:'Fees',c_transfer:'Transfer',trf:'Transfer',from:'From',to:'To',sentA:'Amount sent',recvA:'Amount received',rateTr:'Transfer rate (optional)',rateTrS:'Transfer rate',rateTrH:'empty: current rate. Enter a rate or the received amount.',fee:'Fee (optional)',feeS:'Fee',badTr:'Choose two different balances',needTwo:'You need at least two balances to transfer',trDo:'Transfer',trDone:'Transfer saved',rateMan:'Rate for this entry (optional)',rateManH:'Empty: current rate. Enter the actual rate if it differs. Global rates are not changed.',rateManE:'Change only if this entry needs another rate.',badRate:'Invalid rate',erSrc:'Rate source: open.er-api.com',nbuSrc:'Rate source: NBU',manSrc:'Rate entered manually',cap:'Total capital (all balances)',capN:'At month end, at current rates',apN:'Entries with an approximate rate: {0} (old entries without a historical rate)',pdate:'data from {0}',acc:'Account',dcur:'“Total” view currency',dcn:'Auto: currency of the selected balance. Another currency is converted at the current rate.',closeBal:'Balance at month end',open:'Carried over',net:'Month net',pctLine:'Spent {0} of income · Saved {1}',histBal:'At transaction-time rates: {0}',init:'Initial balance',initNote:'Currency can’t be changed while entries exist',rateThen:'Rate when recorded',rateNow:'Rate now',eqThen:'Equivalent then',eqNow:'Equivalent now',diff:'Difference',approx:'Approximate: the exact rate at the time is unknown (old entry)',liveSrc:'Source: online rate',snapSrc:'Source: built-in NBU rate',rateHint:'Rate now: 1 {0} = {1}',badAmt:'Enter a valid amount and date',saveErr:'Could not save data on this device',dropped:'Invalid entries skipped: {0}',editing:'Editing entry',stale:'rates are outdated (over 24 h)',rstSure:'Really replace all data?',deleted:'Deleted',saved:'Saved',nb:'Accounts',home:'Home',add:'Add',tbl:'Table',set:'Settings',left:'Left',in:'Income',ex:'Expense',exs:'Expenses',spent:'Spent {0}% of income',perday:'You can spend about {0} per day ({1} days left)',where:'Where the money goes',noexp:'No expenses this month yet',recent:'Recent entries',norec:'No entries yet',del:'Delete',sure:'Sure?',byc:'Balance by currency',vAll:'Total {0}',vSep:'By currency',rates:'Exchange rates',upd:'Update',sLive:'Updated: {0}',sSnap:'Built-in NBU rates from 08.12.2026',sOff:'No internet. Last saved rates are used',sErr:'Could not update. Last saved rates are used',sBusy:'Updating…',okr:'Rates updated',amt:'Amount',cur:'Currency',cat:'Category',date:'Date',note:'Note (optional)',ph:'E.g. “Tesco”',added:'Added',colB:'Balance',tot:'Total',nom:'No entries this month yet',bt:'Your accounts',bs:'Tap an account to work with it: new entries go into it',bnew:'New account',name:'Name',bph:'E.g. Mono card',bcur:'Main currency',color:'Color',mk:'Create',edit:'Edit',save:'Save',cancel:'Cancel',act:'Active',sure2:'Sure? All entries of this balance will be lost. Matching parts of transfers in other balances become regular entries',picked:'Active account: {0}',theme:'Theme',tA:'Auto',tL:'Light',tD:'Dark',lang:'Language',data:'Data and backup',dnote:'Entries are stored only on this device. Make a copy so you don’t lose them.',bkp:'Copy backup',rst:'Restore from backup',rstPh:'Paste the backup text here',copied:'Backup copied',bad:'Could not read the backup',rdone:'Restored',def:'Main',UAH:'Hryvnia',USD:'Dollar',EUR:'Euro',PLN:'Zloty',GBP:'Pound',c_food:'Food',c_home:'Housing',c_utils:'Utilities',c_transport:'Transport',c_fun:'Fun',c_health:'Health',c_clothes:'Clothes',c_other:'Other',c_salary:'Salary',c_side:'Side income',c_gift:'Gift',c_otherin:'Other'},
 pl:{bkT:'Kopia zapasowa',bkNote:'Plik zawiera wszystkie konta i operacje. Przechowuj go poza tym urządzeniem.',bkDl:'Pobierz plik JSON',bkShare:'Udostępnij / zapisz w Plikach',bkCopy:'Skopiuj tekst',bkLast:'Ostatnia kopia: {0}',bkNever:'Brak kopii',bkRem:'Zrób kopię zapasową: dane są tylko na tym urządzeniu.',bkDone:'Kopię zapisano',bkFail:'Nie udało się utworzyć pliku. Spróbuj „Skopiuj tekst”.',later:'Później',csvT:'Eksport do CSV',csvAll:'Wszystkie operacje',csvFlt:'Wg filtrów analityki',csvDone:'Utworzono plik CSV',csvNone:'Brak operacji do eksportu',csvNote:'UTF-8, separator „,”, kwoty z kropką. Otwiera się w Excelu i Arkuszach Google.',impT:'Import kopii',impPick:'Plik kopii (JSON) lub tekst',impChk:'Sprawdź',impOk:'Odczytano kopię: kont {0}, operacji {1}',impPer:'Okres operacji: {0} – {1}',impDrop:'Pominięto niepoprawnych wpisów: {0}',impLeg:'Stary format bez sumy kontrolnej: integralność niesprawdzona',impApply:'Zastąp bieżące dane',impSure:'Na pewno zastąpić wszystkie dane? Bieżące zostaną zachowane do przywrócenia',impDone:'Dane zastąpiono',eEmpty:'Pusty plik',eJson:'To nie jest poprawny JSON: plik uszkodzony lub obcięty',eFormat:'Nieznany format kopii',eNewer:'Kopię utworzyła nowsza wersja aplikacji. Zaktualizuj aplikację',eSum:'Suma kontrolna się nie zgadza: plik uszkodzony',eBig:'Plik jest za duży',eNone:'W kopii nie ma użytecznych wpisów',rstT:'Przywracanie',rstSnap:'Przywróć z autokopii ({0})',rstPre:'Cofnij ostatnią zamianę danych ({0})',rstOk2:'Dane przywrócono',stoT:'Pamięć',stoUse:'Użyto {0} KB (≈{1}% limitu przeglądarki) · operacji {2}',stoPers:'Ochrona przed automatycznym czyszczeniem: {0}',yes:'tak',no:'nie',dgT:'Strefa zagrożenia',delAll:'Usuń wszystkie dane',delSure:'Na pewno usunąć WSZYSTKIE dane? Najpierw zrób kopię. Ostatni stan można przywrócić',delDone:'Dane usunięto',warnSave:'Dane nie zostały zapisane na tym urządzeniu! Zrób kopię zapasową.',warnBtn:'Zapisz kopię',lockT:'Nie udało się odczytać danych',recCorr:'Zapisane dane są uszkodzone. Nic nie usunięto: oryginał zostaje w pamięci. Przywróć z autokopii lub zaimportuj plik kopii.',recNew:'Te dane utworzyła nowsza wersja aplikacji. Zaktualizuj aplikację (zamknij i otwórz ponownie), aby nic nie stracić.',recCopy:'Skopiuj zapisany tekst',recFresh:'Zacznij od zera',recFreshSure:'Na pewno? Stare dane zostaną zachowane osobno',updT:'Dostępna nowa wersja',updBtn:'Aktualizuj',ver:'Wersja {0} · schemat danych {1}',prevP:'Wstecz',nextP:'Dalej',ana:'Analityka',fCur:'Filtr: waluta operacji',fRep:'Waluta raportu',allCur:'Wszystkie waluty',cmpT:'Porównanie z poprzednim okresem',cmpH:'Wskaźnik',noPrev:'Porównanie niedostępne dla „Cały czas”',newL:'nowe',expC:'Wydatki wg kategorii',incC:'Przychody wg kategorii',tTable:'tabela',tCat:'Kategoria',tSum:'Kwota',tShare:'Udział',tCnt:'Liczba',tChg:'Zmiana',assAcc:'Aktywa wg kont',assCur:'Aktywa wg walut',liabL:'Zobowiązania',monT:'Przychody i wydatki wg miesięcy',capT2:'Zmiana kapitału całkowitego',drillT:'Operacje: {0}',dclr:'wyczyść',histBtn:'Pełna historia konta (tabela)',pp:'p.p.',opsN:'Liczba operacji',dMon:'Miesiąc',dWeek:'Tydzień',dYear:'Rok',dAll:'Cały czas',dCust:'Okres',dFrom:'Od',dTo:'Do',allAcc:'Wszystkie konta',capTot:'Całkowity kapitał',dchg:'Zmiana w okresie',cap5:'Saldo w pięciu walutach na koniec okresu (po aktualnych kursach)',incs:'Przychody',kNet:'Saldo netto',kSpent:'Wydatki, % przychodów',kSave:'Oszczędności, % przychodów',kDaily:'Budżet dzienny',dailyN:'bank i gotówka ÷ dni do końca okresu',chartT:'Zmiana kapitału',pieT:'Wydatki wg kategorii',accsT:'Konta',recT:'Ostatnie operacje',catF:'Kategoria: {0}',noData:'Brak danych za ten okres',noExp:'Brak wydatków w tym okresie',ty_bank:'Konto bankowe',ty_cash:'Gotówka',ty_savings:'Oszczędności',ty_deposit:'Lokata',ty_invest:'Inwestycje',ty_credit:'Konto kredytowe',ty_other:'Inne',assets:'Aktywa',liab:'Zobowiązania',capNet:'Kapitał netto (wszystkie konta)',shareA:'udział w aktywach',liabB:'zobowiązanie',hist:'Historia',archive:'Archiwizuj',unarch:'Przywróć z archiwum',archived:'Archiwum',arInfo:'Konta w archiwum nie przyjmują nowych wpisów, ale ich środki wchodzą do kapitału.',arNote:'Konto jest w archiwum: nowe wpisy niedostępne. Przywróć je przez „Zmień”.',lastAct:'Nie można archiwizować ostatniego aktywnego konta',type:'Typ konta',icon:'Ikona',credHint:'Dług wpisz jako liczbę ujemną, np. −5000',archivedT:'Konto zarchiwizowane',unarchedT:'Konto przywrócone',trfL:'Przelewy (własne konta)',c_fee:'Prowizje',c_transfer:'Przelew',trf:'Przelew',from:'Z konta',to:'Na konto',sentA:'Kwota wysłana',recvA:'Kwota otrzymana',rateTr:'Kurs przelewu (opcjonalnie)',rateTrS:'Kurs przelewu',rateTrH:'puste: aktualny kurs. Wpisz kurs lub kwotę otrzymaną.',fee:'Prowizja (opcjonalnie)',feeS:'Prowizja',badTr:'Wybierz dwa różne salda',needTwo:'Do przelewu potrzebne są co najmniej dwa salda',trDo:'Przelej',trDone:'Zapisano przelew',rateMan:'Kurs operacji (opcjonalnie)',rateManH:'Puste: aktualny kurs. Wpisz faktyczny kurs, jeśli jest inny. Kursy ogólne się nie zmieniają.',rateManE:'Zmieniaj tylko, jeśli wpis wymaga innego kursu.',badRate:'Niepoprawny kurs',erSrc:'Źródło kursu: open.er-api.com',nbuSrc:'Źródło kursu: NBU',manSrc:'Kurs wpisany ręcznie',cap:'Całkowity kapitał (wszystkie salda)',capN:'Na koniec miesiąca, po aktualnych kursach',apN:'Wpisy z przybliżonym kursem: {0} (stare wpisy bez kursu historycznego)',pdate:'dane z {0}',acc:'Konto',dcur:'Waluta widoku „Razem”',dcn:'Auto: waluta wybranego salda. Inna waluta jest przeliczana po aktualnym kursie.',closeBal:'Saldo na koniec miesiąca',open:'Z poprzednich',net:'Wynik miesiąca',pctLine:'Wydatki {0} przychodów · Oszczędności {1}',histBal:'Wg kursów z dnia operacji: {0}',init:'Saldo początkowe',initNote:'Waluty nie można zmienić, dopóki są wpisy',rateThen:'Kurs w chwili zapisu',rateNow:'Kurs teraz',eqThen:'Równowartość wtedy',eqNow:'Równowartość teraz',diff:'Różnica',approx:'Przybliżone: dokładny kurs z tamtej chwili jest nieznany (stary wpis)',liveSrc:'Źródło: kurs online',snapSrc:'Źródło: wbudowany kurs NBU',rateHint:'Kurs teraz: 1 {0} = {1}',badAmt:'Wpisz poprawną kwotę i datę',saveErr:'Nie udało się zapisać danych na tym urządzeniu',dropped:'Pominięto niepoprawnych wpisów: {0}',editing:'Edycja wpisu',stale:'kursy są nieaktualne (ponad 24 h)',rstSure:'Na pewno zastąpić wszystkie dane?',deleted:'Usunięto',saved:'Zapisano',nb:'Konta',home:'Główna',add:'Dodaj',tbl:'Tabela',set:'Ustawienia',left:'Pozostało',in:'Przychód',ex:'Wydatek',exs:'Wydatki',spent:'Wydano {0}% przychodu',perday:'Możesz wydawać około {0} dziennie (dni do końca: {1})',where:'Na co idą pieniądze',noexp:'Brak wydatków w tym miesiącu',recent:'Ostatnie wpisy',norec:'Brak wpisów',del:'Usuń',sure:'Na pewno?',byc:'Saldo według walut',vAll:'Razem {0}',vSep:'Wg walut',rates:'Kursy walut',upd:'Odśwież',sLive:'Zaktualizowano: {0}',sSnap:'Wbudowane kursy NBU z 08.12.2026',sOff:'Brak internetu. Używane są ostatnio zapisane kursy',sErr:'Nie udało się zaktualizować. Używane są ostatnio zapisane kursy',sBusy:'Aktualizuję…',okr:'Kursy zaktualizowane',amt:'Kwota',cur:'Waluta',cat:'Kategoria',date:'Data',note:'Notatka (opcjonalnie)',ph:'Np. „Biedronka”',added:'Dodano',colB:'Saldo',tot:'Razem',nom:'Brak wpisów w tym miesiącu',bt:'Twoje konta',bs:'Dotknij konta, aby z nim pracować: nowe wpisy trafią do niego',bnew:'Nowe konto',name:'Nazwa',bph:'Np. karta Mono',bcur:'Waluta główna',color:'Kolor',mk:'Utwórz',edit:'Zmień',save:'Zapisz',cancel:'Anuluj',act:'Aktywne',sure2:'Na pewno? Wszystkie wpisy tego salda znikną. Drugie części przelewów na innych saldach staną się zwykłymi wpisami',picked:'Aktywne konto: {0}',theme:'Motyw',tA:'Auto',tL:'Jasny',tD:'Ciemny',lang:'Język',data:'Dane i kopia zapasowa',dnote:'Wpisy są zapisane tylko na tym urządzeniu. Zrób kopię, aby ich nie stracić.',bkp:'Skopiuj kopię',rst:'Przywróć z kopii',rstPh:'Wklej tutaj tekst kopii',copied:'Skopiowano kopię',bad:'Nie udało się odczytać kopii',rdone:'Przywrócono',def:'Główne',UAH:'Hrywna',USD:'Dolar',EUR:'Euro',PLN:'Złoty',GBP:'Funt',c_food:'Jedzenie',c_home:'Mieszkanie',c_utils:'Opłaty',c_transport:'Transport',c_fun:'Rozrywka',c_health:'Zdrowie',c_clothes:'Ubrania',c_other:'Inne',c_salary:'Pensja',c_side:'Dodatkowe',c_gift:'Prezent',c_otherin:'Inne'}};
 /* ---- стан і збереження ---- */
-const K='budget-v1',KS='rb-set',VER=3,APP_VER='1.9.0',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+Object.assign(T.uk,{fxNotice:'≈ Перерахунок у третю валюту за зафіксованим довідковим курсом; для старих операцій — оцінка на момент оновлення.',valuation:'Оцінка залишку на кінець періоду за поточним курсом',});
+Object.assign(T.en,{fxNotice:'≈ Third-currency conversions use saved reference rates; legacy entries use estimates at migration.',valuation:'Period-end balance valued at current exchange rates'});
+Object.assign(T.pl,{fxNotice:'≈ Przeliczenia na trzecią walutę według zapisanych kursów; starsze wpisy wyceniono przy migracji.',valuation:'Saldo na koniec okresu według bieżących kursów'});
+const K='budget-v1',KS='rb-set',VER=4,APP_VER='2.0.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
 let D={v:VER,tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
@@ -30,7 +33,7 @@ const ICONS=['🏦','💵','🐖','💰','📈','💳','👛','🏠','🚗','�
 const TIC={bank:'🏦',cash:'💵',savings:'🐖',deposit:'💰',invest:'📈',credit:'💳',other:'👛'};
 const mn=a=>Math.round(a*1e10)/1e10;
 const RSRC=['live','er','nbu','snap','man'];
-const conv=(a,r)=>{const sg=a<0?-1:1;return sg*Number((BigInt(Math.abs(a))*BigInt(Math.round(r*1e10))+5000000000n)/10000000000n)};
+const conv=(a,r)=>{if(!Number.isSafeInteger(a)||!Number.isFinite(r)||r<=0)throw Error('invalid conversion');const sg=a<0?-1:1;const v=sg*Number((BigInt(Math.abs(a))*BigInt(Math.round(r*1e10))+5000000000n)/10000000000n);if(!Number.isSafeInteger(v))throw Error('conversion overflow');return v};
 const parseRate=v=>{const q=String(v||'').trim().replace(',','.');if(!q)return null;return /^\d{1,6}(\.\d{1,10})?$/.test(q)&&Number(q)>0?Number(q):NaN};
 const R=c=>c==='UAH'?1:D.rates[c];
 const cvr=(a,f,to)=>f===to?a:conv(a,R(f)/R(to));
@@ -45,70 +48,94 @@ function parseMoney(str,neg){
   return m[1]?-c:c;
 }
 const rnow=(c,base)=>mn(R(c)/R(base));
+const validRate=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=1e6;
+const validRef=v=>validRate(v)&&v>=0.01&&v<=10000;
+const rateSet=r=>Object.fromEntries(FOR.map(c=>[c,validRef(r&&r[c])?r[c]:DEF[c]]));
+function freezeFx(x,b,rates=D.rates,prior=null){
+  const rr=c=>c==='UAH'?1:rates[c];
+  const fx={};for(const c of CK){
+    const v=c===x.cur?1:c===b.cur?x.rate:prior&&validRate(prior[c])?prior[c]:rr(x.cur)/rr(c);
+    fx[c]=v;
+  }return fx;
+}
+function histValue(x,b,c){return c===x.cur?x.a:c===b.cur?x.eq:conv(x.a,x.fx[c])}
+function histApprox(x,b,c){return c!==x.cur&&(c===b.cur?x.ap:true)}
+const isTransferType=ty=>ty==='tin'||ty==='tout';
 function norm(d){
+  const rates=rateSet(d.rates||D.rates),rr=c=>c==='UAH'?1:rates[c];
   let drop=0;
-  const ids=new Set();
+  const ids=new Set(),alias=new Map();
+  if(Array.isArray(d.bals)&&d.bals.some(b=>!b||typeof b!=='object'||Array.isArray(b)||(b.cur!==undefined&&!CUR[b.cur])||(b.init!==undefined&&(!Number.isSafeInteger(b.init)||Math.abs(b.init)>99999999999))))throw Error('invalid account');
   const bals=(Array.isArray(d.bals)?d.bals:[]).filter(b=>b&&typeof b==='object').map((b,i)=>({id:Number.isSafeInteger(b.id)?b.id:0,name:clean(b.name,30)||T[ST.lang].def,cur:CUR[b.cur]?b.cur:'UAH',color:COL.includes(b.color)?b.color:COL[i%COL.length],init:Number.isSafeInteger(b.init)?b.init:0,dn:(b.dn||!String(b.name||'').trim()||DEFN.includes(String(b.name).trim()))?1:0,ty:b.ty,ic:b.ic,ar:b.ar}));
+  if(!bals.length&&Array.isArray(d.tx)&&d.tx.length)throw Error('missing accounts');
   if(!bals.length)bals.push({id:0,name:T[ST.lang].def,cur:lcur(),color:COL[0],init:0,dn:1,ty:'bank',ic:'🏦',ar:0});
-  bals.forEach(b=>{if(!b.id||ids.has(b.id))b.id=uid();ids.add(b.id);uids.add(b.id);if(!TYPES.includes(b.ty))b.ty='bank';if(!ICONS.includes(b.ic))b.ic=TIC[b.ty];b.ar=b.ar?1:0});
+  bals.forEach(b=>{const before=b.id;if(ids.has(b.id)||alias.has(before))throw Error('duplicate account');if(!b.id)b.id=uid();if(!alias.has(before))alias.set(before,b.id);ids.add(b.id);uids.add(b.id);if(!TYPES.includes(b.ty))b.ty='bank';if(!ICONS.includes(b.ic))b.ic=TIC[b.ty];b.ar=b.ar?1:0});
   if(bals.every(b=>b.ar))bals[0].ar=0;
   const bm=new Map(bals.map(b=>[b.id,b])),tx=[];
   (Array.isArray(d.tx)?d.tx:[]).forEach(x=>{
     if(!x||typeof x!=='object'){drop++;return}
-    const b=bm.get(x.bid)||bals[0],type=['in','out','tin','tout'].includes(x.type)?x.type:null,isT=type==='tin'||type==='tout';
+    const mapped=alias.get(x.bid);if(x.bid!==undefined&&!mapped&&!bm.has(x.bid)){drop++;return}
+    const b=bm.get(mapped||x.bid)||bals[0],type=['in','out','tin','tout'].includes(x.type)?x.type:null,isT=type==='tin'||type==='tout';
     const cur=x.cur===undefined?'UAH':(CUR[x.cur]?x.cur:null);
     let a=Number.isSafeInteger(x.a)?x.a:(x.a===undefined&&Number.isFinite(Number(x.amt))?Math.round(Number(x.amt)*100):0);
-    if(!type||!cur||!(a>0)||!validDate(x.date)){drop++;return}
+    if(!type||!cur||!(a>0)||a>99999999999||!validDate(x.date)){drop++;return}
     let cat=OLD[x.cat]||x.cat;if(x.cat==='Інше'&&type==='in')cat='otherin';
     if(isT)cat='transfer';else if(!(type==='in'?CI:CO).includes(cat))cat=type==='in'?'otherin':'other';
-    let rate=x.rate>0?mn(x.rate):0,eq=Number.isSafeInteger(x.eq)&&x.eq>0?x.eq:0,ap=!!x.ap;
+    let rate=validRate(x.rate)?x.rate:0,eq=Number.isSafeInteger(x.eq)&&x.eq>=0?x.eq:0,ap=!!x.ap;
     if(cur===b.cur){rate=1;eq=a;ap=false}
-    else if(!rate||!eq){rate=rnow(cur,b.cur);eq=conv(a,rate);ap=true}
-    const id=Number.isSafeInteger(x.id)&&!ids.has(x.id)?x.id:uid();ids.add(id);uids.add(id);
-    tx.push({id,bid:b.id,type,a,cur,cat,note:clean(x.note,200),date:x.date,rate,eq,ap,rs:RSRC.includes(x.rs)?x.rs:'snap',c:Number(x.c)||0,e:Number(x.e)||0,gid:Number.isSafeInteger(x.gid)&&x.gid>0?x.gid:0,trate:x.trate>0?mn(x.trate):0,trs:RSRC.includes(x.trs)?x.trs:'snap'});
+    else if(!rate||!Number.isSafeInteger(x.eq)||x.eq<0){if(!rate){rate=rr(cur)/rr(b.cur);ap=true}eq=conv(a,rate)}
+    if(Number.isSafeInteger(x.id)&&x.id!==0&&ids.has(x.id))throw Error('duplicate transaction');
+    const id=Number.isSafeInteger(x.id)&&x.id!==0?x.id:uid();ids.add(id);uids.add(id);
+    const fx=freezeFx({cur,rate},b,rates,x.fx),fxApprox=x.fxApprox!==false||!x.fx||!CK.every(c=>validRate(x.fx[c]));
+    for(const c of CK)conv(a,fx[c]);
+    tx.push({id,bid:b.id,type,a,cur,fx,fxApprox,cat,note:clean(x.note,200),date:x.date,rate,eq,ap,rs:RSRC.includes(x.rs)?x.rs:'snap',c:Number.isSafeInteger(x.c)&&Math.abs(x.c)<=864e13?x.c:0,e:Number.isSafeInteger(x.e)&&Math.abs(x.e)<=864e13?x.e:0,gid:Number.isSafeInteger(x.gid)&&x.gid>0?x.gid:0,trate:validRate(x.trate)?x.trate:0,trs:RSRC.includes(x.trs)?x.trs:'snap'});
   });
-  const gs={};tx.forEach(x=>{if(x.gid&&(x.type==='tin'||x.type==='tout')){const q=gs[x.gid]||(gs[x.gid]={tin:0,tout:0});q[x.type]++}});
-  tx.forEach(x=>{
-    const tr=x.type==='tin'||x.type==='tout',q=gs[x.gid],okp=q&&q.tin===1&&q.tout===1;
-    if(tr&&!okp){x.type=x.type==='tin'?'in':'out';x.cat=x.type==='in'?'otherin':'other';x.gid=0;x.trate=0}
-    else if(!tr&&x.gid&&!okp)x.gid=0;
-  });
-  return {bals,tx,drop};
+  const gs=new Map();for(const x of tx){if(isTransferType(x.type)&&!x.gid)throw Error('orphan transfer');if(x.gid){if(!gs.has(x.gid))gs.set(x.gid,[]);gs.get(x.gid).push(x)}}
+  for(const rows of gs.values()){
+    const ins=rows.filter(x=>x.type==='tin'),outs=rows.filter(x=>x.type==='tout'),fees=rows.filter(x=>x.type==='out'&&x.cat==='fee');
+    if(ins.length!==1||outs.length!==1||fees.length>1||rows.length!==2+fees.length||ins[0].bid===outs[0].bid||ins[0].date!==outs[0].date||fees.some(x=>x.bid!==outs[0].bid||x.date!==outs[0].date))throw Error('invalid transfer');
+  }
+  return {bals,tx,drop,act:alias.get(d.act)||d.act};
 }
 let raw=null,o={},LOCK='',storeOK=true;
-try{raw=localStorage.getItem(K)}catch(e){storeOK=false}
+try{raw=localStorage.getItem(K)}catch(e){storeOK=false;LOCK='corrupt'}
+let expectedRaw=raw;
 if(raw){try{o=JSON.parse(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw 0}catch(e){o={};LOCK='corrupt'}}
 if(!LOCK&&Number.isInteger(o.v)&&o.v>VER)LOCK='newer';
+if(raw&&!LOCK&&(!Array.isArray(o.tx)||!Array.isArray(o.bals)||o.tx.length>200000||o.bals.length>500))LOCK='corrupt';
+if(LOCK)o={};
 const metaDef=()=>({created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''});
-const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()})};
+const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4})};
 function migrate(x){let v=Number.isInteger(x.v)&&x.v>=1?x.v:1;if(v>VER)throw new Error('newer');while(v<VER){x=MIG[v](x);v=x.v}return x}
 let migFrom=0;
 if(!LOCK){
   migFrom=Number.isInteger(o.v)&&o.v>=1?o.v:1;
-  if(raw&&migFrom<VER){try{const kk=K+'-premig-v'+migFrom;if(!localStorage.getItem(kk))localStorage.setItem(kk,raw)}catch(e){}}
-  o=migrate(o);
+  if(raw&&migFrom<VER){try{const kk=K+'-premig-v'+migFrom;if(localStorage.getItem(kk)!==raw)localStorage.setItem(kk,raw);if(localStorage.getItem(kk)!==raw)throw Error('backup')}catch(e){LOCK='corrupt'}}
+  if(!LOCK)o=migrate(o);
 }
-Object.assign(D,o);
-try{const s0=JSON.parse(localStorage.getItem(KS)||'null');if(s0)Object.assign(ST,s0);else{if(o.theme)ST.theme=o.theme;if(o.lang)ST.lang=o.lang}}catch(e){}
-if(!T[ST.lang])ST.lang='uk';
+for(const k of Object.keys(D))if(Object.hasOwn(o,k))D[k]=o[k];
+try{const s0=JSON.parse(localStorage.getItem(KS)||'null');if(s0){for(const k of Object.keys(ST))if(Object.hasOwn(s0,k))ST[k]=s0[k]}else{if(o.theme)ST.theme=o.theme;if(o.lang)ST.lang=o.lang}}catch(e){}
+if(!Object.hasOwn(LOC,ST.lang))ST.lang='uk';
 if(ST.dc!=='auto'&&!CUR[ST.dc])ST.dc='auto';
 if(!['auto','light','dark'].includes(ST.theme))ST.theme='auto';
 if(!D.rates||typeof D.rates!=='object')D.rates={};
-FOR.forEach(c=>{if(!(D.rates[c]>0))D.rates[c]=DEF[c]});
-if(!D.rt||typeof D.rt!=='object'||D.rt.src==='manual')D.rt={src:'snap',ts:'2026-12-08'};
+D.rates=rateSet(D.rates);
+const normalizeRt=r=>r&&r.src==='live'&&typeof r.ts==='string'&&Number.isFinite(Date.parse(r.ts))?{src:'live',by:r.by==='nbu'?'nbu':'er',ts:r.ts,pts:typeof r.pts==='string'&&Number.isFinite(Date.parse(r.pts))?r.pts:null}:{src:'snap',ts:'2026-12-08'};
+D.rt=normalizeRt(D.rt);
 if(!D.meta||typeof D.meta!=='object'||Array.isArray(D.meta))D.meta=metaDef();
 ['created','lastExport','snapDay','snooze'].forEach(k=>{if(typeof D.meta[k]!=='string')D.meta[k]=''});
-{const n=norm(D);D.bals=n.bals;D.tx=n.tx;dropped=n.drop}
+{try{const n=norm(D);D.bals=n.bals;D.tx=n.tx;D.act=n.act;dropped=n.drop;if(raw&&dropped)LOCK='corrupt'}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.tx=[]}}
 D.v=VER;if(D.view!=='sep')D.view='all';if(!CUR[D.cur])D.cur='UAH';
 if(!D.bals.some(b=>b.id===D.act))D.act=D.bals[0].id;
 function saveD(){
   if(LOCK)return false;
   try{
-    let prev=null;try{prev=localStorage.getItem(K)}catch(e){}
-    if(prev&&D.meta.snapDay!==tod()){try{localStorage.setItem(K+'-snap',JSON.stringify({day:tod(),data:prev}))}catch(e){}D.meta.snapDay=tod()}
+    const prev=localStorage.getItem(K);if(prev!==expectedRaw)throw Error('storage changed in another tab');
+    if(prev&&D.meta.snapDay!==tod()){try{const snap=JSON.stringify({day:tod(),data:prev});localStorage.setItem(K+'-snap',snap);if(localStorage.getItem(K+'-snap')===snap)D.meta.snapDay=tod()}catch(e){}}
     const s0=JSON.stringify(D);
     localStorage.setItem(K,s0);
     if(localStorage.getItem(K)!==s0)throw new Error('verify');
+    expectedRaw=s0;
     saveFail=false;return true;
   }catch(e){if(!saveFail)toast(t('saveErr'));saveFail=true;return false}
 }
@@ -143,7 +170,7 @@ function calc(b,ymv,dc){
   dc=dc||b.cur;
   const end=ymv+'-31',start=ymv+'-01',P={};
   const g=c=>P[c]||(P[c]={open:c===b.cur?b.init:0,close:c===b.cur?b.init:0,inc:0,out:0,tr:0,by:{}});
-  const cvt=x=>dc===b.cur?x.eq:(x.cur===dc?x.a:cvr(x.eq,b.cur,dc));
+  const cvt=x=>histValue(x,b,dc);
   const i0=dc===b.cur?b.init:cvr(b.init,b.cur,dc);
   const H={open:i0,close:i0,inc:0,out:0,tr:0,by:{}};
   D.tx.forEach(x=>{
@@ -169,7 +196,7 @@ function tbl(rows,useEq,c,lbl,open,base,b){
   let run=open,inc=0,out=0;
   let h=`<div class="card"><h3>${lbl}</h3><div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('cat')}</th><th>${t('in')}</th><th>${t('ex')}</th><th>${t('colB')}</th></tr></thead><tbody><tr class="o"><td></td><td>${t('open')}</td><td></td><td></td><td>${fm(open,c)}</td></tr>`;
   rows.forEach(x=>{
-    const isIn=x.type==='in'||x.type==='tin',trn=isTr(x),v=useEq?(c===b.cur?x.eq:(x.cur===c?x.a:cvr(x.eq,b.cur,c))):x.a;
+    const isIn=x.type==='in'||x.type==='tin',trn=isTr(x),v=useEq?(histValue(x,b,c)):x.a;
     run+=isIn?v:-v;if(!trn){if(isIn)inc+=v;else out+=v}
     const sub=useEq&&x.cur!==c?`<small>${fm(x.a,x.cur)}${c===b.cur?` × ${fr(x.rate,base)}${x.ap?' ≈':''}`:' ≈'}</small>`:'';
     h+=`<tr data-a="txd" data-id="${x.id}"><td>${x.date.slice(8)}.${x.date.slice(5,7)}</td><td>${esc(catLabel(x))}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="${trn?'mut':'in'}">${isIn?fm(v,c)+sub:''}</td><td class="${trn?'mut':'out'}">${isIn?'':fm(v,c)+sub}</td><td class="${run<0?'out':''}">${fm(run,c)}</td></tr>`;
@@ -183,13 +210,13 @@ function status(){
     s=t('sLive',new Date(r.ts).toLocaleString(LOC[ST.lang],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));
     if(r.pts)s+=' · '+t('pdate',new Date(r.pts).toLocaleDateString(LOC[ST.lang]));
     s+=r.by==='nbu'?' · НБУ / NBU':' · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit">ExchangeRate-API</a>';
-    if(Date.now()-new Date(r.ts)>864e5)s+=' · '+t('stale');
+    if(Date.now()-new Date(r.pts||r.ts)>864e5)s+=' · '+t('stale');
   }else s=t('sSnap');
   if(rerr)s=t(rerr===2?'sOff':'sErr')+' · '+s;
   return s;
 }
-function capital(X){
-  const items=D.bals.map(b=>({b,v:calc(b,ym,X).H.now}));let as=0,li=0;
+function capital(X,balances=natMap(tod())){
+  const items=D.bals.map(b=>({b,v:valN(balances.get(b.id),X)}));let as=0,li=0;
   items.forEach(i=>{if(i.v>=0)as+=i.v;else li-=i.v});
   return {items,assets:as,liab:li,net:as-li};
 }
@@ -197,12 +224,12 @@ const optC=(sel,dis)=>`<select id="mc"${dis?' disabled':''}>`+CK.map(c=>`<option
 const recRow=(x,b,acc)=>`<div class="rec" data-a="txd" data-id="${x.id}"><div>${esc(catLabel(x))}${x.note?` · ${esc(x.note)}`:''}<small>${acc?`${b.ic} ${esc(bn(b))} · `:''}${x.date.slice(8)}.${x.date.slice(5,7)}${x.cur!==b.cur?` · ${x.ap?'≈ ':''}${fm(x.eq,b.cur)} · ×${fr(x.rate,b.cur)}`:''}</small></div><b class="${isTr(x)?'mut':x.type==='in'?'in':'out'}">${x.type==='in'||x.type==='tin'?'+':'−'}${fm(x.a,x.cur)}</b></div>`;
 /* ---- вкладки ---- */
 function tabBal(){
-  const dc=dcur(),C=capital(dc),vals=new Map(C.items.map(i=>[i.b.id,i.v]));
+  const dc=dcur(),balances=natMap(tod()),C=capital(dc,balances),vals=new Map(C.items.map(i=>[i.b.id,i.v]));
   const card=x=>{
-    const {H}=calc(x,ym),on=x.id===D.act,v=vals.get(x.id);
+    const {H}=calc(x,ym),on=x.id===D.act,v=vals.get(x.id),current=valN(balances.get(x.id),x.cur);
     const sh=v<0?t('liabB'):t('shareA')+' '+(v>0&&C.assets>0?pf(v/C.assets*100):'—');
     return `<div class="card bc${on?' on':''}${x.ar?' arch':''}" style="--bc:${x.color}" data-a="pick" data-id="${x.id}"><div class="row"><div class="ah"><span class="ico">${x.ic}</span><div><b>${esc(bn(x))}</b><div class="lbl">${esc(t('ty_'+x.ty))} · ${esc(t(x.cur))} ${CUR[x.cur]}</div></div></div>${on?`<span class="badge">✓ ${t('act')}</span>`:''}</div>
-    <div class="bnum ${H.now<0?'out':''}">${fm(H.now,x.cur)}</div>
+    <div class="bnum ${current<0?'out':''}">${fm(current,x.cur)}</div>
     <div class="lbl">${t('init')}: ${fm(x.init,x.cur)} · ${sh}</div>
     <div class="lbl" style="margin-top:4px">▲ ${fm(H.inc,x.cur)} &nbsp; ▼ ${fm(H.out,x.cur)}</div>
     <div class="qa"><button data-a="hist" data-id="${x.id}">${t('hist')}</button><button data-a="edit" data-id="${x.id}">${t('edit')}</button>${on&&!x.ar?`<button class="pri" data-a="tab" data-t="add">＋ ${t('add')}</button>`:''}</div></div>`;
@@ -293,11 +320,11 @@ function tabDash(){
   if(ds&&!bm.has(ds))ds=0;
   const accs=ds?[bm.get(ds)]:D.bals,ids=new Set(accs.map(z=>z.id));
   const closeM=natMap(r.to),openM=natMap(addDays(r.from,-1)),nowM=natMap(T);
-  const hv=x=>{const b=bm.get(x.bid);return dc===b.cur?x.eq:(x.cur===dc?x.a:cvr(x.eq,b.cur,dc))};
+  const hv=x=>{const b=bm.get(x.bid);return histValue(x,b,dc)};
   let inc=0,out=0,tr=0,apn=0,hist=accs.reduce((z,b)=>z+cvr(b.init,b.cur,dc),0);const by={},txs=[];
   D.tx.forEach(x=>{
     if(!ids.has(x.bid)||x.date>r.to)return;
-    const v=hv(x),sg=sgn(x);hist+=sg*v;if(x.ap)apn++;
+    const v=hv(x),sg=sgn(x);hist+=sg*v;if(histApprox(x,bm.get(x.bid),dc))apn++;
     if(x.date>=r.from){txs.push(x);if(x.type==='in')inc+=v;else if(x.type==='out'){out+=v;by[x.cat]=(by[x.cat]||0)+v}else tr+=sg*v}
   });
   let as=0,li=0;accs.forEach(b=>{const v=valN(closeM.get(b.id),dc);if(v>=0)as+=v;else li-=v});
@@ -314,7 +341,7 @@ function tabDash(){
   /* заголовок і фільтри */
   const scope=ds?`${bm.get(ds).ic} ${esc(bn(bm.get(ds)))}`:t('allAcc');
   const dpct=open!==0?pf(delta/Math.abs(open)*100):'—';
-  const hero=`<section class="hero full"><div class="hl">${t('capTot')} · ${scope}</div><div class="hbig">${fm(net,dc)}</div>
+  const hero=`<section class="hero full"><div class="hl">${t('capTot')} · ${scope}</div><div class="hbig">${fm(net,dc)}</div><div class="hs">${t('valuation')}</div>
   <div class="hrow"><span>${t('assets')} ${fm(as,dc)}</span><span>${t('liab')} ${li?'−':''}${fm(li,dc)}</span></div>
   <div class="hs" style="margin-top:6px">${t('dchg')}: ${delta>0?'+':''}${fm(delta,dc)} (${dpct})</div>${hist!==net?`<div class="hs">${t('histBal',fm(hist,dc))}</div>`:''}
   <div class="hs" style="margin-top:12px">${t('cap5')}</div><div class="five">${CK.map(X=>{const v=accs.reduce((z,b)=>z+valN(closeM.get(b.id),X),0);return `<button class="ft${X===dc?' on':''}" data-a="dcc" data-v="${X}"><small>${X}</small><b>${fm(v,X)}</b></button>`}).join('')}</div></section>`;
@@ -323,9 +350,9 @@ function tabDash(){
   const rows=txs.filter(x=>!dcat||(x.type==='out'&&x.cat===dcat)).sort((a,b)=>b.date.localeCompare(a.date)||b.c-a.c||b.id-a.id).slice(0,dcat?40:8);
   const recent=`<div class="card span2"><div class="row"><h3>${t('recT')}</h3>${dcat?`<button class="lnk" data-a="dcat" data-v="${dcat}">${esc(t('catF',cn(dcat)))} ✕</button>`:''}</div>`+(rows.length?rows.map(x=>recRow(x,bm.get(x.bid),!ds)).join(''):`<div class="empty">${t('noData')}</div>`)+'</div>';
   const accRow=b=>{const v=valN(closeM.get(b.id),dc),vn=valN(closeM.get(b.id),b.cur);return `<button class="ar2${ds===b.id?' on':''}${b.ar?' arch':''}" style="--bc:${b.color}" data-a="dscope" data-id="${b.id}"><span class="ico">${b.ic}</span><span class="an"><b>${esc(bn(b))}</b><small>${esc(t('ty_'+b.ty))} · ${CUR[b.cur]}${b.ar?' · '+t('archived'):''}</small></span><span class="av"><b class="${vn<0?'out':''}">${fm(vn,b.cur)}</b><small>${v<0?t('liabB'):(v>0&&allAs>0?pf(v/allAs*100):'—')}</small></span></button>`};
-  const rates=`<div class="card full"><div class="row"><h3>${t('rates')}</h3><button class="lnk" data-a="upd">↻ ${t('upd')}</button></div><div class="rg">${CK.filter(c=>c!==dc).map(c=>`<div class="rt"><span>1 ${CUR[c]}</span><b>${fr(rnow(c,dc),dc)}</b></div>`).join('')}</div><div class="lbl">${status()}</div>${apn?`<div class="lbl" style="margin-top:6px">≈ ${t('apN',apn)}</div>`:''}</div>`;
+  const rates=`<div class="card full"><div class="row"><h3>${t('rates')}</h3><button class="lnk" data-a="upd">↻ ${t('upd')}</button></div><div class="rg">${CK.filter(c=>c!==dc).map(c=>`<div class="rt"><span>1 ${CUR[c]}</span><b>${fr(rnow(c,dc),dc)}</b></div>`).join('')}</div><div class="lbl">${status()}</div>${apn?`<div class="lbl" style="margin-top:6px">≈ ${t('apN',apn)} · ${t('fxNotice')}</div>`:''}</div>`;
   return `${periodBar(r)}<div class="dgrid">${hero}${kpis}
-  <div class="card span2"><h3>${t('chartT')}</h3>${hasData?chartSvg(ser,dc):`<div class="empty">${t('noData')}</div>`}</div>
+  <div class="card span2"><h3>${t('chartT')}</h3><div class="lbl">${t('valuation')}</div>${hasData?chartSvg(ser,dc):`<div class="empty">${t('noData')}</div>`}</div>
   <div class="card"><h3>${t('pieT')}</h3>${donut(by,out,dc)}</div>
   <div class="card"><h3>${t('accsT')}</h3>${D.bals.map(accRow).join('')}</div>${recent}${rates}</div>`;
 }
@@ -360,7 +387,7 @@ function flow(r,ids,dc,bm){
   const o={inc:0,out:0,nIn:0,nOut:0,e:{},i:{}};
   D.tx.forEach(x=>{
     if(x.date<r.from||x.date>r.to||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;
-    const b=bm.get(x.bid),v=dc===b.cur?x.eq:(x.cur===dc?x.a:cvr(x.eq,b.cur,dc)),w=x.type==='in'?'i':'e',g=o[w][x.cat]||(o[w][x.cat]={s:0,n:0});
+    const b=bm.get(x.bid),v=histValue(x,b,dc),w=x.type==='in'?'i':'e',g=o[w][x.cat]||(o[w][x.cat]={s:0,n:0});
     g.s+=v;g.n++;if(x.type==='in'){o.inc+=v;o.nIn++}else{o.out+=v;o.nOut++}
   });
   return o;
@@ -370,9 +397,8 @@ function monthsList(r){
   if(dp.m==='year'){a=dp.yr+'-01';b=dp.yr+'-12'}
   else if(dp.m==='all'||dp.m==='custom'){a=r.from.slice(0,7);b=r.to.slice(0,7)}
   else{b=r.to.slice(0,7);const y=+b.slice(0,4),m=+b.slice(5,7)-11;a=(m<1?y-1:y)+'-'+p(m<1?m+12:m)}
-  const L=[];let y=+a.slice(0,4),m=+a.slice(5,7);
-  while((y+'-'+p(m))<=b&&L.length<240){L.push(y+'-'+p(m));if(++m>12){m=1;y++}}
-  return L.slice(-36);
+  const idx=k=>+k.slice(0,4)*12+(+k.slice(5,7)-1),end=idx(b),first=Math.max(idx(a),end-35),L=[];
+  for(let i=first;i<=end;i++)L.push(Math.floor(i/12)+'-'+p(i%12+1));return L;
 }
 function pie(items,total,dc,center,kind,sel){
   if(!(total>0)||!items.length)return `<div class="empty">${t('noData')}</div>`;
@@ -415,7 +441,7 @@ function drillCard(r,ids,bm){
   if(!ad)return '';
   const q=ad.indexOf(':'),k=ad.slice(0,q),v=ad.slice(q+1);
   let rows=D.tx.filter(x=>ids.has(x.bid)&&(!af||x.cur===af)),title='';
-  if(k==='m'){rows=rows.filter(x=>x.date.startsWith(v)&&(x.type==='in'||x.type==='out'));title=monthName(v)}
+  if(k==='m'){rows=rows.filter(x=>x.date.startsWith(v)&&(!['custom','all','year'].includes(dp.m)||(x.date>=r.from&&x.date<=r.to))&&(x.type==='in'||x.type==='out'));title=monthName(v)}
   else{
     rows=rows.filter(x=>x.date>=r.from&&x.date<=r.to);
     if(k==='e'){rows=rows.filter(x=>x.type==='out'&&x.cat===v);title=cn(v)}
@@ -451,12 +477,12 @@ function tabAna(){
   const cCard=`<div class="card"><h3>${t('assCur')}</h3>${pie(cA.map(z=>({k:z.c,label:esc(t(z.c))+' '+CUR[z.c],v:z.v,col:CURCOL[z.c]})),cT,dc,[t('assets'),f(cT)],'c',ad)}</div>`;
   /* місяці */
   const ml=monthsList(r),mon={};ml.forEach(k=>{mon[k]={i:0,o:0}});
-  D.tx.forEach(x=>{const m=mon[x.date.slice(0,7)];if(!m||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;const b=bm.get(x.bid),v=dc===b.cur?x.eq:(x.cur===dc?x.a:cvr(x.eq,b.cur,dc));if(x.type==='in')m.i+=v;else m.o+=v});
+  D.tx.forEach(x=>{const m=mon[x.date.slice(0,7)];if(!m||(['custom','all','year'].includes(dp.m)&&(x.date<r.from||x.date>r.to))||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;const b=bm.get(x.bid),v=histValue(x,b,dc);if(x.type==='in')m.i+=v;else m.o+=v});
   const mCard=`<div class="card full"><h3>${t('monT')}</h3>${barsSvg(ml,mon,dc)}</div>`;
   const ser=capSeries(accs,dc,r),has=D.tx.some(x=>ids.has(x.bid))||accs.some(b=>b.init);
-  const kCard=`<div class="card full"><h3>${t('capT2')}</h3>${has?chartSvg(ser,dc):`<div class="empty">${t('noData')}</div>`}</div>`;
+  const kCard=`<div class="card full"><h3>${t('capT2')}</h3><div class="lbl">${t('valuation')}</div>${has?chartSvg(ser,dc):`<div class="empty">${t('noData')}</div>`}</div>`;
   const flt=`<div class="dtop" style="margin-top:-4px"><div class="lbl">${t('fCur')}</div><div class="hs2"><button class="chip${af?'':' on'}" data-a="acur" data-v="">${t('allCur')}</button>${CK.map(c=>`<button class="chip${af===c?' on':''}" data-a="acur" data-v="${c}">${CUR[c]} ${c}</button>`).join('')}</div><div class="lbl" style="margin-top:6px">${t('fRep')}</div><div class="hs2">${CK.map(c=>`<button class="chip${c===dc?' on':''}" data-a="dcc" data-v="${c}">${CUR[c]} ${c}</button>`).join('')}</div></div>`;
-  return `<div class="ptitle">${t('ana')}</div>${periodBar(r)}${flt}<div class="dgrid">${drillCard(r,ids,bm)}${cmp}${eCard}${eTab}${iCard}${iTab}${aCard}${cCard}${mCard}${kCard}<button class="sec full" data-a="tab" data-t="tbl">${t('histBtn')}</button></div>`;
+  return `<div class="ptitle">${t('ana')}</div>${periodBar(r)}${flt}<div class="lbl">${t('fxNotice')} · ${t('valuation')}</div><div class="dgrid">${drillCard(r,ids,bm)}${cmp}${eCard}${eTab}${iCard}${iTab}${aCard}${cCard}${mCard}${kCard}<button class="sec full" data-a="tab" data-t="tbl">${t('histBtn')}</button></div>`;
 }
 function tabAdd(b){
   if(ft==='tr')return tabTr(b);
@@ -501,7 +527,7 @@ function tabSet(){
 /* ---- резервне копіювання, CSV, імпорт ---- */
 const hash53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
 function makeBackup(){
-  const data={v:VER,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta};
+  const data={v:VER,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
   return JSON.stringify({format:'r-budget-backup',schema:VER,app:APP_VER,exported:new Date().toISOString(),sum:hash53(JSON.stringify(data)),data});
 }
 function parseBackup(text){
@@ -521,27 +547,31 @@ function parseBackup(text){
   if(!Array.isArray(d.tx)||!Array.isArray(d.bals)||!d.bals.length)return {err:'Format',warn};
   if(d.tx.length>200000||d.bals.length>500)return {err:'Big',warn};
   try{d=migrate(Object.assign({},d))}catch(e){return {err:'Newer',warn}}
-  const n=norm(d);
-  if(d.tx.length>0&&n.tx.length===0)return {err:'None',warn};
+  let n;try{n=norm(d)}catch(e){return {err:'Format',warn}}
+  if(n.drop)return {err:'Format',warn};
   let from='',to='';n.tx.forEach(x=>{if(!from||x.date<from)from=x.date;if(!to||x.date>to)to=x.date});
   return {ok:true,data:d,n,warn,info:{acc:n.bals.length,tx:n.tx.length,drop:n.drop,from,to}};
 }
 function applyImport(r){
-  try{localStorage.setItem(K+'-pre-restore',JSON.stringify({at:new Date().toISOString(),data:JSON.stringify(D)}))}catch(e){toast(t('saveErr'));return false}
-  const old={bals:D.bals,tx:D.tx,act:D.act,view:D.view,lock:LOCK},n=r.n;
-  LOCK='';D.bals=n.bals;D.tx=n.tx;D.act=(n.bals.find(z=>z.id===r.data.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
-  if(!saveD()){D.bals=old.bals;D.tx=old.tx;D.act=old.act;D.view=old.view;LOCK=old.lock;return false}
+  try{const prev=localStorage.getItem(K);const snapshot=JSON.stringify({at:new Date().toISOString(),data:prev||JSON.stringify(D)});localStorage.setItem(K+'-pre-restore',snapshot);if(localStorage.getItem(K+'-pre-restore')!==snapshot)throw Error('backup')}catch(e){toast(t('saveErr'));return false}
+  const old={...D},lock=LOCK,n=r.n;
+  LOCK='';D.bals=n.bals;D.tx=n.tx;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
+  D.cur=CUR[r.data.cur]?r.data.cur:'UAH';D.rates=rateSet(r.data.rates||D.rates);D.rt=normalizeRt(r.data.rt||D.rt);
+  D.meta={...metaDef(),...r.data.meta};for(const k of Object.keys(metaDef()))if(typeof D.meta[k]!=='string')D.meta[k]='';
+  D.meta.snapDay=tod();
+  if(!saveD()){Object.assign(D,old);LOCK=lock;return false}
+  ds=0;editId=null;editG=null;draft=blank();
   return true;
 }
 function dl(name,mime,content){
   try{const u=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return true}catch(e){return false}
 }
 function markExport(){D.meta.lastExport=new Date().toISOString();saveD()}
-const csvQ=v=>{let q=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(q))q="'"+q;return /[",\r\n]/.test(q)?'"'+q.replace(/"/g,'""')+'"':q};
+const csvQ=v=>{let q=String(v==null?'':v);if(/^(?:[\t\r\n]|\s*[=+\-@])/.test(q))q="'"+q;return /[",\r\n]/.test(q)?'"'+q.replace(/"/g,'""')+'"':q};
 function csvText(list){
   const bm=new Map(D.bals.map(b=>[b.id,b])),ty={in:'income',out:'expense',tout:'transfer_out',tin:'transfer_in'};
   const head=['id','date','type','account','account_currency','category_key','category','amount','currency','rate_to_account_currency','amount_in_account_currency','rate_source','rate_approximate','note','transfer_id','created','updated'];
-  const iso=v=>v>1e12?new Date(v).toISOString():'';
+  const iso=v=>v>1e12&&Number.isFinite(new Date(v).getTime())?new Date(v).toISOString():'';
   const rows=list.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.c-b.c||a.id-b.id).map(x=>{const b=bm.get(x.bid)||{name:'',cur:''};return [x.id,x.date,ty[x.type]||x.type,bn(b),b.cur,x.cat,cn(x.cat),(x.a/100).toFixed(2),x.cur,x.rate,(x.eq/100).toFixed(2),x.rs,x.ap?1:0,x.note,x.gid||'',iso(x.c),iso(x.e)].map(csvQ).join(',')});
   return '\uFEFF'+[head.join(',')].concat(rows).join('\r\n')+'\r\n';
 }
@@ -614,7 +644,7 @@ function saveTr(){
   grab();
   const fa=D.bals.find(z=>z.id===draft.from),ta=D.bals.find(z=>z.id===draft.to);
   if(!fa||!ta||fa.id===ta.id){toast(t('badTr'));return false}
-  if(!editG&&(fa.ar||ta.ar)){toast(t('arNote'));return false}
+  if((fa.ar||ta.ar)&&(!editG||!D.tx.some(z=>z.gid===editG&&z.bid===fa.id&&z.type==='tout')||!D.tx.some(z=>z.gid===editG&&z.bid===ta.id&&z.type==='tin'))){toast(t('arNote'));return false}
   const sent=parseMoney(draft.amt,false),feeS=String(draft.fee||'').trim(),fee=feeS?parseMoney(feeS,false):0;
   if(!sent||sent<=0||!validDate(draft.date)||fee===null){toast(t('badAmt'));return false}
   const old=editG?D.tx.filter(z=>z.gid===editG):[],lo=old.find(z=>z.type==='tout'),li=old.find(z=>z.type==='tin'),lf=old.find(z=>z.cat==='fee'&&z.type==='out');
@@ -626,9 +656,9 @@ function saveTr(){
     if(rv){recv=rv;trate=mn(rv/sent);trs='man'}
     else if(rr){
       const un=lo&&li&&lo.cur===fa.cur&&li.cur===ta.cur&&li.trate===rr&&lo.a===sent;
-      trate=rr;trs=un?lo.trs:'man';recv=un?li.a:conv(sent,rr);
-    }else{trate=rnow(fa.cur,ta.cur);recv=conv(sent,trate);trs=D.rt.src==='live'?(D.rt.by||'live'):'snap'}
-    if(!(recv>0)){toast(t('badAmt'));return false}
+      trate=rr;trs=un?lo.trs:'man';try{recv=un?li.a:conv(sent,rr)}catch(e){toast(t('badRate'));return false}
+    }else{trate=rnow(fa.cur,ta.cur);try{recv=conv(sent,trate)}catch(e){toast(t('badRate'));return false}trs=D.rt.src==='live'?(D.rt.by||'live'):'snap'}
+    if(!(recv>0)||recv>99999999999){toast(t('badAmt'));return false}
   }
   const now=Date.now(),sig=['tr',editG||0,fa.id,ta.id,sent,recv,fee,draft.date,draft.note.trim()].join('|');
   if(sig===lastSig&&now-lastAt<2500)return false;
@@ -637,6 +667,7 @@ function saveTr(){
   const base={gid,cat:'transfer',note,date:draft.date,rate:1,ap:false,rs:'snap',c:(lo&&lo.c)||now,e:now,trate,trs};
   const recs=[Object.assign({},base,{id:(lo&&lo.id)||uid(),bid:fa.id,type:'tout',a:sent,cur:fa.cur,eq:sent}),Object.assign({},base,{id:(li&&li.id)||uid(),bid:ta.id,type:'tin',a:recv,cur:ta.cur,eq:recv})];
   if(fee>0)recs.push({id:(lf&&lf.id)||uid(),gid,bid:fa.id,type:'out',a:fee,cur:fa.cur,cat:'fee',note,date:draft.date,rate:1,eq:fee,ap:false,rs:'snap',c:(lf&&lf.c)||now,e:now,trate:0,trs:'snap'});
+  recs.forEach(x=>{const b=x.bid===fa.id?fa:ta,prev=old.find(z=>z.id===x.id);x.fx=freezeFx(x,b,D.rates,prev&&prev.cur===x.cur?prev.fx:null);x.fxApprox=prev&&prev.cur===x.cur?prev.fxApprox:draft.date!==tod()||D.rt.src!=='live'});
   D.tx=D.tx.filter(z=>z.gid!==gid).concat(recs);
   saveD();ym=draft.date.slice(0,7);editG=null;draft=blank();tab='home';toast(t('trDone'));return true;
 }
@@ -644,7 +675,7 @@ function renderModal(){
   if(!M){$('#modal').innerHTML='';return}
   let h;
   if(M.k==='tr'){h=trSheet(M.gid);if(!h){M=null;$('#modal').innerHTML='';return}}
-  else if(M.k==='tx'){const x=D.tx.find(z=>z.id===M.id);if(!x){M=null;$('#modal').innerHTML='';return}h=txSheet(x,B())}
+  else if(M.k==='tx'){const x=D.tx.find(z=>z.id===M.id);if(!x){M=null;$('#modal').innerHTML='';return}h=txSheet(x,D.bals.find(b=>b.id===x.bid)||B())}
   else{
     const locked=M.id&&D.tx.some(z=>z.bid===M.id),del=M.id&&D.bals.length>1,cur0=M.id&&D.bals.find(z=>z.id===M.id),isAr=cur0&&cur0.ar;
     h=`<h3 style="font-size:20px">${M.id?t('edit'):t('bnew')}</h3>
@@ -663,22 +694,23 @@ function renderModal(){
 }
 function grab(){if(tab==='add'&&$('#amt')){if($('#rv'))draft.recv=$('#rv').value;if($('#fee'))draft.fee=$('#fee').value;draft.amt=$('#amt').value;draft.date=$('#dt').value;draft.note=$('#nt').value;if($('#rt'))draft.rate=$('#rt').value}}
 function grabM(){if(M&&M.k==='bal'&&$('#mn')){M.name=$('#mn').value;M.cur=$('#mc').value;M.init=$('#mi').value;const tv=$('#mt')&&$('#mt').value;if(TYPES.includes(tv))M.ty=tv}}
-const soft=()=>{grab();render()};
+const soft=()=>{if(tab==='add'||M){grab();return}render()};
 const closeM=()=>{M=null;askb=null;renderModal()};
 /* ---- курси ---- */
 function applyRates(n,by,pts){D.rates=Object.assign({},D.rates,n);D.rt={src:'live',by:by||'er',ts:new Date().toISOString(),pts:pts||null};rerr=0;saveD()}
+async function rateFetch(url){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw Error('HTTP');return await r.json()}finally{clearTimeout(timer)}}
 async function upd(man){
-  if(busy)return;
+  if(busy||LOCK)return;
   if(typeof navigator!=='undefined'&&navigator.onLine===false){rerr=2;soft();if(man)toast(t('sOff'));return}
   busy=true;rerr=0;soft();
-  const ok=n=>FOR.every(c=>Number.isFinite(n[c])&&n[c]>0);
+  const ok=n=>FOR.every(c=>validRef(n[c]));
   const fin=(g,by,pts)=>{busy=false;if(g){applyRates(g,by,pts);if(man)toast(t('okr'))}else{rerr=1;if(man)toast(t('sErr'))}soft()};
   try{
-    const r=await fetch('https://open.er-api.com/v6/latest/UAH',{cache:'no-store'});const j=await r.json();
+    const j=await rateFetch('https://open.er-api.com/v6/latest/UAH');
     const n={};FOR.forEach(c=>n[c]=1/j.rates[c]);if(!ok(n))throw 0;return fin(n,'er',j.time_last_update_unix?new Date(j.time_last_update_unix*1000).toISOString():null);
   }catch(e){}
   try{
-    const r=await fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json',{cache:'no-store'});const j=await r.json();
+    const j=await rateFetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json');
     const n={};FOR.forEach(c=>{const x=j.find(z=>z.cc===c);n[c]=x?Number(x.rate):NaN});if(!ok(n))throw 0;let pts=null;const pd=(j.find(z=>z.cc==='USD')||{}).exchangedate;if(pd){const q=pd.split('.'),dt=new Date(q[2]+'-'+q[1]+'-'+q[0]+'T00:00:00Z');if(!isNaN(dt))pts=dt.toISOString()}return fin(n,'nbu',pts);
   }catch(e){}
   fin(null);
@@ -688,7 +720,7 @@ document.addEventListener('click',e=>{
   if(e.target.classList&&e.target.classList.contains('ov')){closeM();return}
   const bt=e.target.closest('[data-a]');if(!bt)return;
   const a=bt.dataset.a,id=+bt.dataset.id,v=bt.dataset.v;
-  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank()}tab=bt.dataset.t;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
   else if(a==='prev'||a==='next'){
     grab();let [y,m]=ym.split('-').map(Number);m+=a==='next'?1:-1;
     if(m<1){m=12;y--}if(m>12){m=1;y++}ym=y+'-'+p(m);
@@ -742,7 +774,7 @@ document.addEventListener('click',e=>{
     if(askb===M.id){
       const gone=new Set(D.tx.filter(z=>z.bid===M.id&&z.gid).map(z=>z.gid));
       D.tx.forEach(z=>{if(z.bid!==M.id&&z.gid&&gone.has(z.gid)){if(isTr(z)){z.type=z.type==='tin'?'in':'out';z.cat=z.type==='in'?'otherin':'other';z.trate=0}z.gid=0}});
-      D.bals=D.bals.filter(z=>z.id!==M.id);D.tx=D.tx.filter(z=>z.bid!==M.id);if(D.act===M.id)D.act=D.bals[0].id;saveD();closeM()}
+      D.bals=D.bals.filter(z=>z.id!==M.id);D.tx=D.tx.filter(z=>z.bid!==M.id);if(D.act===M.id)D.act=(D.bals.find(z=>!z.ar)||D.bals[0]).id;if(D.bals.every(z=>z.ar))D.bals[0].ar=0;ds=0;editId=null;editG=null;draft=blank();saveD();closeM()}
     else{askb=M.id;grabM();renderModal();return}
   }
   else if(a==='txd'){const x0=D.tx.find(z=>z.id===id);M=x0&&x0.gid?{k:'tr',gid:x0.gid}:{k:'tx',id};askb=null;renderModal();return}
@@ -765,7 +797,7 @@ document.addEventListener('click',e=>{
     const x=D.tx.find(z=>z.id===M.id);if(!x)return;
     editId=x.id;ft=x.type;draft={amt:(x.a/100).toFixed(2),note:x.note,date:x.date,cat:x.cat,cur:x.cur,bid:x.bid,rate:x.cur!==(D.bals.find(z=>z.id===x.bid)||B()).cur?String(x.rate):''};tab='add';closeM();
   }
-  else if(a==='cedit'){editId=null;editG=null;draft=blank();tab='home'}
+  else if(a==='cedit'){editId=null;editG=null;draft=blank();ft='out';tab='home'}
   else if(a==='type'){grab();const was=ft;ft=v;draft.cat='';if(was==='tr'||v==='tr')draft.rate=''}
   else if(a==='pcat'){grab();draft.cat=v}
   else if(a==='pcur'){grab();draft.cur=v;draft.rate=''}
@@ -790,12 +822,16 @@ document.addEventListener('click',e=>{
       const same=ex&&ex.cur===draft.cur&&ex.bid===tb.id;
       if(mr!=null&&!(same&&Math.abs(mr-ex.rate)<1e-9)){rate=mn(mr);rs='man'}
       else if(same){rate=ex.rate;ap=ex.ap;rs=ex.rs}
-      else if(ex&&ex.cur===draft.cur){const ob=D.bals.find(z=>z.id===ex.bid);rs=ex.rs;rate=ob?mn(ex.rate*R(ob.cur)/R(tb.cur)):rnow(draft.cur,tb.cur);ap=ex.ap||!ob||ob.cur!==tb.cur}
+      else if(ex&&ex.cur===draft.cur){const ob=D.bals.find(z=>z.id===ex.bid);rs=ex.rs;rate=ob?ex.fx[tb.cur]:rnow(draft.cur,tb.cur);ap=ex.ap||!ob||ob.cur!==tb.cur}
       else rate=rnow(draft.cur,tb.cur);
-      eq=conv(am,rate);
+      try{eq=conv(am,rate)}catch(e){toast(t('badRate'));return}
     }
-    if(ex){Object.assign(ex,{bid:tb.id,type:ft,a:am,cur:draft.cur,cat:draft.cat,note:clean(draft.note,200),date:draft.date,rate,eq,ap,rs,e:now});D.act=tb.id}
-    else D.tx.push({id:uid(),bid:b.id,type:ft,a:am,cur:draft.cur,cat:draft.cat,note:clean(draft.note,200),date:draft.date,rate,eq,ap,rs,c:now,e:now});
+    const keep=ex&&ex.cur===draft.cur&&ex.date===draft.date;
+    if(draft.cur!==tb.cur&&!keep&&mr==null&&(draft.date!==tod()||D.rt.src!=='live'))ap=true;
+    const fx=freezeFx({cur:draft.cur,rate},tb,D.rates,keep?ex.fx:null),fxApprox=keep?ex.fxApprox:(draft.date!==tod()||D.rt.src!=='live');
+    try{for(const c of CK)conv(am,fx[c])}catch(e){toast(t('badRate'));return}
+    if(ex){Object.assign(ex,{bid:tb.id,type:ft,a:am,cur:draft.cur,cat:draft.cat,note:clean(draft.note,200),date:draft.date,rate,eq,ap,rs,fx,fxApprox,e:now});D.act=tb.id}
+    else D.tx.push({id:uid(),bid:b.id,type:ft,a:am,cur:draft.cur,cat:draft.cat,note:clean(draft.note,200),date:draft.date,rate,eq,ap,rs,fx,fxApprox,c:now,e:now,gid:0,trate:0,trs:'snap'});
     D.cur=draft.cur;saveD();
     ym=draft.date.slice(0,7);editId=null;draft=blank();tab='home';toast(t(ex?'saved':'added'));
   }
@@ -841,17 +877,17 @@ document.addEventListener('click',e=>{
   else if(a==='rcCopy'){try{navigator.clipboard.writeText(raw||'').then(()=>toast(t('copied')),()=>{})}catch(err){}return}
   else if(a==='rcNew'){
     if(!askFresh){askFresh=true;render();return}
-    askFresh=false;try{localStorage.setItem(K+'-corrupt-'+Date.now(),raw||'')}catch(err){}
+    askFresh=false;try{const kk=K+'-corrupt-'+Date.now();localStorage.setItem(kk,raw||'');if(localStorage.getItem(kk)!==(raw||''))throw Error('backup')}catch(err){toast(t('saveErr'));return}
     const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
   }
   else if(a==='delall'){
     if(!askDel){askDel=true;render();return}
     askDel=false;
     try{localStorage.setItem(K+'-pre-restore',JSON.stringify({at:new Date().toISOString(),data:JSON.stringify(D)}))}catch(err){toast(t('saveErr'));render();return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.act=D.bals[0].id;saveD();toast(t('delDone'));
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
   }
   else if(a==='rsnooze'){D.meta.snooze=addDays(tod(),7);saveD()}
-  else if(a==='reload'){location.reload();return}
+  else if(a==='reload'){if(saveFail){toast(t('warnSave'));return}location.reload();return}
   render();renderModal();
   if(a==='adrill'){const el=$('#drill');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
 });

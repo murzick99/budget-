@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: 01 fresh start, all five tabs render without exceptions
+ok 1 - 01 fresh start, all five tabs render without exceptions
+  ---
+  duration_ms: 92.025561
+  type: 'test'
+  ...
+# Subtest: 02 correct initial balance, rollover and monthly cash flow
+ok 2 - 02 correct initial balance, rollover and monthly cash flow
+  ---
+  duration_ms: 25.748423
+  type: 'test'
+  ...
+# Subtest: 03 overspending 150%, negative balance, zero-income UI
+ok 3 - 03 overspending 150%, negative balance, zero-income UI
+  ---
+  duration_ms: 16.026812
+  type: 'test'
+  ...
+# Subtest: 04 integer cent rounding, invalid date and invalid money
+ok 4 - 04 integer cent rounding, invalid date and invalid money
+  ---
+  duration_ms: 6.54703
+  type: 'test'
+  ...
+# Subtest: 05 five-currency historical income remains fixed after rates refresh and restart
+ok 5 - 05 five-currency historical income remains fixed after rates refresh and restart
+  ---
+  duration_ms: 16.523835
+  type: 'test'
+  ...
+# Subtest: 06 valuation uses current rates; historical transaction retains recorded amount
+ok 6 - 06 valuation uses current rates; historical transaction retains recorded amount
+  ---
+  duration_ms: 8.78506
+  type: 'test'
+  ...
+# Subtest: 07 same-currency transfer, fee only is expense, balances reconcile
+ok 7 - 07 same-currency transfer, fee only is expense, balances reconcile
+  ---
+  duration_ms: 7.707796
+  type: 'test'
+  ...
+# Subtest: 08 cross-currency transfer uses actual received amount; editing preserves linked legs
+ok 8 - 08 cross-currency transfer uses actual received amount; editing preserves linked legs
+  ---
+  duration_ms: 11.376413
+  type: 'test'
+  ...
+# Subtest: 09 reject same-account transfer and negative fee
+ok 9 - 09 reject same-account transfer and negative fee
+  ---
+  duration_ms: 4.398643
+  type: 'test'
+  ...
+# Subtest: 10 edit and delete ordinary transaction by ID; display correct account
+ok 10 - 10 edit and delete ordinary transaction by ID; display correct account
+  ---
+  duration_ms: 15.659663
+  type: 'test'
+  ...
+# Subtest: 11 backup roundtrip preserves accounts, transactions, FX and original data
+ok 11 - 11 backup roundtrip preserves accounts, transactions, FX and original data
+  ---
+  duration_ms: 15.678511
+  type: 'test'
+  ...
+# Subtest: 12 malformed, tampered, partially invalid and newer backup rejected
+ok 12 - 12 malformed, tampered, partially invalid and newer backup rejected
+  ---
+  duration_ms: 8.953272
+  type: 'test'
+  ...
+# Subtest: 13 v3 migration saves exact pre-migration backup and freezes estimated rates
+ok 13 - 13 v3 migration saves exact pre-migration backup and freezes estimated rates
+  ---
+  duration_ms: 5.891961
+  type: 'test'
+  ...
+# Subtest: 14 migration backup quota failure does not overwrite legacy state
+ok 14 - 14 migration backup quota failure does not overwrite legacy state
+  ---
+  duration_ms: 2.33627
+  type: 'test'
+  ...
+# Subtest: 15 invalid JSON and future schema do not get overwritten
+ok 15 - 15 invalid JSON and future schema do not get overwritten
+  ---
+  duration_ms: 3.856207
+  type: 'test'
+  ...
+# Subtest: 16 import fails safely if protective copy cannot be written
+ok 16 - 16 import fails safely if protective copy cannot be written
+  ---
+  duration_ms: 6.92432
+  type: 'test'
+  ...
+# Subtest: 17 stale second tab cannot overwrite newer stored data
+ok 17 - 17 stale second tab cannot overwrite newer stored data
+  ---
+  duration_ms: 5.354414
+  type: 'test'
+  ...
+# Subtest: 18 failed daily snapshot not falsely marked successful
+ok 18 - 18 failed daily snapshot not falsely marked successful
+  ---
+  duration_ms: 7.09384
+  type: 'test'
+  ...
+# Subtest: 19 XSS escaping and CSV formula-injection defense
+ok 19 - 19 XSS escaping and CSV formula-injection defense
+  ---
+  duration_ms: 9.182578
+  type: 'test'
+  ...
+# Subtest: 20 language and theme settings; all tabs render in each locale
+ok 20 - 20 language and theme settings; all tabs render in each locale
+  ---
+  duration_ms: 59.633814
+  type: 'test'
+  ...
+# Subtest: 21 archive retains balance; archived accounts reject new transfers
+ok 21 - 21 archive retains balance; archived accounts reject new transfers
+  ---
+  duration_ms: 9.241764
+  type: 'test'
+  ...
+# Subtest: 22 zero legacy ID remaps linked transactions without loss
+ok 22 - 22 zero legacy ID remaps linked transactions without loss
+  ---
+  duration_ms: 8.387459
+  type: 'test'
+  ...
+# Subtest: 23 deletion of selected account clears stale dashboard filter
+ok 23 - 23 deletion of selected account clears stale dashboard filter
+  ---
+  duration_ms: 12.45664
+  type: 'test'
+  ...
+# Subtest: 24 duplicate quick save ignored
+ok 24 - 24 duplicate quick save ignored
+  ---
+  duration_ms: 12.005909
+  type: 'test'
+  ...
+# Subtest: 29 malformed transfer pair rejected instead of becoming income
+ok 25 - 29 malformed transfer pair rejected instead of becoming income
+  ---
+  duration_ms: 5.336
+  type: 'test'
+  ...
+# Subtest: 30 custom month drill respects date boundaries and long period shows latest 36 months
+ok 26 - 30 custom month drill respects date boundaries and long period shows latest 36 months
+  ---
+  duration_ms: 14.089202
+  type: 'test'
+  ...
+# Subtest: 25 successful PWA install precaches all nine shell URLs; manifest assets exist
+ok 27 - 25 successful PWA install precaches all nine shell URLs; manifest assets exist
+  ---
+  duration_ms: 86.354128
+  type: 'test'
+  ...
+# Subtest: 26 incomplete cache rejects install and never skips waiting or deletes existing release
+ok 28 - 26 incomplete cache rejects install and never skips waiting or deletes existing release
+  ---
+  duration_ms: 4.919936
+  type: 'test'
+  ...
+# Subtest: 27 activation removes obsolete app caches and keeps unrelated caches
+ok 29 - 27 activation removes obsolete app caches and keeps unrelated caches
+  ---
+  duration_ms: 2.701813
+  type: 'test'
+  ...
+# Subtest: 28 offline shell, query shortcut, and asset versions served from same cache; external requests untouched
+ok 30 - 28 offline shell, query shortcut, and asset versions served from same cache; external requests untouched
+  ---
+  duration_ms: 4.110456
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 531.119791
