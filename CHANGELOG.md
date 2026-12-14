@@ -1,3 +1,9 @@
+# 2.1.0-rc.1
+
+- Added savings goals, linked reserves, progress, deadlines and monthly estimates.
+- Schema 6, goal-aware backups and migration.
+- 46 automated tests passed; device testing pending.
+
 # CHANGELOG
 
 ## 2.0.0-rc.2 — виправлення за незалежним аудитом

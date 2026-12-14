@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: 01 fresh start, all five tabs render without exceptions
+ok 1 - 01 fresh start, all five tabs render without exceptions
+  ---
+  duration_ms: 31.9184
+  type: 'test'
+  ...
+# Subtest: 02 correct initial balance, rollover and monthly cash flow
+ok 2 - 02 correct initial balance, rollover and monthly cash flow
+  ---
+  duration_ms: 18.135526
+  type: 'test'
+  ...
+# Subtest: 03 overspending 150%, negative balance, zero-income UI
+ok 3 - 03 overspending 150%, negative balance, zero-income UI
+  ---
+  duration_ms: 13.927252
+  type: 'test'
+  ...
+# Subtest: 04 integer cent rounding, invalid date and invalid money
+ok 4 - 04 integer cent rounding, invalid date and invalid money
+  ---
+  duration_ms: 4.569918
+  type: 'test'
+  ...
+# Subtest: 05 five-currency historical income remains fixed after rates refresh and restart
+ok 5 - 05 five-currency historical income remains fixed after rates refresh and restart
+  ---
+  duration_ms: 11.252817
+  type: 'test'
+  ...
+# Subtest: 06 valuation uses current rates; historical transaction retains recorded amount
+ok 6 - 06 valuation uses current rates; historical transaction retains recorded amount
+  ---
+  duration_ms: 4.711692
+  type: 'test'
+  ...
+# Subtest: 07 same-currency transfer, fee only is expense, balances reconcile
+ok 7 - 07 same-currency transfer, fee only is expense, balances reconcile
+  ---
+  duration_ms: 3.74061
+  type: 'test'
+  ...
+# Subtest: 08 cross-currency transfer uses actual received amount; editing preserves linked legs
+ok 8 - 08 cross-currency transfer uses actual received amount; editing preserves linked legs
+  ---
+  duration_ms: 9.231464
+  type: 'test'
+  ...
+# Subtest: 09 reject same-account transfer and negative fee
+ok 9 - 09 reject same-account transfer and negative fee
+  ---
+  duration_ms: 3.191884
+  type: 'test'
+  ...
+# Subtest: 10 edit and delete ordinary transaction by ID; display correct account
+ok 10 - 10 edit and delete ordinary transaction by ID; display correct account
+  ---
+  duration_ms: 7.928093
+  type: 'test'
+  ...
+# Subtest: 11 backup roundtrip preserves accounts, transactions, FX and original data
+ok 11 - 11 backup roundtrip preserves accounts, transactions, FX and original data
+  ---
+  duration_ms: 10.656949
+  type: 'test'
+  ...
+# Subtest: 12 malformed, tampered, partially invalid and newer backup rejected
+ok 12 - 12 malformed, tampered, partially invalid and newer backup rejected
+  ---
+  duration_ms: 5.180007
+  type: 'test'
+  ...
+# Subtest: 13 v3 migration saves exact pre-migration backup and freezes estimated rates
+ok 13 - 13 v3 migration saves exact pre-migration backup and freezes estimated rates
+  ---
+  duration_ms: 4.095074
+  type: 'test'
+  ...
+# Subtest: 14 migration backup quota failure does not overwrite legacy state
+ok 14 - 14 migration backup quota failure does not overwrite legacy state
+  ---
+  duration_ms: 1.277593
+  type: 'test'
+  ...
+# Subtest: 15 invalid JSON and future schema do not get overwritten
+ok 15 - 15 invalid JSON and future schema do not get overwritten
+  ---
+  duration_ms: 2.240542
+  type: 'test'
+  ...
+# Subtest: 16 import fails safely if protective copy cannot be written
+ok 16 - 16 import fails safely if protective copy cannot be written
+  ---
+  duration_ms: 4.352421
+  type: 'test'
+  ...
+# Subtest: 17 stale second tab cannot overwrite newer stored data
+ok 17 - 17 stale second tab cannot overwrite newer stored data
+  ---
+  duration_ms: 3.358555
+  type: 'test'
+  ...
+# Subtest: 18 failed daily snapshot not falsely marked successful
+ok 18 - 18 failed daily snapshot not falsely marked successful
+  ---
+  duration_ms: 3.604886
+  type: 'test'
+  ...
+# Subtest: 19 XSS escaping and CSV formula-injection defense
+ok 19 - 19 XSS escaping and CSV formula-injection defense
+  ---
+  duration_ms: 4.953556
+  type: 'test'
+  ...
+# Subtest: 20 language and theme settings; all tabs render in each locale
+ok 20 - 20 language and theme settings; all tabs render in each locale
+  ---
+  duration_ms: 22.447285
+  type: 'test'
+  ...
+# Subtest: 21 archive retains balance; archived accounts reject new transfers
+ok 21 - 21 archive retains balance; archived accounts reject new transfers
+  ---
+  duration_ms: 9.439116
+  type: 'test'
+  ...
+# Subtest: 22 zero legacy ID remaps linked transactions without loss
+ok 22 - 22 zero legacy ID remaps linked transactions without loss
+  ---
+  duration_ms: 3.323041
+  type: 'test'
+  ...
+# Subtest: 23 deletion of selected account clears stale dashboard filter
+ok 23 - 23 deletion of selected account clears stale dashboard filter
+  ---
+  duration_ms: 4.221023
+  type: 'test'
+  ...
+# Subtest: 24 duplicate quick save ignored
+ok 24 - 24 duplicate quick save ignored
+  ---
+  duration_ms: 4.544049
+  type: 'test'
+  ...
+# Subtest: 29 malformed transfer pair rejected instead of becoming income
+ok 25 - 29 malformed transfer pair rejected instead of becoming income
+  ---
+  duration_ms: 3.064793
+  type: 'test'
+  ...
+# Subtest: 30 custom month drill respects date boundaries and long period shows latest 36 months
+ok 26 - 30 custom month drill respects date boundaries and long period shows latest 36 months
+  ---
+  duration_ms: 9.090061
+  type: 'test'
+  ...
+# Subtest: 31 malformed local record is isolated, original backup retained and warning persists
+ok 27 - 31 malformed local record is isolated, original backup retained and warning persists
+  ---
+  duration_ms: 7.113257
+  type: 'test'
+  ...
+# Subtest: 32 account and transaction may share ID, duplicate transactions still isolated
+ok 28 - 32 account and transaction may share ID, duplicate transactions still isolated
+  ---
+  duration_ms: 3.061387
+  type: 'test'
+  ...
+# Subtest: 33 invalid transfer leg quarantines entire group including fee
+ok 29 - 33 invalid transfer leg quarantines entire group including fee
+  ---
+  duration_ms: 3.802574
+  type: 'test'
+  ...
+# Subtest: 34 quarantine backup failure preserves original state without overwrite
+ok 30 - 34 quarantine backup failure preserves original state without overwrite
+  ---
+  duration_ms: 1.444303
+  type: 'test'
+  ...
+# Subtest: 35 actual totals exclude future entries, but future ledger remains editable
+ok 31 - 35 actual totals exclude future entries, but future ledger remains editable
+  ---
+  duration_ms: 7.247939
+  type: 'test'
+  ...
+# Subtest: 36 hostile metadata date cannot inject HTML
+ok 32 - 36 hostile metadata date cannot inject HTML
+  ---
+  duration_ms: 6.884241
+  type: 'test'
+  ...
+# Subtest: 37 repaired export can be imported and clears quarantine only after validation
+ok 33 - 37 repaired export can be imported and clears quarantine only after validation
+  ---
+  duration_ms: 4.035804
+  type: 'test'
+  ...
+# Subtest: Goals: reserve and release existing funds without affecting capital or ledger
+ok 34 - Goals: reserve and release existing funds without affecting capital or ledger
+  ---
+  duration_ms: 3.492617
+  type: 'test'
+  ...
+# Subtest: Goals: multiple goals cannot reserve the same funds twice
+ok 35 - Goals: multiple goals cannot reserve the same funds twice
+  ---
+  duration_ms: 3.805137
+  type: 'test'
+  ...
+# Subtest: Goals: all currencies, backup and reload
+ok 36 - Goals: all currencies, backup and reload
+  ---
+  duration_ms: 13.602143
+  type: 'test'
+  ...
+# Subtest: Goals: v5 migration preserves original and rejects broken imported goals
+ok 37 - Goals: v5 migration preserves original and rejects broken imported goals
+  ---
+  duration_ms: 4.310418
+  type: 'test'
+  ...
+# Subtest: Goals: saving failure does not change goal state
+ok 38 - Goals: saving failure does not change goal state
+  ---
+  duration_ms: 2.921628
+  type: 'test'
+  ...
+# Subtest: Goals: warnings after spending, account deletion protection, translations and escaped names
+ok 39 - Goals: warnings after spending, account deletion protection, translations and escaped names
+  ---
+  duration_ms: 5.773449
+  type: 'test'
+  ...
+# Subtest: Goals: edit target, monthly calculation and future income excluded
+ok 40 - Goals: edit target, monthly calculation and future income excluded
+  ---
+  duration_ms: 4.45172
+  type: 'test'
+  ...
+# Subtest: 25 successful PWA install precaches all nine shell URLs; manifest assets exist
+ok 41 - 25 successful PWA install precaches all nine shell URLs; manifest assets exist
+  ---
+  duration_ms: 22.112121
+  type: 'test'
+  ...
+# Subtest: 26 incomplete cache rejects install and never skips waiting or deletes existing release
+ok 42 - 26 incomplete cache rejects install and never skips waiting or deletes existing release
+  ---
+  duration_ms: 1.12916
+  type: 'test'
+  ...
+# Subtest: 27 activation removes obsolete app caches and keeps unrelated caches
+ok 43 - 27 activation removes obsolete app caches and keeps unrelated caches
+  ---
+  duration_ms: 1.567609
+  type: 'test'
+  ...
+# Subtest: 28 offline shell, query shortcut, and asset versions served from same cache; external requests untouched
+ok 44 - 28 offline shell, query shortcut, and asset versions served from same cache; external requests untouched
+  ---
+  duration_ms: 1.646107
+  type: 'test'
+  ...
+# Subtest: RC3 rejects mixed release without activating or deleting old cache
+ok 45 - RC3 rejects mixed release without activating or deleting old cache
+  ---
+  duration_ms: 0.957371
+  type: 'test'
+  ...
+# Subtest: RC3 worker reports actual active release and leaves recovery route uncached
+ok 46 - RC3 worker reports actual active release and leaves recovery route uncached
+  ---
+  duration_ms: 0.638631
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356.053446
