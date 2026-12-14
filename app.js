@@ -17,9 +17,15 @@ pl:{bkT:'Kopia zapasowa',bkNote:'Plik zawiera wszystkie konta i operacje. Przech
 Object.assign(T.uk,{fxNotice:'≈ Перерахунок у третю валюту за зафіксованим довідковим курсом; для старих операцій — оцінка на момент оновлення.',valuation:'Оцінка залишку на кінець періоду за поточним курсом',});
 Object.assign(T.en,{fxNotice:'≈ Third-currency conversions use saved reference rates; legacy entries use estimates at migration.',valuation:'Period-end balance valued at current exchange rates'});
 Object.assign(T.pl,{fxNotice:'≈ Przeliczenia na trzecią walutę według zapisanych kursów; starsze wpisy wyceniono przy migracji.',valuation:'Saldo na koniec okresu według bieżących kursów'});
-const K='budget-v1',KS='rb-set',VER=4,APP_VER='2.0.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+Object.assign(T.uk,{quarantineWarn:'Ізольовано записів: {0}. Показники неповні! Збережіть файл для виправлення.',quarantineExport:'Файл відновлення',quarantineHelp:'Виправте записи у JSON та імпортуйте файл після створення резервної копії.',futureOps:'Майбутні операції (не враховано)',currentBalance:'Поточний капітал',periodBalance:'Баланс за період',valuation:'Оцінка за поточними курсами; майбутні операції не враховано'});
+Object.assign(T.en,{quarantineWarn:'Quarantined records: {0}. Totals are incomplete! Save the repair file.',quarantineExport:'Repair file',quarantineHelp:'Correct the JSON records and import after making a backup.',futureOps:'Future transactions (excluded)',currentBalance:'Current capital',periodBalance:'Period balance',valuation:'Valued at current rates; future transactions excluded'});
+Object.assign(T.pl,{quarantineWarn:'Odizolowane wpisy: {0}. Sumy są niepełne! Zapisz plik naprawczy.',quarantineExport:'Plik naprawczy',quarantineHelp:'Popraw wpisy JSON i zaimportuj po wykonaniu kopii zapasowej.',futureOps:'Przyszłe operacje (nieuwzględnione)',currentBalance:'Kapitał bieżący',periodBalance:'Saldo okresu',valuation:'Wycena po bieżących kursach; bez przyszłych operacji'});
+Object.assign(T.uk,{checkUpdate:'Перевірити оновлення',updateChecking:'Перевірка оновлення…',updateError:'Не вдалося перевірити оновлення. Спробуйте сторінку відновлення.',updateCurrent:'Новіша версія не виявлена',updateRepair:'Сторінка відновлення оновлень'});
+Object.assign(T.en,{checkUpdate:'Check for updates',updateChecking:'Checking for updates…',updateError:'Update check failed. Try the recovery page.',updateCurrent:'No newer version detected',updateRepair:'Update recovery page'});
+Object.assign(T.pl,{checkUpdate:'Sprawdź aktualizacje',updateChecking:'Sprawdzanie aktualizacji…',updateError:'Nie udało się sprawdzić aktualizacji. Użyj strony odzyskiwania.',updateCurrent:'Nie wykryto nowszej wersji',updateRepair:'Strona odzyskiwania aktualizacji'});
+const K='budget-v1',KS='rb-set',VER=5,APP_VER='2.0.0-rc.3',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
-let D={v:VER,tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
+let D={v:VER,quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
 let imp=null,impText='',askDel=false,askFresh=false,askRs='',updReady=false;
 const blank=()=>({amt:'',note:'',date:tod(),cat:'',cur:'',bid:0,rate:'',from:0,to:0,recv:'',fee:''});
@@ -61,9 +67,12 @@ function freezeFx(x,b,rates=D.rates,prior=null){
 function histValue(x,b,c){return c===x.cur?x.a:c===b.cur?x.eq:conv(x.a,x.fx[c])}
 function histApprox(x,b,c){return c!==x.cur&&(c===b.cur?x.ap:true)}
 const isTransferType=ty=>ty==='tin'||ty==='tout';
-function norm(d){
+function norm(d, salvage=false){
   const rates=rateSet(d.rates||D.rates),rr=c=>c==='UAH'?1:rates[c];
   let drop=0;
+  const rejected=[], reject=(x,reason)=>{drop++;rejected.push({record:x,reason})};
+  const q=d.quarantine===undefined?[]:d.quarantine;
+  if(!Array.isArray(q)||q.length>200000||q.some(z=>!z||typeof z!=='object'||!Object.hasOwn(z,'record')||typeof z.reason!=='string'))throw Error('invalid quarantine');
   const ids=new Set(),alias=new Map();
   if(Array.isArray(d.bals)&&d.bals.some(b=>!b||typeof b!=='object'||Array.isArray(b)||(b.cur!==undefined&&!CUR[b.cur])||(b.init!==undefined&&(!Number.isSafeInteger(b.init)||Math.abs(b.init)>99999999999))))throw Error('invalid account');
   const bals=(Array.isArray(d.bals)?d.bals:[]).filter(b=>b&&typeof b==='object').map((b,i)=>({id:Number.isSafeInteger(b.id)?b.id:0,name:clean(b.name,30)||T[ST.lang].def,cur:CUR[b.cur]?b.cur:'UAH',color:COL.includes(b.color)?b.color:COL[i%COL.length],init:Number.isSafeInteger(b.init)?b.init:0,dn:(b.dn||!String(b.name||'').trim()||DEFN.includes(String(b.name).trim()))?1:0,ty:b.ty,ic:b.ic,ar:b.ar}));
@@ -71,31 +80,33 @@ function norm(d){
   if(!bals.length)bals.push({id:0,name:T[ST.lang].def,cur:lcur(),color:COL[0],init:0,dn:1,ty:'bank',ic:'🏦',ar:0});
   bals.forEach(b=>{const before=b.id;if(ids.has(b.id)||alias.has(before))throw Error('duplicate account');if(!b.id)b.id=uid();if(!alias.has(before))alias.set(before,b.id);ids.add(b.id);uids.add(b.id);if(!TYPES.includes(b.ty))b.ty='bank';if(!ICONS.includes(b.ic))b.ic=TIC[b.ty];b.ar=b.ar?1:0});
   if(bals.every(b=>b.ar))bals[0].ar=0;
-  const bm=new Map(bals.map(b=>[b.id,b])),tx=[];
+  const bm=new Map(bals.map(b=>[b.id,b])),tx=[],txIds=new Set(),original=new Map(),badGroups=new Set();
   (Array.isArray(d.tx)?d.tx:[]).forEach(x=>{
-    if(!x||typeof x!=='object'){drop++;return}
-    const mapped=alias.get(x.bid);if(x.bid!==undefined&&!mapped&&!bm.has(x.bid)){drop++;return}
+    try{
+    if(!x||typeof x!=='object'||Array.isArray(x))throw Error('invalid transaction');
+    const mapped=alias.get(x.bid);if(x.bid!==undefined&&!mapped&&!bm.has(x.bid))throw Error('unknown account');
     const b=bm.get(mapped||x.bid)||bals[0],type=['in','out','tin','tout'].includes(x.type)?x.type:null,isT=type==='tin'||type==='tout';
     const cur=x.cur===undefined?'UAH':(CUR[x.cur]?x.cur:null);
     let a=Number.isSafeInteger(x.a)?x.a:(x.a===undefined&&Number.isFinite(Number(x.amt))?Math.round(Number(x.amt)*100):0);
-    if(!type||!cur||!(a>0)||a>99999999999||!validDate(x.date)){drop++;return}
+    if(!type||!cur||!(a>0)||a>99999999999||!validDate(x.date))throw Error('invalid transaction');
     let cat=OLD[x.cat]||x.cat;if(x.cat==='Інше'&&type==='in')cat='otherin';
     if(isT)cat='transfer';else if(!(type==='in'?CI:CO).includes(cat))cat=type==='in'?'otherin':'other';
     let rate=validRate(x.rate)?x.rate:0,eq=Number.isSafeInteger(x.eq)&&x.eq>=0?x.eq:0,ap=!!x.ap;
     if(cur===b.cur){rate=1;eq=a;ap=false}
     else if(!rate||!Number.isSafeInteger(x.eq)||x.eq<0){if(!rate){rate=rr(cur)/rr(b.cur);ap=true}eq=conv(a,rate)}
-    if(Number.isSafeInteger(x.id)&&x.id!==0&&ids.has(x.id))throw Error('duplicate transaction');
-    const id=Number.isSafeInteger(x.id)&&x.id!==0?x.id:uid();ids.add(id);uids.add(id);
+    if(Number.isSafeInteger(x.id)&&x.id!==0&&txIds.has(x.id))throw Error('duplicate transaction');
+    const id=Number.isSafeInteger(x.id)&&x.id!==0?x.id:uid();txIds.add(id);uids.add(id);
     const fx=freezeFx({cur,rate},b,rates,x.fx),fxApprox=x.fxApprox!==false||!x.fx||!CK.every(c=>validRate(x.fx[c]));
     for(const c of CK)conv(a,fx[c]);
-    tx.push({id,bid:b.id,type,a,cur,fx,fxApprox,cat,note:clean(x.note,200),date:x.date,rate,eq,ap,rs:RSRC.includes(x.rs)?x.rs:'snap',c:Number.isSafeInteger(x.c)&&Math.abs(x.c)<=864e13?x.c:0,e:Number.isSafeInteger(x.e)&&Math.abs(x.e)<=864e13?x.e:0,gid:Number.isSafeInteger(x.gid)&&x.gid>0?x.gid:0,trate:validRate(x.trate)?x.trate:0,trs:RSRC.includes(x.trs)?x.trs:'snap'});
+    tx.push({id,bid:b.id,type,a,cur,fx,fxApprox,cat,note:clean(x.note,200),date:x.date,rate,eq,ap,rs:RSRC.includes(x.rs)?x.rs:'snap',c:Number.isSafeInteger(x.c)&&Math.abs(x.c)<=864e13?x.c:0,e:Number.isSafeInteger(x.e)&&Math.abs(x.e)<=864e13?x.e:0,gid:Number.isSafeInteger(x.gid)&&x.gid>0?x.gid:0,trate:validRate(x.trate)?x.trate:0,trs:RSRC.includes(x.trs)?x.trs:'snap'});original.set(id,x);
+    }catch(e){if(!salvage)throw e;reject(x,e.message);if(x&&Number.isSafeInteger(x.gid)&&x.gid>0)badGroups.add(x.gid)}
   });
-  const gs=new Map();for(const x of tx){if(isTransferType(x.type)&&!x.gid)throw Error('orphan transfer');if(x.gid){if(!gs.has(x.gid))gs.set(x.gid,[]);gs.get(x.gid).push(x)}}
-  for(const rows of gs.values()){
+  const gs=new Map();for(const x of tx){if(isTransferType(x.type)&&!x.gid){if(!salvage)throw Error('orphan transfer');reject(original.get(x.id),'orphan transfer');continue;}if(x.gid){if(!gs.has(x.gid))gs.set(x.gid,[]);gs.get(x.gid).push(x)}}
+  for(const [gid,rows] of gs){
     const ins=rows.filter(x=>x.type==='tin'),outs=rows.filter(x=>x.type==='tout'),fees=rows.filter(x=>x.type==='out'&&x.cat==='fee');
-    if(ins.length!==1||outs.length!==1||fees.length>1||rows.length!==2+fees.length||ins[0].bid===outs[0].bid||ins[0].date!==outs[0].date||fees.some(x=>x.bid!==outs[0].bid||x.date!==outs[0].date))throw Error('invalid transfer');
+    if(badGroups.has(gid)||ins.length!==1||outs.length!==1||fees.length>1||rows.length!==2+fees.length||ins[0].bid===outs[0].bid||ins[0].date!==outs[0].date||fees.some(x=>x.bid!==outs[0].bid||x.date!==outs[0].date)){if(!salvage)throw Error('invalid transfer');badGroups.add(gid);for(const x of rows)reject(original.get(x.id),'invalid transfer group');}
   }
-  return {bals,tx,drop,act:alias.get(d.act)||d.act};
+  return {bals,tx:tx.filter(x=>!(isTransferType(x.type)&&!x.gid)&&!badGroups.has(x.gid)),quarantine:q.concat(rejected),drop,act:alias.get(d.act)||d.act};
 }
 let raw=null,o={},LOCK='',storeOK=true;
 try{raw=localStorage.getItem(K)}catch(e){storeOK=false;LOCK='corrupt'}
@@ -105,7 +116,7 @@ if(!LOCK&&Number.isInteger(o.v)&&o.v>VER)LOCK='newer';
 if(raw&&!LOCK&&(!Array.isArray(o.tx)||!Array.isArray(o.bals)||o.tx.length>200000||o.bals.length>500))LOCK='corrupt';
 if(LOCK)o={};
 const metaDef=()=>({created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''});
-const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4})};
+const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4}),4:x=>Object.assign(x,{v:5,quarantine:x.quarantine??[]})};
 function migrate(x){let v=Number.isInteger(x.v)&&x.v>=1?x.v:1;if(v>VER)throw new Error('newer');while(v<VER){x=MIG[v](x);v=x.v}return x}
 let migFrom=0;
 if(!LOCK){
@@ -123,8 +134,8 @@ D.rates=rateSet(D.rates);
 const normalizeRt=r=>r&&r.src==='live'&&typeof r.ts==='string'&&Number.isFinite(Date.parse(r.ts))?{src:'live',by:r.by==='nbu'?'nbu':'er',ts:r.ts,pts:typeof r.pts==='string'&&Number.isFinite(Date.parse(r.pts))?r.pts:null}:{src:'snap',ts:'2026-12-08'};
 D.rt=normalizeRt(D.rt);
 if(!D.meta||typeof D.meta!=='object'||Array.isArray(D.meta))D.meta=metaDef();
-['created','lastExport','snapDay','snooze'].forEach(k=>{if(typeof D.meta[k]!=='string')D.meta[k]=''});
-{try{const n=norm(D);D.bals=n.bals;D.tx=n.tx;D.act=n.act;dropped=n.drop;if(raw&&dropped)LOCK='corrupt'}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.tx=[]}}
+['created','lastExport','snapDay','snooze'].forEach(k=>{if(typeof D.meta[k]!=='string'||(D.meta[k]&&!validDate(D.meta[k].slice(0,10))))D.meta[k]=''});
+{try{const n=norm(D,true);if(raw&&n.drop){const kk=K+'-pre-quarantine';localStorage.setItem(kk,raw);if(localStorage.getItem(kk)!==raw)throw Error('backup')};D.bals=n.bals;D.tx=n.tx;D.quarantine=n.quarantine;D.act=n.act;dropped=n.drop}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.tx=[]}}
 D.v=VER;if(D.view!=='sep')D.view='all';if(!CUR[D.cur])D.cur='UAH';
 if(!D.bals.some(b=>b.id===D.act))D.act=D.bals[0].id;
 function saveD(){
@@ -168,7 +179,7 @@ function applyTheme(){
 /* Усі суми — цілі в мінорних одиницях (копійки/центи). eq — еквівалент у валюті рахунку за курсом на момент запису. */
 function calc(b,ymv,dc){
   dc=dc||b.cur;
-  const end=ymv+'-31',start=ymv+'-01',P={};
+  const end=ymv+'-31'<tod()?ymv+'-31':tod(),start=ymv+'-01',P={};
   const g=c=>P[c]||(P[c]={open:c===b.cur?b.init:0,close:c===b.cur?b.init:0,inc:0,out:0,tr:0,by:{}});
   const cvt=x=>histValue(x,b,dc);
   const i0=dc===b.cur?b.init:cvr(b.init,b.cur,dc);
@@ -188,7 +199,7 @@ function calc(b,ymv,dc){
   H.now=Object.entries(P).reduce((z,[c,p])=>z+cvr(p.close,c,dc),0);
   return {H,P};
 }
-const monthList=b=>D.tx.filter(x=>x.bid===b.id&&x.date.startsWith(ym)).sort((a,c)=>a.date.localeCompare(c.date)||a.c-c.c||a.id-c.id);
+const monthList=b=>D.tx.filter(x=>x.bid===b.id&&x.date.startsWith(ym)&&x.date<=tod()).sort((a,c)=>a.date.localeCompare(c.date)||a.c-c.c||a.id-c.id);
 const seg=(items,cur,a)=>`<div class="seg">${items.map(([v,l])=>`<button data-a="${a}" data-v="${v}" class="${v===cur?'on':''}">${l}</button>`).join('')}</div>`;
 const segS=h=>h.replace('class="seg"','class="seg" style="margin:8px 0 0;box-shadow:none;background:var(--bg)"');
 /* ---- блоки ---- */
@@ -235,7 +246,7 @@ function tabBal(){
     <div class="qa"><button data-a="hist" data-id="${x.id}">${t('hist')}</button><button data-a="edit" data-id="${x.id}">${t('edit')}</button>${on&&!x.ar?`<button class="pri" data-a="tab" data-t="add">＋ ${t('add')}</button>`:''}</div></div>`;
   };
   const row=(l,v,c)=>`<div class="row" style="padding:5px 0"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
-  let h=`<div class="ptitle">${t('bt')}</div><p class="sub">${t('bs')}</p><div class="card">${row(t('assets'),fm(C.assets,dc))}${row(t('liab'),(C.liab?'−':'')+fm(C.liab,dc),'out')}<div style="border-top:1px solid var(--line);margin:4px 0"></div>${row(t('capNet'),fm(C.net,dc),C.net<0?'out':'')}<div class="lbl">${t('capN')}</div></div>`;
+  let h=`<div class="ptitle">${t('bt')}</div><p class="sub">${t('bs')}</p><div class="card">${row(t('assets'),fm(C.assets,dc))}${row(t('liab'),(C.liab?'−':'')+fm(C.liab,dc),'out')}<div style="border-top:1px solid var(--line);margin:4px 0"></div>${row(t('currentBalance')+' · '+fmtD(tod()),fm(C.net,dc),C.net<0?'out':'')}<div class="lbl">${t('capN')}</div></div>`;
   h+=`<div class="agrid">${D.bals.filter(z=>!z.ar).map(card).join('')}</div><button class="main" data-a="new">＋ ${t('bnew')}</button>`;
   const arch=D.bals.filter(z=>z.ar);
   if(arch.length)h+=`<h3 style="margin:20px 0 4px">${t('archived')}</h3><p class="sub">${t('arInfo')}</p><div class="agrid">`+arch.map(card).join('')+'</div>';
@@ -304,6 +315,7 @@ function periodBar(r){
 }
 function capSeries(accs,dc,r){
   const ids=new Set(accs.map(z=>z.id));
+  const end=r.to<tod()?r.to:tod();r={from:r.from>end?end:r.from,to:end};
   const all=D.tx.filter(x=>ids.has(x.bid)&&x.date<=r.to).sort((a,b)=>a.date.localeCompare(b.date)||a.c-b.c);
   const nat={};accs.forEach(b=>{nat[b.cur]=(nat[b.cur]||0)+b.init});
   let k=0;while(k<all.length&&all[k].date<r.from){const x=all[k++];nat[x.cur]=(nat[x.cur]||0)+sgn(x)*x.a}
@@ -319,11 +331,11 @@ function tabDash(){
   const r=range(),dc=ddc(),T=tod(),bm=new Map(D.bals.map(z=>[z.id,z]));
   if(ds&&!bm.has(ds))ds=0;
   const accs=ds?[bm.get(ds)]:D.bals,ids=new Set(accs.map(z=>z.id));
-  const closeM=natMap(r.to),openM=natMap(addDays(r.from,-1)),nowM=natMap(T);
+  const end=r.to<T?r.to:T,closeM=natMap(end),openM=natMap(r.from>T?T:addDays(r.from,-1)),nowM=natMap(T);
   const hv=x=>{const b=bm.get(x.bid);return histValue(x,b,dc)};
   let inc=0,out=0,tr=0,apn=0,hist=accs.reduce((z,b)=>z+cvr(b.init,b.cur,dc),0);const by={},txs=[];
   D.tx.forEach(x=>{
-    if(!ids.has(x.bid)||x.date>r.to)return;
+    if(!ids.has(x.bid)||x.date>end)return;
     const v=hv(x),sg=sgn(x);hist+=sg*v;if(histApprox(x,bm.get(x.bid),dc))apn++;
     if(x.date>=r.from){txs.push(x);if(x.type==='in')inc+=v;else if(x.type==='out'){out+=v;by[x.cat]=(by[x.cat]||0)+v}else tr+=sg*v}
   });
@@ -341,7 +353,8 @@ function tabDash(){
   /* заголовок і фільтри */
   const scope=ds?`${bm.get(ds).ic} ${esc(bn(bm.get(ds)))}`:t('allAcc');
   const dpct=open!==0?pf(delta/Math.abs(open)*100):'—';
-  const hero=`<section class="hero full"><div class="hl">${t('capTot')} · ${scope}</div><div class="hbig">${fm(net,dc)}</div><div class="hs">${t('valuation')}</div>
+  const now=accs.reduce((z,b)=>z+valN(nowM.get(b.id),dc),0);
+  const hero=`<section class="hero full"><div class="hl">${t('periodBalance')} · ${fmtD(end)} · ${scope}</div><div class="hbig">${fm(net,dc)}</div><div class="hs">${t('valuation')}</div><div class="hs">${t('currentBalance')} · ${fmtD(T)}: ${fm(now,dc)}</div>
   <div class="hrow"><span>${t('assets')} ${fm(as,dc)}</span><span>${t('liab')} ${li?'−':''}${fm(li,dc)}</span></div>
   <div class="hs" style="margin-top:6px">${t('dchg')}: ${delta>0?'+':''}${fm(delta,dc)} (${dpct})</div>${hist!==net?`<div class="hs">${t('histBal',fm(hist,dc))}</div>`:''}
   <div class="hs" style="margin-top:12px">${t('cap5')}</div><div class="five">${CK.map(X=>{const v=accs.reduce((z,b)=>z+valN(closeM.get(b.id),X),0);return `<button class="ft${X===dc?' on':''}" data-a="dcc" data-v="${X}"><small>${X}</small><b>${fm(v,X)}</b></button>`}).join('')}</div></section>`;
@@ -386,7 +399,7 @@ function prevRange(r){
 function flow(r,ids,dc,bm){
   const o={inc:0,out:0,nIn:0,nOut:0,e:{},i:{}};
   D.tx.forEach(x=>{
-    if(x.date<r.from||x.date>r.to||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;
+    if(x.date<r.from||x.date>r.to||x.date>tod()||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;
     const b=bm.get(x.bid),v=histValue(x,b,dc),w=x.type==='in'?'i':'e',g=o[w][x.cat]||(o[w][x.cat]={s:0,n:0});
     g.s+=v;g.n++;if(x.type==='in'){o.inc+=v;o.nIn++}else{o.out+=v;o.nOut++}
   });
@@ -440,7 +453,7 @@ function catTable(kind,cur,prev,total,dc,upBad){
 function drillCard(r,ids,bm){
   if(!ad)return '';
   const q=ad.indexOf(':'),k=ad.slice(0,q),v=ad.slice(q+1);
-  let rows=D.tx.filter(x=>ids.has(x.bid)&&(!af||x.cur===af)),title='';
+  let rows=D.tx.filter(x=>x.date<=tod()&&ids.has(x.bid)&&(!af||x.cur===af)),title='';
   if(k==='m'){rows=rows.filter(x=>x.date.startsWith(v)&&(!['custom','all','year'].includes(dp.m)||(x.date>=r.from&&x.date<=r.to))&&(x.type==='in'||x.type==='out'));title=monthName(v)}
   else{
     rows=rows.filter(x=>x.date>=r.from&&x.date<=r.to);
@@ -468,7 +481,7 @@ function tabAna(){
   const eCard=`<div class="card"><h3>${t('expC')}</h3>${pie(items(cur.e),cur.out,dc,[t('exs'),f(cur.out)],'e',ad)}</div>`,iCard=`<div class="card"><h3>${t('incC')}</h3>${pie(items(cur.i),cur.inc,dc,[t('incs'),f(cur.inc)],'i',ad)}</div>`;
   const eTab=`<div class="card span2"><h3>${t('expC')} · ${t('tTable')}</h3>${catTable('e',cur.e,prev&&prev.e,cur.out,dc,true)}</div>`,iTab=`<div class="card span2"><h3>${t('incC')} · ${t('tTable')}</h3>${catTable('i',cur.i,prev&&prev.i,cur.inc,dc,false)}</div>`;
   /* розподіл активів на кінець періоду, за актуальними курсами */
-  const closeM=natMap(r.to),accV=accs.map(b=>({b,v:valN(closeM.get(b.id),dc)}));
+  const closeM=natMap(r.to<tod()?r.to:tod()),accV=accs.map(b=>({b,v:valN(closeM.get(b.id),dc)}));
   const aA=accV.filter(z=>z.v>0).sort((a,b)=>b.v-a.v),aT=aA.reduce((z,q)=>z+q.v,0),liab=accV.filter(z=>z.v<0);
   const natT={};aA.forEach(z=>Object.entries(closeM.get(z.b.id)).forEach(([c,v])=>{if(v>0)natT[c]=(natT[c]||0)+v}));
   const cA=CK.filter(c=>natT[c]).map(c=>({c,v:cvr(natT[c],c,dc)})).sort((a,b)=>b.v-a.v),cT=cA.reduce((z,q)=>z+q.v,0);
@@ -477,7 +490,7 @@ function tabAna(){
   const cCard=`<div class="card"><h3>${t('assCur')}</h3>${pie(cA.map(z=>({k:z.c,label:esc(t(z.c))+' '+CUR[z.c],v:z.v,col:CURCOL[z.c]})),cT,dc,[t('assets'),f(cT)],'c',ad)}</div>`;
   /* місяці */
   const ml=monthsList(r),mon={};ml.forEach(k=>{mon[k]={i:0,o:0}});
-  D.tx.forEach(x=>{const m=mon[x.date.slice(0,7)];if(!m||(['custom','all','year'].includes(dp.m)&&(x.date<r.from||x.date>r.to))||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;const b=bm.get(x.bid),v=histValue(x,b,dc);if(x.type==='in')m.i+=v;else m.o+=v});
+  D.tx.forEach(x=>{const m=mon[x.date.slice(0,7)];if(x.date>tod()||!m||(['custom','all','year'].includes(dp.m)&&(x.date<r.from||x.date>r.to))||!ids.has(x.bid)||(af&&x.cur!==af)||(x.type!=='in'&&x.type!=='out'))return;const b=bm.get(x.bid),v=histValue(x,b,dc);if(x.type==='in')m.i+=v;else m.o+=v});
   const mCard=`<div class="card full"><h3>${t('monT')}</h3>${barsSvg(ml,mon,dc)}</div>`;
   const ser=capSeries(accs,dc,r),has=D.tx.some(x=>ids.has(x.bid))||accs.some(b=>b.init);
   const kCard=`<div class="card full"><h3>${t('capT2')}</h3><div class="lbl">${t('valuation')}</div>${has?chartSvg(ser,dc):`<div class="empty">${t('noData')}</div>`}</div>`;
@@ -504,11 +517,13 @@ function tabAdd(b){
 }
 function tabTbl(b){
   const dc=dcur(),{H,P}=calc(b,ym,dc),base=b.cur,sep=D.view==='sep',list=monthList(b);
+  const future=D.tx.filter(x=>x.bid===b.id&&x.date.startsWith(ym)&&x.date>tod()).sort((a,b)=>a.date.localeCompare(b.date));
+  const planned=future.length?`<div class="card"><h3>${t('futureOps')}</h3>${future.map(x=>recRow(x,b,false)).join('')}</div>`:'';
   let h=seg([['all',t('vAll',CUR[dc])],['sep',t('vSep')]],D.view,'view');
-  if(!list.length&&!H.open)return h+`<div class="card"><div class="empty">${t('nom')}</div></div>`;
+  if(!list.length&&!H.open)return h+`<div class="card"><div class="empty">${t('nom')}</div></div>`+planned;
   if(sep)CK.filter(c=>P[c]&&(list.some(x=>x.cur===c)||P[c].open)).forEach(c=>{h+=tbl(list.filter(x=>x.cur===c),false,c,esc(t(c))+' '+CUR[c],P[c].open,base,b)});
   else h+=tbl(list,true,dc,esc(bn(b))+' · '+CUR[dc],H.open,base,b);
-  return h;
+  return h+planned;
 }
 function tabSet(){
   const m=D.meta,last=m.lastExport?t('bkLast',fmtD(m.lastExport.slice(0,10))):t('bkNever');
@@ -521,13 +536,13 @@ function tabSet(){
   <div class="card"><h3>${t('csvT')}</h3><div class="lbl">${t('csvNote')}</div><button class="sec" data-a="csvall">${t('csvAll')}</button><button class="sec" data-a="csvflt">${t('csvFlt')}</button></div>
   <div class="card"><h3>${t('impT')}</h3>${impCard()}</div>
   ${(sn||pr)?`<div class="card"><h3>${t('rstT')}</h3>${sn?`<button class="sec${askRs==='snap'?' dng':''}" data-a="rstsnap">${askRs==='snap'?t('impSure'):t('rstSnap',sn)}</button>`:''}${pr?`<button class="sec${askRs==='pre'?' dng':''}" data-a="rstpre">${askRs==='pre'?t('impSure'):t('rstPre',pr)}</button>`:''}</div>`:''}
-  <div class="card"><h3>${t('stoT')}</h3><div class="lbl">${t('stoUse',kb,pc,D.tx.length)}</div><div class="lbl">${t('stoPers','<b id="pst">…</b>')}</div><div class="lbl" style="margin-top:8px">${t('ver',APP_VER,VER)}</div></div>
+  <div class="card"><h3>${t('stoT')}</h3><div class="lbl">${t('stoUse',kb,pc,D.tx.length)}</div><div class="lbl">${t('stoPers','<b id="pst">…</b>')}</div><div class="lbl" style="margin-top:8px">${t('ver',APP_VER,VER)}</div><button class="sec" data-a="checkupdate">${t('checkUpdate')}</button><a href="update-rc3.html" style="display:block;margin-top:12px">${t('updateRepair')}</a></div>
   <div class="card"><h3>${t('dgT')}</h3><button class="sec dng" data-a="delall">${askDel?t('delSure'):t('delAll')}</button></div></div>`;
 }
 /* ---- резервне копіювання, CSV, імпорт ---- */
 const hash53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
 function makeBackup(){
-  const data={v:VER,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
+  const data={v:VER,quarantine:D.quarantine,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
   return JSON.stringify({format:'r-budget-backup',schema:VER,app:APP_VER,exported:new Date().toISOString(),sum:hash53(JSON.stringify(data)),data});
 }
 function parseBackup(text){
@@ -555,9 +570,9 @@ function parseBackup(text){
 function applyImport(r){
   try{const prev=localStorage.getItem(K);const snapshot=JSON.stringify({at:new Date().toISOString(),data:prev||JSON.stringify(D)});localStorage.setItem(K+'-pre-restore',snapshot);if(localStorage.getItem(K+'-pre-restore')!==snapshot)throw Error('backup')}catch(e){toast(t('saveErr'));return false}
   const old={...D},lock=LOCK,n=r.n;
-  LOCK='';D.bals=n.bals;D.tx=n.tx;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
+  LOCK='';D.bals=n.bals;D.tx=n.tx;D.quarantine=n.quarantine;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
   D.cur=CUR[r.data.cur]?r.data.cur:'UAH';D.rates=rateSet(r.data.rates||D.rates);D.rt=normalizeRt(r.data.rt||D.rt);
-  D.meta={...metaDef(),...r.data.meta};for(const k of Object.keys(metaDef()))if(typeof D.meta[k]!=='string')D.meta[k]='';
+  D.meta={...metaDef(),...r.data.meta};for(const k of Object.keys(metaDef()))if(typeof D.meta[k]!=='string'||(D.meta[k]&&!validDate(D.meta[k].slice(0,10))))D.meta[k]='';
   D.meta.snapDay=tod();
   if(!saveD()){Object.assign(D,old);LOCK=lock;return false}
   ds=0;editId=null;editG=null;draft=blank();
@@ -575,12 +590,13 @@ function csvText(list){
   const rows=list.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.c-b.c||a.id-b.id).map(x=>{const b=bm.get(x.bid)||{name:'',cur:''};return [x.id,x.date,ty[x.type]||x.type,bn(b),b.cur,x.cat,cn(x.cat),(x.a/100).toFixed(2),x.cur,x.rate,(x.eq/100).toFixed(2),x.rs,x.ap?1:0,x.note,x.gid||'',iso(x.c),iso(x.e)].map(csvQ).join(',')});
   return '\uFEFF'+[head.join(',')].concat(rows).join('\r\n')+'\r\n';
 }
-function snapInfo(){try{const w=JSON.parse(localStorage.getItem(K+'-snap')||'null');return w&&w.day&&typeof w.data==='string'?fmtD(w.day):''}catch(e){return ''}}
-function preInfo(){try{const w=JSON.parse(localStorage.getItem(K+'-pre-restore')||'null');return w&&w.at&&typeof w.data==='string'?fmtD(w.at.slice(0,10)):''}catch(e){return ''}}
+function snapInfo(){try{const w=JSON.parse(localStorage.getItem(K+'-snap')||'null');return w&&validDate(w.day)&&typeof w.data==='string'?fmtD(w.day):''}catch(e){return ''}}
+function preInfo(){try{const w=JSON.parse(localStorage.getItem(K+'-pre-restore')||'null');return w&&typeof w.at==='string'&&validDate(w.at.slice(0,10))&&typeof w.data==='string'?fmtD(w.at.slice(0,10)):''}catch(e){return ''}}
 function stoBytes(){let b=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);b+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}return b}
 const needRemind=()=>{const m=D.meta;if(m.snooze&&m.snooze>tod())return false;if(!m.lastExport)return D.tx.length>=5;return dayDiff(m.lastExport.slice(0,10),tod())>30};
 function warnBar(){
   let h='';
+  if(D.quarantine.length)h+=`<div class="warn" role="alert"><span>⚠ ${t('quarantineWarn',D.quarantine.length)}</span><button class="lnk" data-a="qexport">${t('quarantineExport')}</button></div>`;
   if(saveFail)h+=`<div class="warn" role="alert"><span>⚠ ${t('warnSave')}</span><button class="lnk" data-a="bkpfile">${t('warnBtn')}</button></div>`;
   if(updReady)h+=`<div class="warn ok" role="status"><span>${t('updT')}</span><button class="lnk" data-a="reload">${t('updBtn')}</button></div>`;
   if(!saveFail&&tab==='home'&&D.tx.length&&needRemind())h+=`<div class="warn soft"><span>💾 ${t('bkRem')}</span><button class="lnk" data-a="bkpfile">${t('bkDl')}</button><button class="lnk" data-a="rsnooze">${t('later')}</button></div>`;
@@ -698,7 +714,7 @@ const soft=()=>{if(tab==='add'||M){grab();return}render()};
 const closeM=()=>{M=null;askb=null;renderModal()};
 /* ---- курси ---- */
 function applyRates(n,by,pts){D.rates=Object.assign({},D.rates,n);D.rt={src:'live',by:by||'er',ts:new Date().toISOString(),pts:pts||null};rerr=0;saveD()}
-async function rateFetch(url){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw Error('HTTP');return await r.json()}finally{clearTimeout(timer)}}
+async function rateFetch(url){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ac.signal});if(!r.ok)throw Error('HTTP');return await r.json()}finally{clearTimeout(timer)}}
 async function upd(man){
   if(busy||LOCK)return;
   if(typeof navigator!=='undefined'&&navigator.onLine===false){rerr=2;soft();if(man)toast(t('sOff'));return}
@@ -835,6 +851,10 @@ document.addEventListener('click',e=>{
     D.cur=draft.cur;saveD();
     ym=draft.date.slice(0,7);editId=null;draft=blank();tab='home';toast(t(ex?'saved':'added'));
   }
+  else if(a==='qexport'){
+    const data={...D,tx:D.tx.concat(D.quarantine.map(z=>z.record)),quarantine:[]};
+    if(dl('r-budget-repair-'+tod()+'.json','application/json',JSON.stringify(data,null,2)))toast(t('quarantineHelp'));else toast(t('bkFail'));
+  }
   else if(a==='bkpfile'){
     const ok1=dl('r-budget-backup-'+tod()+'.json','application/json',makeBackup());
     if(ok1){markExport();toast(t('bkDone'))}else toast(t('bkFail'));
@@ -878,15 +898,16 @@ document.addEventListener('click',e=>{
   else if(a==='rcNew'){
     if(!askFresh){askFresh=true;render();return}
     askFresh=false;try{const kk=K+'-corrupt-'+Date.now();localStorage.setItem(kk,raw||'');if(localStorage.getItem(kk)!==(raw||''))throw Error('backup')}catch(err){toast(t('saveErr'));return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
   }
   else if(a==='delall'){
     if(!askDel){askDel=true;render();return}
     askDel=false;
     try{localStorage.setItem(K+'-pre-restore',JSON.stringify({at:new Date().toISOString(),data:JSON.stringify(D)}))}catch(err){toast(t('saveErr'));render();return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
   }
   else if(a==='rsnooze'){D.meta.snooze=addDays(tod(),7);saveD()}
+  else if(a==='checkupdate'){checkAppUpdate(true);return}
   else if(a==='reload'){if(saveFail){toast(t('warnSave'));return}location.reload();return}
   render();renderModal();
   if(a==='adrill'){const el=$('#drill');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -911,11 +932,32 @@ window.addEventListener('online',()=>upd(false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(D.rt.src!=='live'||Date.now()-new Date(D.rt.ts)>600000))upd(false)});
 if(/[?&]a=add(&|$)/.test(location.search))tab='add';
 applyTheme();render();if(!LOCK)upd(false);
+let updateReg=null, updateBusy=false;
+function watchWorker(worker,manual){
+  if(!worker)return;
+  const state=()=>{if(worker.state==='redundant'&&manual)toast(t('updateError'));};
+  worker.addEventListener('statechange',state);state();
+}
+async function checkAppUpdate(manual=false){
+  if(updateBusy)return;
+  if(!('serviceWorker' in navigator)){if(manual)toast(t('updateError'));return}
+  updateBusy=true;if(manual)toast(t('updateChecking'));
+  try{
+    const reg=updateReg||await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+    updateReg=reg;
+    await reg.update();
+    if(reg.installing)watchWorker(reg.installing,manual);
+    else if(reg.waiting){if(manual)toast(t('updateChecking'))}
+    else if(manual)toast(t(updReady?'updT':'updateCurrent'));
+  }catch(e){if(manual)toast(t('updateError'))}finally{updateBusy=false}
+}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!updReady){updReady=true;render()}});
-  navigator.serviceWorker.register('sw.js').then(reg=>{
-    const chk=()=>reg.update().catch(()=>{});
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,3600000);
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    updateReg=reg;reg.addEventListener('updatefound',()=>watchWorker(reg.installing,true));
+    checkAppUpdate();
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppUpdate()});
+    setInterval(()=>checkAppUpdate(),3600000);
   }).catch(()=>{});
 }
