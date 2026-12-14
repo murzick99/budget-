@@ -86,7 +86,7 @@ class BudgetTests(unittest.TestCase):
         self.page.reload();self.page.wait_for_function('!busy');self.assertEqual(self.ev('D.tx.length'),1)
     def test_migration_legacy_data(self):
         raw={'v':3,'bals':[{'id':11,'name':'A','cur':'PLN','init':100000}],'tx':[{'id':12,'bid':11,'type':'in','cur':'USD','a':10000,'eq':40000,'rate':4,'date':'2026-10-01','cat':'salary'}],'rates':{'USD':40,'EUR':50,'GBP':60,'PLN':10},'act':11}
-        self.boot(raw);self.assertEqual(self.ev('D.v'),4);self.assertEqual(self.ev('D.tx[0].eq'),40000);self.assertTrue(self.ev('D.tx[0].fxApprox'));self.assertEqual(json.loads(self.ev("localStorage.getItem(K+'-premig-v3')")),raw)
+        self.boot(raw);self.assertEqual(self.ev('D.v'),5);self.assertEqual(self.ev('D.tx[0].eq'),40000);self.assertTrue(self.ev('D.tx[0].fxApprox'));self.assertEqual(json.loads(self.ev("localStorage.getItem(K+'-premig-v3')")),raw)
     def test_migration_failed_backup_preserves_raw(self):
         raw={'v':3,'bals':[{'id':11,'name':'A','cur':'PLN','init':100000}],'tx':[],'act':11}
         self.boot(raw,'budget-v1-premig');self.assertEqual(self.ev('LOCK'),'corrupt');self.assertEqual(json.loads(self.ev('localStorage.getItem(K)')),raw)
@@ -112,6 +112,6 @@ class BudgetTests(unittest.TestCase):
         self.boot();m=self.ev("async()=>await (await fetch('manifest.webmanifest')).json()")
         for icon in m['icons']:
             n=int(icon['sizes'].split('x')[0]);self.assertEqual(self.ev("async u=>{const i=new Image();i.src=u;await i.decode();return [i.naturalWidth,i.naturalHeight]}",icon['src']),[n,n])
-        self.page.evaluate('navigator.serviceWorker.ready');self.assertTrue(self.ev("async()=>{const c=await caches.open('rb-2.0.0-rc.1');return (await c.keys()).length===9}"))
+        self.page.evaluate('navigator.serviceWorker.ready');self.assertTrue(self.ev("async()=>{const c=await caches.open('rb-2.0.0-rc.2');return (await c.keys()).length===9}"))
 
 if __name__=='__main__':unittest.main(verbosity=2)

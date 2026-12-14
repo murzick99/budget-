@@ -1,0 +1,545 @@
+test_backup_import_csv_and_recovery (__main__.BudgetTests.test_backup_import_csv_and_recovery) ... ERROR
+test_corrupt_storage_preserved (__main__.BudgetTests.test_corrupt_storage_preserved) ... ERROR
+test_cross_currency_transfer (__main__.BudgetTests.test_cross_currency_transfer) ... ERROR
+test_layout_themes_languages_offline (__main__.BudgetTests.test_layout_themes_languages_offline) ... ERROR
+test_manifest_and_icons (__main__.BudgetTests.test_manifest_and_icons) ... ERROR
+test_migration_failed_backup_preserves_raw (__main__.BudgetTests.test_migration_failed_backup_preserves_raw) ... ERROR
+test_migration_legacy_data (__main__.BudgetTests.test_migration_legacy_data) ... ERROR
+test_month_rollover_and_percent (__main__.BudgetTests.test_month_rollover_and_percent) ... ERROR
+test_newer_schema_preserved (__main__.BudgetTests.test_newer_schema_preserved) ... ERROR
+test_rates_history_rounding_and_reload (__main__.BudgetTests.test_rates_history_rounding_and_reload) ... ERROR
+test_transfer_edit_delete_and_fee (__main__.BudgetTests.test_transfer_edit_delete_and_fee) ... ERROR
+test_xss_and_other_account_transaction_modal (__main__.BudgetTests.test_xss_and_other_account_transaction_modal) ... ERROR
+
+======================================================================
+ERROR: test_backup_import_csv_and_recovery (__main__.BudgetTests.test_backup_import_csv_and_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 80, in test_backup_import_csv_and_recovery
+    self.boot();self.account();self.transaction('out',12,None,'PLN',note='=HYPERLINK("bad")')
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_corrupt_storage_preserved (__main__.BudgetTests.test_corrupt_storage_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 94, in test_corrupt_storage_preserved
+    self.boot('{broken');self.assertEqual(self.ev('LOCK'),'corrupt');self.assertEqual(self.ev('localStorage.getItem(K)'),'{broken')
+    ~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_cross_currency_transfer (__main__.BudgetTests.test_cross_currency_transfer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 76, in test_cross_currency_transfer
+    self.boot();a=self.account('A','PLN','1000');b=self.account('B','EUR','0');self.nav('add');self.click('[data-a="type"][data-v="tr"]');self.click(f'[data-a="tfrom"][data-id="{a}"]');self.click(f'[data-a="tto"][data-id="{b}"]');self.page.fill('#amt','500');self.page.fill('#rv','100');self.page.fill('#fee','5');self.click('[data-a="add"]')
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_layout_themes_languages_offline (__main__.BudgetTests.test_layout_themes_languages_offline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 100, in test_layout_themes_languages_offline
+    self.boot();self.account();self.transaction('in',100,None,'PLN');self.transaction('out',150,None,'PLN')
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_manifest_and_icons (__main__.BudgetTests.test_manifest_and_icons)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 112, in test_manifest_and_icons
+    self.boot();m=self.ev("async()=>await (await fetch('manifest.webmanifest')).json()")
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_migration_failed_backup_preserves_raw (__main__.BudgetTests.test_migration_failed_backup_preserves_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 92, in test_migration_failed_backup_preserves_raw
+    self.boot(raw,'budget-v1-premig');self.assertEqual(self.ev('LOCK'),'corrupt');self.assertEqual(json.loads(self.ev('localStorage.getItem(K)')),raw)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_migration_legacy_data (__main__.BudgetTests.test_migration_legacy_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 89, in test_migration_legacy_data
+    self.boot(raw);self.assertEqual(self.ev('D.v'),5);self.assertEqual(self.ev('D.tx[0].eq'),40000);self.assertTrue(self.ev('D.tx[0].fxApprox'));self.assertEqual(json.loads(self.ev("localStorage.getItem(K+'-premig-v3')")),raw)
+    ~~~~~~~~~^^^^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_month_rollover_and_percent (__main__.BudgetTests.test_month_rollover_and_percent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 55, in test_month_rollover_and_percent
+    self.boot();a=self.account();self.transaction('in',3000,'2026-11-02','PLN');self.transaction('out',2000,'2026-11-03','PLN')
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_newer_schema_preserved (__main__.BudgetTests.test_newer_schema_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 96, in test_newer_schema_preserved
+    raw={'v':99,'bals':[],'tx':[]};self.boot(raw);self.assertEqual(self.ev('LOCK'),'newer');self.assertEqual(json.loads(self.ev('localStorage.getItem(K)')),raw)
+                                   ~~~~~~~~~^^^^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_rates_history_rounding_and_reload (__main__.BudgetTests.test_rates_history_rounding_and_reload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 61, in test_rates_history_rounding_and_reload
+    self.boot();a=self.account();self.transaction('in','10.01','2026-11-03','USD','4.1')
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_transfer_edit_delete_and_fee (__main__.BudgetTests.test_transfer_edit_delete_and_fee)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 69, in test_transfer_edit_delete_and_fee
+    self.boot();a=self.account('A','PLN','1000');b=self.account('B','PLN','100');self.nav('add');self.click('[data-a="type"][data-v="tr"]');self.click(f'[data-a="tfrom"][data-id="{a}"]');self.click(f'[data-a="tto"][data-id="{b}"]');self.page.fill('#amt','500');self.page.fill('#fee','10');self.click('[data-a="add"]')
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+======================================================================
+ERROR: test_xss_and_other_account_transaction_modal (__main__.BudgetTests.test_xss_and_other_account_transaction_modal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rc2work/tests/test_browser.py", line 98, in test_xss_and_other_account_transaction_modal
+    self.boot();a=self.account('A','PLN','100');self.transaction('in','10',None,'USD','4',note='<img src=x onerror=alert(1)>');self.account('B','EUR','0');self.nav('home');self.click('[data-a="txd"]');self.assertIn('zł',self.page.locator('#modal').inner_text());self.assertEqual(self.page.locator('#modal img').count(),0);self.click('[data-a="txedit"]');self.page.fill('#amt','20');self.click('[data-a="add"]');self.assertEqual(self.ev('D.tx[0].a'),2000);self.assertEqual(self.ev('D.tx[0].bid'),a)
+    ~~~~~~~~~^^
+  File "/mnt/data/rc2work/tests/test_browser.py", line 39, in boot
+    self.page.goto(self.url)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:39473/rc2work/
+Call log:
+  - navigating to "http://127.0.0.1:39473/rc2work/", waiting until "load"
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.800s
+
+FAILED (errors=12)
