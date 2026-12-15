@@ -1,3 +1,7 @@
+# 2.2.0-rc.1
+
+Monthly and category expense limits, five currencies, budget history, daily allowance, 80% warnings, schema 7 and 52 automated tests.
+
 # 2.1.0-rc.1
 
 - Added savings goals, linked reserves, progress, deadlines and monthly estimates.

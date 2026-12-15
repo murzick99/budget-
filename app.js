@@ -26,9 +26,12 @@ Object.assign(T.pl,{checkUpdate:'Sprawdź aktualizacje',updateChecking:'Sprawdza
 Object.assign(T.uk,{"goals": "Цілі", "gNew": "Нова ціль", "gName": "Назва цілі", "gTarget": "Цільова сума", "gAccount": "Рахунок для накопичень", "gDate": "Термін (необов’язково)", "gReserved": "Зарезервовано", "gRemain": "Залишилось накопичити", "gMonthly": "На місяць", "gAdd": "Поповнити", "gTake": "Зняти резерв", "gFree": "Вільно для резервування", "gShort": "Резерв перевищує наявні кошти", "gExplain": "Резерви не є новими доходами чи витратами. Гроші залишаються на рахунку.", "gEmpty": "Немає цілей", "gInvalid": "Некоректна сума, дата або рахунок", "gInsuff": "Недостатньо вільних коштів", "gBlock": "Спочатку видаліть або перенесіть цілі цього рахунку", "gLate": "Термін минув", "gDone": "Ціль досягнуто", "gDelete": "Видалити ціль? Кошти залишаться на рахунку.", "gFixed": "Рахунок та валюту наявної цілі не можна змінювати.", "gArchive": "Резервування недоступне для архівного або кредитного рахунку", "gEdit": "Редагувати ціль"});
 Object.assign(T.en,{"goals": "Goals", "gNew": "New goal", "gName": "Goal name", "gTarget": "Target amount", "gAccount": "Savings account", "gDate": "Deadline (optional)", "gReserved": "Reserved", "gRemain": "Remaining", "gMonthly": "Per month", "gAdd": "Reserve money", "gTake": "Release reserve", "gFree": "Available to reserve", "gShort": "Reserved amount exceeds available funds", "gExplain": "Reservations are not income or expenses. Money stays in the account.", "gEmpty": "No goals yet", "gInvalid": "Invalid amount, date or account", "gInsuff": "Not enough unreserved funds", "gBlock": "Remove or move this account’s goals first", "gLate": "Deadline passed", "gDone": "Goal reached", "gDelete": "Delete goal? Money stays in the account.", "gFixed": "Existing goal account and currency cannot be changed.", "gArchive": "Cannot reserve funds in an archived or credit account", "gEdit": "Edit goal"});
 Object.assign(T.pl,{"goals": "Cele", "gNew": "Nowy cel", "gName": "Nazwa celu", "gTarget": "Kwota docelowa", "gAccount": "Rachunek oszczędności", "gDate": "Termin (opcjonalny)", "gReserved": "Zarezerwowano", "gRemain": "Pozostało", "gMonthly": "Na miesiąc", "gAdd": "Odłóż środki", "gTake": "Zwolnij rezerwę", "gFree": "Dostępne do rezerwacji", "gShort": "Rezerwa przekracza dostępne środki", "gExplain": "Rezerwy nie są przychodem ani wydatkiem. Pieniądze pozostają na rachunku.", "gEmpty": "Brak celów", "gInvalid": "Nieprawidłowa kwota, data lub rachunek", "gInsuff": "Brak wolnych środków", "gBlock": "Najpierw usuń lub przenieś cele tego rachunku", "gLate": "Termin minął", "gDone": "Cel osiągnięty", "gDelete": "Usunąć cel? Pieniądze pozostaną na rachunku.", "gFixed": "Nie można zmienić rachunku ani waluty istniejącego celu.", "gArchive": "Nie można rezerwować środków na rachunku archiwalnym lub kredytowym", "gEdit": "Edytuj cel"});
-const K='budget-v1',KS='rb-set',VER=6,APP_VER='2.1.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+Object.assign(T.uk,{"budgets": "Бюджети", "bNew": "Новий ліміт", "bEdit": "Редагувати ліміт", "bScope": "Категорія", "bAll": "Усі витрати", "bLimit": "Ліміт", "bCurrency": "Валюта", "bUsed": "Витрачено", "bRemaining": "Залишок ліміту", "bOver": "Перевищення", "bDaily": "На день до кінця місяця", "bEmpty": "Лімітів ще немає", "bInvalid": "Вкажіть коректний місяць, валюту та суму", "bDuplicate": "Ліміт для цієї категорії вже існує", "bDelete": "Видалити ліміт?", "bExplain": "Ліміти не резервують гроші. Загальний ліміт та категорії перекриваються, не додавайте їх. Враховано лише фактичні витрати всіх рахунків, включно з комісіями.", "bApprox": "Частина витрат конвертована за оціненим історичним курсом.", "bWarning": "Досягнуто 80% ліміту", "bMonth": "Місяць"});
+Object.assign(T.en,{"budgets": "Budgets", "bNew": "New limit", "bEdit": "Edit limit", "bScope": "Category", "bAll": "All expenses", "bLimit": "Limit", "bCurrency": "Currency", "bUsed": "Spent", "bRemaining": "Remaining limit", "bOver": "Over limit", "bDaily": "Per day until month end", "bEmpty": "No limits yet", "bInvalid": "Enter a valid month, currency and amount", "bDuplicate": "A limit already exists for this category", "bDelete": "Delete limit?", "bExplain": "Limits do not reserve money. Overall and category limits overlap; do not add them together. Actual expenses across all accounts, including fees, are counted.", "bApprox": "Some expenses use estimated historical rates.", "bWarning": "80% of limit reached", "bMonth": "Month"});
+Object.assign(T.pl,{"budgets": "Budżety", "bNew": "Nowy limit", "bEdit": "Edytuj limit", "bScope": "Kategoria", "bAll": "Wszystkie wydatki", "bLimit": "Limit", "bCurrency": "Waluta", "bUsed": "Wydano", "bRemaining": "Pozostały limit", "bOver": "Przekroczenie", "bDaily": "Na dzień do końca miesiąca", "bEmpty": "Brak limitów", "bInvalid": "Podaj poprawny miesiąc, walutę i kwotę", "bDuplicate": "Limit tej kategorii już istnieje", "bDelete": "Usunąć limit?", "bExplain": "Limity nie rezerwują pieniędzy. Limit ogólny i limity kategorii nakładają się — nie sumuj ich. Uwzględniono faktyczne wydatki wszystkich rachunków, w tym opłaty.", "bApprox": "Część wydatków przeliczono według szacunkowych kursów historycznych.", "bWarning": "Osiągnięto 80% limitu", "bMonth": "Miesiąc"});
+const K='budget-v1',KS='rb-set',VER=7,APP_VER='2.2.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
-let D={v:VER,goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
+let D={v:VER,budgets:[],goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
 let imp=null,impText='',askDel=false,askFresh=false,askRs='',updReady=false;
 const blank=()=>({amt:'',note:'',date:tod(),cat:'',cur:'',bid:0,rate:'',from:0,to:0,recv:'',fee:''});
@@ -79,6 +82,14 @@ function normGoals(value,bals){
     ids.add(g.id);uids.add(g.id);return {id:g.id,bid:g.bid,name:clean(g.name,60),cur:g.cur,target:g.target,reserved:g.reserved,deadline:g.deadline};
   });
 }
+function validMonth(m){return typeof m==='string'&&/^\d{4}-\d{2}$/.test(m)&&validDate(m+'-01')}
+function normBudgets(value){
+  if(value===undefined)return [];
+  if(!Array.isArray(value)||value.length>10000)throw Error('invalid budgets');
+  const ids=new Set(),keys=new Set();
+  return value.map(b=>{if(!b||!Number.isSafeInteger(b.id)||b.id<=0||ids.has(b.id)||!validMonth(b.month)||!['all',...CO].includes(b.cat)||!CK.includes(b.cur)||!Number.isSafeInteger(b.limit)||b.limit<=0||b.limit>99999999999)throw Error('invalid budget');
+    const key=b.month+'|'+b.cat;if(keys.has(key))throw Error('duplicate budget');keys.add(key);ids.add(b.id);uids.add(b.id);return {id:b.id,month:b.month,cat:b.cat,cur:b.cur,limit:b.limit};});
+}
 const isTransferType=ty=>ty==='tin'||ty==='tout';
 function norm(d, salvage=false){
   const rates=rateSet(d.rates||D.rates),rr=c=>c==='UAH'?1:rates[c];
@@ -119,7 +130,7 @@ function norm(d, salvage=false){
     const ins=rows.filter(x=>x.type==='tin'),outs=rows.filter(x=>x.type==='tout'),fees=rows.filter(x=>x.type==='out'&&x.cat==='fee');
     if(badGroups.has(gid)||ins.length!==1||outs.length!==1||fees.length>1||rows.length!==2+fees.length||ins[0].bid===outs[0].bid||ins[0].date!==outs[0].date||fees.some(x=>x.bid!==outs[0].bid||x.date!==outs[0].date)){if(!salvage)throw Error('invalid transfer');badGroups.add(gid);for(const x of rows)reject(original.get(x.id),'invalid transfer group');}
   }
-  return {bals,goals:normGoals(d.goals,bals),tx:tx.filter(x=>!(isTransferType(x.type)&&!x.gid)&&!badGroups.has(x.gid)),quarantine:q.concat(rejected),drop,act:alias.get(d.act)||d.act};
+  return {bals,goals:normGoals(d.goals,bals),budgets:normBudgets(d.budgets),tx:tx.filter(x=>!(isTransferType(x.type)&&!x.gid)&&!badGroups.has(x.gid)),quarantine:q.concat(rejected),drop,act:alias.get(d.act)||d.act};
 }
 let raw=null,o={},LOCK='',storeOK=true;
 try{raw=localStorage.getItem(K)}catch(e){storeOK=false;LOCK='corrupt'}
@@ -129,7 +140,7 @@ if(!LOCK&&Number.isInteger(o.v)&&o.v>VER)LOCK='newer';
 if(raw&&!LOCK&&(!Array.isArray(o.tx)||!Array.isArray(o.bals)||o.tx.length>200000||o.bals.length>500))LOCK='corrupt';
 if(LOCK)o={};
 const metaDef=()=>({created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''});
-const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4}),4:x=>Object.assign(x,{v:5,quarantine:x.quarantine??[]}),5:x=>Object.assign(x,{v:6,goals:x.goals??[]})};
+const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4}),4:x=>Object.assign(x,{v:5,quarantine:x.quarantine??[]}),5:x=>Object.assign(x,{v:6,goals:x.goals??[]}),6:x=>Object.assign(x,{v:7,budgets:x.budgets??[]})};
 function migrate(x){let v=Number.isInteger(x.v)&&x.v>=1?x.v:1;if(v>VER)throw new Error('newer');while(v<VER){x=MIG[v](x);v=x.v}return x}
 let migFrom=0;
 if(!LOCK){
@@ -148,7 +159,7 @@ const normalizeRt=r=>r&&r.src==='live'&&typeof r.ts==='string'&&Number.isFinite(
 D.rt=normalizeRt(D.rt);
 if(!D.meta||typeof D.meta!=='object'||Array.isArray(D.meta))D.meta=metaDef();
 ['created','lastExport','snapDay','snooze'].forEach(k=>{if(typeof D.meta[k]!=='string'||(D.meta[k]&&!validDate(D.meta[k].slice(0,10))))D.meta[k]=''});
-{try{const n=norm(D,true);if(raw&&n.drop){const kk=K+'-pre-quarantine';localStorage.setItem(kk,raw);if(localStorage.getItem(kk)!==raw)throw Error('backup')};D.bals=n.bals;D.goals=n.goals;D.tx=n.tx;D.quarantine=n.quarantine;D.act=n.act;dropped=n.drop}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.goals=[];D.tx=[]}}
+{try{const n=norm(D,true);if(raw&&n.drop){const kk=K+'-pre-quarantine';localStorage.setItem(kk,raw);if(localStorage.getItem(kk)!==raw)throw Error('backup')};D.bals=n.bals;D.goals=n.goals;D.budgets=n.budgets;D.tx=n.tx;D.quarantine=n.quarantine;D.act=n.act;dropped=n.drop}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.goals=[];D.budgets=[];D.tx=[]}}
 D.v=VER;if(D.view!=='sep')D.view='all';if(!CUR[D.cur])D.cur='UAH';
 if(!D.bals.some(b=>b.id===D.act))D.act=D.bals[0].id;
 function saveD(){
@@ -555,7 +566,7 @@ function tabSet(){
 /* ---- резервне копіювання, CSV, імпорт ---- */
 const hash53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
 function makeBackup(){
-  const data={v:VER,goals:D.goals,quarantine:D.quarantine,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
+  const data={v:VER,budgets:D.budgets,goals:D.goals,quarantine:D.quarantine,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
   return JSON.stringify({format:'r-budget-backup',schema:VER,app:APP_VER,exported:new Date().toISOString(),sum:hash53(JSON.stringify(data)),data});
 }
 function parseBackup(text){
@@ -583,12 +594,12 @@ function parseBackup(text){
 function applyImport(r){
   try{const prev=localStorage.getItem(K);const snapshot=JSON.stringify({at:new Date().toISOString(),data:prev||JSON.stringify(D)});localStorage.setItem(K+'-pre-restore',snapshot);if(localStorage.getItem(K+'-pre-restore')!==snapshot)throw Error('backup')}catch(e){toast(t('saveErr'));return false}
   const old={...D},lock=LOCK,n=r.n;
-  LOCK='';D.bals=n.bals;D.goals=n.goals;D.tx=n.tx;D.quarantine=n.quarantine;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
+  LOCK='';D.bals=n.bals;D.goals=n.goals;D.budgets=n.budgets;D.tx=n.tx;D.quarantine=n.quarantine;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
   D.cur=CUR[r.data.cur]?r.data.cur:'UAH';D.rates=rateSet(r.data.rates||D.rates);D.rt=normalizeRt(r.data.rt||D.rt);
   D.meta={...metaDef(),...r.data.meta};for(const k of Object.keys(metaDef()))if(typeof D.meta[k]!=='string'||(D.meta[k]&&!validDate(D.meta[k].slice(0,10))))D.meta[k]='';
   D.meta.snapDay=tod();
   if(!saveD()){Object.assign(D,old);LOCK=lock;return false}
-  ds=0;editId=null;editG=null;draft=blank();goalEdit=0;
+  ds=0;editId=null;editG=null;draft=blank();goalEdit=0;budgetEdit=0;
   return true;
 }
 function dl(name,mime,content){
@@ -630,7 +641,7 @@ function renderLock(){
   $('#nav').innerHTML='';
 }
 let lastTab='';
-let goalEdit=0;
+let goalEdit=0,budgetEdit=0,budgetMonth=tod().slice(0,7);
 function goalFree(bid,exclude=0){
   const b=D.bals.find(x=>x.id===bid);if(!b)return 0;
   // Only actual holdings in the account currency, not an FX estimate or credit.
@@ -667,22 +678,46 @@ function tabGoals(){
   }).join('');return `<p class="lbl">${t('gExplain')}</p>${form}${cards||`<p>${t('gEmpty')}</p>`}`;
 }
 
+function commitBudgets(next){const old=D.budgets;D.budgets=next;if(!saveD()){D.budgets=old;return false}return true}
+function saveBudget(input,id=0){
+  const old=D.budgets.find(b=>b.id===id),limit=parseMoney(input.limit,false),{month,cat,cur}=input;
+  if((id&&!old)||!validMonth(month)||!['all',...CO].includes(cat)||!CK.includes(cur)||limit===null||limit<=0||D.budgets.length>=10000&&!old){toast(t('bInvalid'));return false}
+  if(D.budgets.some(b=>b.id!==id&&b.month===month&&b.cat===cat)){toast(t('bDuplicate'));return false}
+  const b={id:old?old.id:uid(),month,cat,cur,limit};return commitBudgets(old?D.budgets.map(x=>x.id===id?b:x):D.budgets.concat(b));
+}
+function budgetStats(b){
+  let spent=0,approx=false;const bm=new Map(D.bals.map(x=>[x.id,x]));
+  for(const x of D.tx){if(x.type!=='out'||x.date>tod()||!x.date.startsWith(b.month+'-')||(b.cat!=='all'&&x.cat!==b.cat))continue;
+    const acc=bm.get(x.bid);if(!acc)continue;spent+=histValue(x,acc,b.cur);approx=approx||histApprox(x,acc,b.cur);}
+  const remaining=b.limit-spent,pct=spent/b.limit*100,[y,m]=b.month.split('-').map(Number),end=b.month+'-'+p(new Date(y,m,0).getDate()),start=b.month+'-01',today=tod();
+  const days=today>end?0:dayDiff(today<start?start:today,end)+1;
+  return {spent,remaining,pct,days,daily:days?Math.floor(Math.max(0,remaining)/days):null,approx};
+}
+function budgetLink(){return `<button class="sec" style="margin-bottom:12px" data-a="tab" data-t="budgets">📊 ${t('budgets')}</button>`}
+function tabBudgets(){
+  const b=D.budgets.find(x=>x.id===budgetEdit),opts=(items,selected,label)=>items.map(x=>`<option value="${x}" ${x===selected?'selected':''}>${label(x)}</option>`).join('');
+  const form=`<div class="card"><h3>${t(b?'bEdit':'bNew')}</h3><label for="bmonth">${t('bMonth')}</label><input id="bmonth" type="month" min="1990-01" max="2100-12" value="${b?.month||budgetMonth}"><label for="bcat">${t('bScope')}</label><select id="bcat">${opts(['all',...CO],b?.cat||'all',x=>x==='all'?t('bAll'):cn(x))}</select><label for="bcur">${t('bCurrency')}</label><select id="bcur">${opts(CK,b?.cur||dcur(),x=>x)}</select><label for="blimit">${t('bLimit')}</label><input id="blimit" inputmode="decimal" value="${b?(b.limit/100).toFixed(2):''}"><button class="main" data-a="bsave">${t('save')}</button>${b?`<button class="sec" data-a="bcancel">${t('cancel')}</button>`:''}</div>`;
+  const cards=D.budgets.filter(x=>x.month===budgetMonth).sort((a,b)=>(a.cat==='all'?-1:b.cat==='all'?1:CO.indexOf(a.cat)-CO.indexOf(b.cat))).map(b=>{const z=budgetStats(b),color=z.pct>=100?'var(--out)':z.pct>=80?'#b87916':'var(--acc)';return `<div class="card"><h3>${b.cat==='all'?t('bAll'):cn(b.cat)} · ${b.cur}</h3><h2>${fm(z.spent,b.cur)} / ${fm(b.limit,b.cur)}</h2><progress max="100" value="${Math.min(100,z.pct)}" style="width:100%;accent-color:${color}" aria-label="${t('bUsed')}"></progress><p>${pf(z.pct)} · ${t(z.remaining<0?'bOver':'bRemaining')}: ${fm(Math.abs(z.remaining),b.cur)}</p>${z.pct>=80?`<p role="status" style="color:${color}">${t(z.remaining<0?'bOver':'bWarning')}</p>`:''}${z.daily!==null?`<p>${t('bDaily')}: ${fm(z.daily,b.cur)}</p>`:''}${z.approx?`<p class="lbl">${t('bApprox')}</p>`:''}<div class="qa"><button data-a="bedit" data-id="${b.id}">${t('edit')}</button><button data-a="bdel" data-id="${b.id}">${t('del')}</button></div></div>`}).join('');
+  return `<p class="lbl">${t('bExplain')}</p><div class="card"><label for="bfilter">${t('bMonth')}</label><input id="bfilter" type="month" min="1990-01" max="2100-12" value="${budgetMonth}"></div>${cards||`<p>${t('bEmpty')}</p>`}${form}`;
+}
+
 function render(){
   if(LOCK){renderLock();return}
   document.documentElement.lang=ST.lang;
   const b=B(),[y,m]=ym.split('-').map(Number);
   let h=warnBar();
-  if(tab==='goals')h+=`<div class="ptitle">${t('goals')}</div>`;
+  if(tab==='budgets')h+=`<div class="ptitle">${t('budgets')}</div>`;
+  else if(tab==='goals')h+=`<div class="ptitle">${t('goals')}</div>`;
   else if(tab==='set')h+=`<div class="ptitle">${t('set')}</div>`;
   else if(tab!=='home'&&tab!=='ana')h+=`<button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><div class="mnav"><button class="ib" data-a="prev" aria-label="${t('prevP')}">‹</button><b>${new Date(y,m-1,1).toLocaleDateString(LOC[ST.lang],{month:'long',year:'numeric'})}</b><button class="ib" data-a="next" aria-label="${t('nextP')}">›</button></div>`;
-  h+={bal:()=>tabBal(),home:()=>goalLink()+tabDash(),goals:tabGoals,ana:()=>tabAna(),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:()=>tabSet()+goalLink()}[tab]();
+  h+={bal:()=>tabBal(),home:()=>goalLink()+budgetLink()+tabDash(),budgets:tabBudgets,goals:tabGoals,ana:()=>tabAna(),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:()=>tabSet()+goalLink()+budgetLink()}[tab]();
   $('#app').innerHTML=h;
   if(tab==='set'&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(v=>{const e=$('#pst');if(e)e.textContent=t(v?'yes':'no')}).catch(()=>{});
-  $('#app').classList[['home','ana','bal','tbl','set','goals'].includes(tab)?'add':'remove']('wide');
+  $('#app').classList[['home','ana','bal','tbl','set','goals','budgets'].includes(tab)?'add':'remove']('wide');
   const ap=$('#app');if(tab!==lastTab){ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');lastTab=tab;setTimeout(()=>ap.classList.remove('anim'),1300)}
   if(document.querySelectorAll)document.querySelectorAll('#app [data-a]:not(button)').forEach(e=>{e.setAttribute('tabindex','0');e.setAttribute('role','button')});
   const nx={auto:'light',light:'dark',dark:'auto'}[ST.theme];
-  $('#nav').innerHTML=`<div class="nbrand"><img src="icon-192.png" alt="" width="36" height="36"><b>R Бюджет</b></div>`+['home','bal','add','ana','set'].map(k=>`<button data-a="tab" data-t="${k}" class="${tab===k||(k==='bal'&&tab==='tbl')||(k==='home'&&tab==='goals')?'on':''}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t(k==='bal'?'nb':k)}</button>`).join('')+`<div class="nfoot"><button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><button class="tsw" data-a="theme" data-v="${nx}">${{auto:'🌓',light:'☀️',dark:'🌙'}[ST.theme]} ${t('theme')}: ${t({auto:'tA',light:'tL',dark:'tD'}[ST.theme])}</button></div>`;
+  $('#nav').innerHTML=`<div class="nbrand"><img src="icon-192.png" alt="" width="36" height="36"><b>R Бюджет</b></div>`+['home','bal','add','ana','set'].map(k=>`<button data-a="tab" data-t="${k}" class="${tab===k||(k==='bal'&&tab==='tbl')||(k==='home'&&['goals','budgets'].includes(tab))?'on':''}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t(k==='bal'?'nb':k)}</button>`).join('')+`<div class="nfoot"><button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><button class="tsw" data-a="theme" data-v="${nx}">${{auto:'🌓',light:'☀️',dark:'🌙'}[ST.theme]} ${t('theme')}: ${t({auto:'tA',light:'tL',dark:'tD'}[ST.theme])}</button></div>`;
 }
 function txSheet(x,b){
   const f=x.cur!==b.cur,d=x.date;
@@ -787,7 +822,11 @@ document.addEventListener('click',e=>{
   if(e.target.classList&&e.target.classList.contains('ov')){closeM();return}
   const bt=e.target.closest('[data-a]');if(!bt)return;
   const a=bt.dataset.a,id=+bt.dataset.id,v=bt.dataset.v;
-  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;goalEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;goalEdit=0;budgetEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  else if(a==='bsave'){const month=$('#bmonth').value;if(!saveBudget({month,cat:$('#bcat').value,cur:$('#bcur').value,limit:$('#blimit').value},budgetEdit))return;budgetMonth=month;budgetEdit=0;toast(t('saved'))}
+  else if(a==='bedit'){budgetEdit=id}
+  else if(a==='bcancel'){budgetEdit=0}
+  else if(a==='bdel'){if(!window.confirm(t('bDelete')))return;if(commitBudgets(D.budgets.filter(b=>b.id!==id))){budgetEdit=0;toast(t('deleted'))}}
   else if(a==='gsave'){if(saveGoal({name:$('#gn').value,bid:$('#gb').value,target:$('#gt').value,deadline:$('#gd').value},goalEdit)){goalEdit=0;toast(t('saved'))}else return}
   else if(a==='gedit'){goalEdit=id}
   else if(a==='gcancel'){goalEdit=0}
@@ -955,13 +994,13 @@ document.addEventListener('click',e=>{
   else if(a==='rcNew'){
     if(!askFresh){askFresh=true;render();return}
     askFresh=false;try{const kk=K+'-corrupt-'+Date.now();localStorage.setItem(kk,raw||'');if(localStorage.getItem(kk)!==(raw||''))throw Error('backup')}catch(err){toast(t('saveErr'));return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];D.budgets=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
   }
   else if(a==='delall'){
     if(!askDel){askDel=true;render();return}
     askDel=false;
     try{localStorage.setItem(K+'-pre-restore',JSON.stringify({at:new Date().toISOString(),data:JSON.stringify(D)}))}catch(err){toast(t('saveErr'));render();return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];D.budgets=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
   }
   else if(a==='rsnooze'){D.meta.snooze=addDays(tod(),7);saveD()}
   else if(a==='checkupdate'){checkAppUpdate(true);return}
@@ -977,6 +1016,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('pointermove',chartHit);
 document.addEventListener('pointerdown',chartHit);
 document.addEventListener('change',e=>{
+  if(e.target.id==='bfilter'){if(validMonth(e.target.value)){budgetMonth=e.target.value;budgetEdit=0;render()}return}
   if(e.target.id==='ifile'){
     const f=e.target.files&&e.target.files[0];if(!f)return;
     if(f.size>12e6){imp={err:'Big',warn:[]};askR=false;render();return}
