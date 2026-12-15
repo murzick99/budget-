@@ -6,7 +6,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parent
+if not (ROOT / "app.js").exists(): ROOT=ROOT.parent
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 
@@ -41,7 +42,12 @@ class BudgetTests(unittest.TestCase):
         self.page.wait_for_function("!busy")
     def ev(self,code,arg=None): return self.page.evaluate(code,arg)
     def click(self,selector): self.page.locator(selector).first.click()
-    def nav(self,name): self.click(f'#nav [data-t="{name}"]')
+    def nav(self,name):
+        target=self.page.locator(f'#nav [data-t="{name}"]')
+        if target.count() and target.first.is_visible(): target.first.click()
+        else:
+            self.click('#nav [data-t="more"]')
+            self.click(f'#app [data-t="{name}"]')
     def account(self,name='PLN test',currency='PLN',initial='1000'):
         self.nav('bal');self.click('[data-a="new"]');self.page.fill('#mn',name);self.page.select_option('#mc',currency);self.page.fill('#mi',initial);self.click('[data-a="msave"]');return self.ev('D.act')
     def transaction(self,typ,amount,date=None,currency=None,rate=None,note=''):
@@ -100,7 +106,7 @@ class BudgetTests(unittest.TestCase):
         self.boot();self.account();self.transaction('in',100,None,'PLN');self.transaction('out',150,None,'PLN')
         for width in (320,393,768,1366,2560):
             self.page.set_viewport_size({'width':width,'height':800})
-            for name in ('home','bal','add','ana','set'):
+            for name in ('home','bal','add','ana','set','goals','budgets','recurring','tbl'):
                 self.nav(name);self.assertLessEqual(self.ev('document.documentElement.scrollWidth'),width+1,f'{name} at {width}px')
         for lang in ('pl','en','uk'):
             self.nav('set');self.click(f'[data-a="lang"][data-v="{lang}"]');self.assertEqual(self.ev('document.documentElement.lang'),lang)

@@ -118,3 +118,10 @@ Monthly and category expense limits, five currencies, budget history, daily allo
 - 30-day agenda and next-month forecast; planned amounts do not affect actual balances.
 - Schema 8, backup/import support and linked-account safeguards.
 - Updated versioned PWA shell; 59 Node.js checks passed. Device testing pending.
+
+## 2.3.1-rc.1 — navigation refresh
+- Mobile: five bottom tabs, More page, compact planning shortcuts below the financial summary.
+- Desktop: planning, transactions and settings directly in the sidebar.
+- Translated navigation in Ukrainian, Polish and English; existing themes retained.
+- Schema remains 8; financial calculations and stored data format unchanged.
+- 62 Node.js tests passed; browser tests blocked by local environment.

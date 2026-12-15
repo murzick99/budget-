@@ -32,7 +32,7 @@ Object.assign(T.pl,{"budgets": "Budżety", "bNew": "Nowy limit", "bEdit": "Edytu
 Object.assign(T.uk,{"recurring": "Регулярні платежі", "rNew": "Новий платіж", "rEdit": "Редагувати платіж", "rName": "Назва", "rAccount": "Рахунок", "rType": "Тип", "rAmount": "Сума (валюта рахунку)", "rNext": "Наступна дата", "rFreq": "Періодичність", "rDaily": "Щодня", "rWeekly": "Щотижня", "rMonthly": "Щомісяця", "rYearly": "Щороку", "rCategory": "Категорія", "rConfirm": "Підтвердити операцію", "rSkip": "Пропустити", "rPause": "Призупинити", "rResume": "Відновити", "rDelete": "Видалити правило? Записані операції залишаться.", "rInvalid": "Перевірте дані або дату", "rBlock": "Спочатку видаліть правила цього рахунку", "rExplain": "Заплановані платежі не змінюють баланс до підтвердження. Підтверджуйте лише фактичні операції.", "rEmpty": "Немає регулярних платежів", "rDue": "Очікує підтвердження", "rPaused": "Призупинено", "rForecast": "Прогноз наступного календарного місяця", "rCalendar": "Календар наступних 30 днів", "rMore": "Показано перші 100 операцій", "rArchived": "Рахунок архівовано", "rIncome": "Дохід", "rExpense": "Витрата", "rEstimate": "Оцінка за поточним курсом"});
 Object.assign(T.en,{"recurring": "Recurring payments", "rNew": "New payment", "rEdit": "Edit payment", "rName": "Name", "rAccount": "Account", "rType": "Type", "rAmount": "Amount (account currency)", "rNext": "Next date", "rFreq": "Frequency", "rDaily": "Daily", "rWeekly": "Weekly", "rMonthly": "Monthly", "rYearly": "Yearly", "rCategory": "Category", "rConfirm": "Confirm transaction", "rSkip": "Skip", "rPause": "Pause", "rResume": "Resume", "rDelete": "Delete rule? Posted transactions remain.", "rInvalid": "Check details or date", "rBlock": "Delete rules for this account first", "rExplain": "Scheduled payments do not affect balances until confirmed. Confirm actual transactions only.", "rEmpty": "No recurring payments", "rDue": "Awaiting confirmation", "rPaused": "Paused", "rForecast": "Forecast for next calendar month", "rCalendar": "Next 30 days calendar", "rMore": "First 100 occurrences shown", "rArchived": "Account archived", "rIncome": "Income", "rExpense": "Expense", "rEstimate": "Estimate at current exchange rates"});
 Object.assign(T.pl,{"recurring": "Płatności cykliczne", "rNew": "Nowa płatność", "rEdit": "Edytuj płatność", "rName": "Nazwa", "rAccount": "Konto", "rType": "Typ", "rAmount": "Kwota (waluta konta)", "rNext": "Następna data", "rFreq": "Częstotliwość", "rDaily": "Codziennie", "rWeekly": "Co tydzień", "rMonthly": "Co miesiąc", "rYearly": "Co rok", "rCategory": "Kategoria", "rConfirm": "Potwierdź operację", "rSkip": "Pomiń", "rPause": "Wstrzymaj", "rResume": "Wznów", "rDelete": "Usunąć regułę? Zapisane operacje pozostaną.", "rInvalid": "Sprawdź dane lub datę", "rBlock": "Najpierw usuń reguły tego konta", "rExplain": "Planowane płatności nie zmieniają salda do potwierdzenia. Potwierdzaj tylko faktyczne operacje.", "rEmpty": "Brak płatności cyklicznych", "rDue": "Oczekuje na potwierdzenie", "rPaused": "Wstrzymano", "rForecast": "Prognoza na następny miesiąc kalendarzowy", "rCalendar": "Kalendarz na kolejne 30 dni", "rMore": "Pierwsze 100 operacji", "rArchived": "Konto zarchiwizowane", "rIncome": "Przychód", "rExpense": "Wydatek", "rEstimate": "Szacunek według aktualnego kursu"});
-const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.3.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.3.1-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
 let D={v:VER,recurring:[],budgets:[],goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
@@ -391,7 +391,7 @@ function tabDash(){
   const recent=`<div class="card span2"><div class="row"><h3>${t('recT')}</h3>${dcat?`<button class="lnk" data-a="dcat" data-v="${dcat}">${esc(t('catF',cn(dcat)))} ✕</button>`:''}</div>`+(rows.length?rows.map(x=>recRow(x,bm.get(x.bid),!ds)).join(''):`<div class="empty">${t('noData')}</div>`)+'</div>';
   const accRow=b=>{const v=valN(closeM.get(b.id),dc),vn=valN(closeM.get(b.id),b.cur);return `<button class="ar2${ds===b.id?' on':''}${b.ar?' arch':''}" style="--bc:${b.color}" data-a="dscope" data-id="${b.id}"><span class="ico">${b.ic}</span><span class="an"><b>${esc(bn(b))}</b><small>${esc(t('ty_'+b.ty))} · ${CUR[b.cur]}${b.ar?' · '+t('archived'):''}</small></span><span class="av"><b class="${vn<0?'out':''}">${fm(vn,b.cur)}</b><small>${v<0?t('liabB'):(v>0&&allAs>0?pf(v/allAs*100):'—')}</small></span></button>`};
   const rates=`<div class="card full"><div class="row"><h3>${t('rates')}</h3><button class="lnk" data-a="upd">↻ ${t('upd')}</button></div><div class="rg">${CK.filter(c=>c!==dc).map(c=>`<div class="rt"><span>1 ${CUR[c]}</span><b>${fr(rnow(c,dc),dc)}</b></div>`).join('')}</div><div class="lbl">${status()}</div>${apn?`<div class="lbl" style="margin-top:6px">≈ ${t('apN',apn)} · ${t('fxNotice')}</div>`:''}</div>`;
-  return `${periodBar(r)}<div class="dgrid">${hero}${kpis}
+  return `${periodBar(r)}<div class="dgrid">${hero}${kpis}${quickNav()}
   <div class="card span2"><h3>${t('chartT')}</h3><div class="lbl">${t('valuation')}</div>${hasData?chartSvg(ser,dc):`<div class="empty">${t('noData')}</div>`}</div>
   <div class="card"><h3>${t('pieT')}</h3>${donut(by,out,dc)}</div>
   <div class="card"><h3>${t('accsT')}</h3>${D.bals.map(accRow).join('')}</div>${recent}${rates}</div>`;
@@ -751,6 +751,20 @@ function tabRecurring(){
   return `<p class="lbl">${t('rExplain')}</p>${forecast}${cards||`<p>${t('rEmpty')}</p>`}${form}`;
 }
 
+// Navigation only; account and transaction logic remains unchanged.
+Object.assign(T.uk,{more:'Більше',quickNav:'Швидкий доступ',planningNav:'Планування',mainNav:'Навігація',payShort:'Платежі',historyNav:'Операції'});
+Object.assign(T.pl,{more:'Więcej',quickNav:'Szybki dostęp',planningNav:'Planowanie',mainNav:'Nawigacja',payShort:'Płatności',historyNav:'Operacje'});
+Object.assign(T.en,{more:'More',quickNav:'Quick access',planningNav:'Planning',mainNav:'Navigation',payShort:'Payments',historyNav:'Transactions'});
+const NAV_IC={...IC,more:'<path d="M4 6h16M4 12h16M4 18h16"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',budgets:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/>',recurring:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>'};
+const PLAN_TABS=['budgets','goals','recurring'];
+const navLabel=k=>t(({bal:'nb',tbl:'historyNav',recurring:'payShort'})[k]||k);
+const navIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NAV_IC[k]}</svg>`;
+function navButton(k,cls=''){
+  const active=tab===k||(k==='more'&&[...PLAN_TABS,'set','tbl'].includes(tab));
+  return `<button type="button" data-a="tab" data-t="${k}" class="${cls}${active?' on':''}"${tab===k?' aria-current="page"':''}>${navIcon(k)}<span>${navLabel(k)}</span></button>`;
+}
+function quickNav(){return `<section class="card full quick-nav"><h3>${t('quickNav')}</h3><div class="quick-grid">${PLAN_TABS.map(k=>navButton(k,'quick-item')).join('')}</div></section>`}
+function tabMore(){return `<div class="card more-card"><h3>${t('planningNav')}</h3>${PLAN_TABS.map(k=>navButton(k,'more-item')).join('')}</div><div class="card more-card">${['tbl','set'].map(k=>navButton(k,'more-item')).join('')}</div>`}
 function render(){
   if(LOCK){renderLock();return}
   document.documentElement.lang=ST.lang;
@@ -759,16 +773,18 @@ function render(){
   if(tab==='recurring')h+=`<div class="ptitle">${t('recurring')}</div>`;
   else if(tab==='budgets')h+=`<div class="ptitle">${t('budgets')}</div>`;
   else if(tab==='goals')h+=`<div class="ptitle">${t('goals')}</div>`;
+  else if(tab==='more')h+=`<div class="ptitle">${t('more')}</div>`;
   else if(tab==='set')h+=`<div class="ptitle">${t('set')}</div>`;
   else if(tab!=='home'&&tab!=='ana')h+=`<button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><div class="mnav"><button class="ib" data-a="prev" aria-label="${t('prevP')}">‹</button><b>${new Date(y,m-1,1).toLocaleDateString(LOC[ST.lang],{month:'long',year:'numeric'})}</b><button class="ib" data-a="next" aria-label="${t('nextP')}">›</button></div>`;
-  h+={bal:()=>tabBal(),home:()=>goalLink()+budgetLink()+recLink()+tabDash(),budgets:tabBudgets,recurring:tabRecurring,goals:tabGoals,ana:()=>tabAna(),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:()=>tabSet()+goalLink()+budgetLink()+recLink()}[tab]();
+  h+={bal:()=>tabBal(),home:()=>tabDash(),budgets:tabBudgets,recurring:tabRecurring,goals:tabGoals,ana:()=>tabAna(),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:()=>tabSet(),more:tabMore}[tab]();
   $('#app').innerHTML=h;
   if(tab==='set'&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(v=>{const e=$('#pst');if(e)e.textContent=t(v?'yes':'no')}).catch(()=>{});
-  $('#app').classList[['home','ana','bal','tbl','set','goals','budgets','recurring'].includes(tab)?'add':'remove']('wide');
+  $('#app').classList[['home','ana','bal','tbl','set','goals','budgets','recurring','more'].includes(tab)?'add':'remove']('wide');
   const ap=$('#app');if(tab!==lastTab){ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');lastTab=tab;setTimeout(()=>ap.classList.remove('anim'),1300)}
   if(document.querySelectorAll)document.querySelectorAll('#app [data-a]:not(button)').forEach(e=>{e.setAttribute('tabindex','0');e.setAttribute('role','button')});
   const nx={auto:'light',light:'dark',dark:'auto'}[ST.theme];
-  $('#nav').innerHTML=`<div class="nbrand"><img src="icon-192.png" alt="" width="36" height="36"><b>R Бюджет</b></div>`+['home','bal','add','ana','set'].map(k=>`<button data-a="tab" data-t="${k}" class="${tab===k||(k==='bal'&&tab==='tbl')||(k==='home'&&['goals','budgets','recurring'].includes(tab))?'on':''}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t(k==='bal'?'nb':k)}</button>`).join('')+`<div class="nfoot"><button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><button class="tsw" data-a="theme" data-v="${nx}">${{auto:'🌓',light:'☀️',dark:'🌙'}[ST.theme]} ${t('theme')}: ${t({auto:'tA',light:'tL',dark:'tD'}[ST.theme])}</button></div>`;
+  $('#nav').setAttribute('aria-label',t('mainNav'));
+  $('#nav').innerHTML=`<div class="nbrand"><img src="icon-192.png" alt="" width="36" height="36"><b>R Бюджет</b></div>`+['home','bal','add','ana'].map(k=>navButton(k,'nav-primary')).join('')+navButton('more','nav-mobile')+`<div class="nav-section">${t('planningNav')}</div>`+PLAN_TABS.map(k=>navButton(k,'nav-desktop')).join('')+['tbl','set'].map(k=>navButton(k,'nav-desktop')).join('')+`<div class="nfoot"><button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><button class="tsw" data-a="theme" data-v="${nx}">${{auto:'🌓',light:'☀️',dark:'🌙'}[ST.theme]} ${t('theme')}: ${t({auto:'tA',light:'tL',dark:'tD'}[ST.theme])}</button></div>`;
 }
 function txSheet(x,b){
   const f=x.cur!==b.cur,d=x.date;
@@ -873,7 +889,7 @@ document.addEventListener('click',e=>{
   if(e.target.classList&&e.target.classList.contains('ov')){closeM();return}
   const bt=e.target.closest('[data-a]');if(!bt)return;
   const a=bt.dataset.a,id=+bt.dataset.id,v=bt.dataset.v;
-  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;goalEdit=0;budgetEdit=0;recEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;if(typeof window.scrollTo==='function')window.scrollTo(0,0);goalEdit=0;budgetEdit=0;recEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
   else if(a==='rsave'){if(!saveRecurring({name:$('#rn').value,bid:$('#rb').value,type:$('#rtype').value,cat:$('#rcat').value,amount:$('#ramt').value,freq:$('#rfreq').value,next:$('#rnext').value},recEdit))return;recEdit=0;toast(t('saved'))}
   else if(a==='redit'){recEdit=id}
   else if(a==='rcancel'){recEdit=0}
