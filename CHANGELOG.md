@@ -112,3 +112,9 @@ Monthly and category expense limits, five currencies, budget history, daily allo
 ## Відкриті питання
 1. Ручний курс: у Етапі 2 запитано «вручну встановлювати курс», раніше ви просили заборонити ручне введення. Дозволити як опцію «перевизначити курс для операції»?
 2. Нижня навігація: «Таблиця» буде об’єднана з «Аналітикою» або «Рахунками». Який варіант?
+
+## 2.3.0-rc.1 — recurring payments
+- Recurring income and expense schedules, manual confirmation and skip, pause/resume, month-end anchoring.
+- 30-day agenda and next-month forecast; planned amounts do not affect actual balances.
+- Schema 8, backup/import support and linked-account safeguards.
+- Updated versioned PWA shell; 59 Node.js checks passed. Device testing pending.

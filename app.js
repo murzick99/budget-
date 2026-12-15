@@ -29,9 +29,12 @@ Object.assign(T.pl,{"goals": "Cele", "gNew": "Nowy cel", "gName": "Nazwa celu", 
 Object.assign(T.uk,{"budgets": "Бюджети", "bNew": "Новий ліміт", "bEdit": "Редагувати ліміт", "bScope": "Категорія", "bAll": "Усі витрати", "bLimit": "Ліміт", "bCurrency": "Валюта", "bUsed": "Витрачено", "bRemaining": "Залишок ліміту", "bOver": "Перевищення", "bDaily": "На день до кінця місяця", "bEmpty": "Лімітів ще немає", "bInvalid": "Вкажіть коректний місяць, валюту та суму", "bDuplicate": "Ліміт для цієї категорії вже існує", "bDelete": "Видалити ліміт?", "bExplain": "Ліміти не резервують гроші. Загальний ліміт та категорії перекриваються, не додавайте їх. Враховано лише фактичні витрати всіх рахунків, включно з комісіями.", "bApprox": "Частина витрат конвертована за оціненим історичним курсом.", "bWarning": "Досягнуто 80% ліміту", "bMonth": "Місяць"});
 Object.assign(T.en,{"budgets": "Budgets", "bNew": "New limit", "bEdit": "Edit limit", "bScope": "Category", "bAll": "All expenses", "bLimit": "Limit", "bCurrency": "Currency", "bUsed": "Spent", "bRemaining": "Remaining limit", "bOver": "Over limit", "bDaily": "Per day until month end", "bEmpty": "No limits yet", "bInvalid": "Enter a valid month, currency and amount", "bDuplicate": "A limit already exists for this category", "bDelete": "Delete limit?", "bExplain": "Limits do not reserve money. Overall and category limits overlap; do not add them together. Actual expenses across all accounts, including fees, are counted.", "bApprox": "Some expenses use estimated historical rates.", "bWarning": "80% of limit reached", "bMonth": "Month"});
 Object.assign(T.pl,{"budgets": "Budżety", "bNew": "Nowy limit", "bEdit": "Edytuj limit", "bScope": "Kategoria", "bAll": "Wszystkie wydatki", "bLimit": "Limit", "bCurrency": "Waluta", "bUsed": "Wydano", "bRemaining": "Pozostały limit", "bOver": "Przekroczenie", "bDaily": "Na dzień do końca miesiąca", "bEmpty": "Brak limitów", "bInvalid": "Podaj poprawny miesiąc, walutę i kwotę", "bDuplicate": "Limit tej kategorii już istnieje", "bDelete": "Usunąć limit?", "bExplain": "Limity nie rezerwują pieniędzy. Limit ogólny i limity kategorii nakładają się — nie sumuj ich. Uwzględniono faktyczne wydatki wszystkich rachunków, w tym opłaty.", "bApprox": "Część wydatków przeliczono według szacunkowych kursów historycznych.", "bWarning": "Osiągnięto 80% limitu", "bMonth": "Miesiąc"});
-const K='budget-v1',KS='rb-set',VER=7,APP_VER='2.2.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+Object.assign(T.uk,{"recurring": "Регулярні платежі", "rNew": "Новий платіж", "rEdit": "Редагувати платіж", "rName": "Назва", "rAccount": "Рахунок", "rType": "Тип", "rAmount": "Сума (валюта рахунку)", "rNext": "Наступна дата", "rFreq": "Періодичність", "rDaily": "Щодня", "rWeekly": "Щотижня", "rMonthly": "Щомісяця", "rYearly": "Щороку", "rCategory": "Категорія", "rConfirm": "Підтвердити операцію", "rSkip": "Пропустити", "rPause": "Призупинити", "rResume": "Відновити", "rDelete": "Видалити правило? Записані операції залишаться.", "rInvalid": "Перевірте дані або дату", "rBlock": "Спочатку видаліть правила цього рахунку", "rExplain": "Заплановані платежі не змінюють баланс до підтвердження. Підтверджуйте лише фактичні операції.", "rEmpty": "Немає регулярних платежів", "rDue": "Очікує підтвердження", "rPaused": "Призупинено", "rForecast": "Прогноз наступного календарного місяця", "rCalendar": "Календар наступних 30 днів", "rMore": "Показано перші 100 операцій", "rArchived": "Рахунок архівовано", "rIncome": "Дохід", "rExpense": "Витрата", "rEstimate": "Оцінка за поточним курсом"});
+Object.assign(T.en,{"recurring": "Recurring payments", "rNew": "New payment", "rEdit": "Edit payment", "rName": "Name", "rAccount": "Account", "rType": "Type", "rAmount": "Amount (account currency)", "rNext": "Next date", "rFreq": "Frequency", "rDaily": "Daily", "rWeekly": "Weekly", "rMonthly": "Monthly", "rYearly": "Yearly", "rCategory": "Category", "rConfirm": "Confirm transaction", "rSkip": "Skip", "rPause": "Pause", "rResume": "Resume", "rDelete": "Delete rule? Posted transactions remain.", "rInvalid": "Check details or date", "rBlock": "Delete rules for this account first", "rExplain": "Scheduled payments do not affect balances until confirmed. Confirm actual transactions only.", "rEmpty": "No recurring payments", "rDue": "Awaiting confirmation", "rPaused": "Paused", "rForecast": "Forecast for next calendar month", "rCalendar": "Next 30 days calendar", "rMore": "First 100 occurrences shown", "rArchived": "Account archived", "rIncome": "Income", "rExpense": "Expense", "rEstimate": "Estimate at current exchange rates"});
+Object.assign(T.pl,{"recurring": "Płatności cykliczne", "rNew": "Nowa płatność", "rEdit": "Edytuj płatność", "rName": "Nazwa", "rAccount": "Konto", "rType": "Typ", "rAmount": "Kwota (waluta konta)", "rNext": "Następna data", "rFreq": "Częstotliwość", "rDaily": "Codziennie", "rWeekly": "Co tydzień", "rMonthly": "Co miesiąc", "rYearly": "Co rok", "rCategory": "Kategoria", "rConfirm": "Potwierdź operację", "rSkip": "Pomiń", "rPause": "Wstrzymaj", "rResume": "Wznów", "rDelete": "Usunąć regułę? Zapisane operacje pozostaną.", "rInvalid": "Sprawdź dane lub datę", "rBlock": "Najpierw usuń reguły tego konta", "rExplain": "Planowane płatności nie zmieniają salda do potwierdzenia. Potwierdzaj tylko faktyczne operacje.", "rEmpty": "Brak płatności cyklicznych", "rDue": "Oczekuje na potwierdzenie", "rPaused": "Wstrzymano", "rForecast": "Prognoza na następny miesiąc kalendarzowy", "rCalendar": "Kalendarz na kolejne 30 dni", "rMore": "Pierwsze 100 operacji", "rArchived": "Konto zarchiwizowane", "rIncome": "Przychód", "rExpense": "Wydatek", "rEstimate": "Szacunek według aktualnego kursu"});
+const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.3.0-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
-let D={v:VER,budgets:[],goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
+let D={v:VER,recurring:[],budgets:[],goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
 let imp=null,impText='',askDel=false,askFresh=false,askRs='',updReady=false;
 const blank=()=>({amt:'',note:'',date:tod(),cat:'',cur:'',bid:0,rate:'',from:0,to:0,recv:'',fee:''});
@@ -130,7 +133,7 @@ function norm(d, salvage=false){
     const ins=rows.filter(x=>x.type==='tin'),outs=rows.filter(x=>x.type==='tout'),fees=rows.filter(x=>x.type==='out'&&x.cat==='fee');
     if(badGroups.has(gid)||ins.length!==1||outs.length!==1||fees.length>1||rows.length!==2+fees.length||ins[0].bid===outs[0].bid||ins[0].date!==outs[0].date||fees.some(x=>x.bid!==outs[0].bid||x.date!==outs[0].date)){if(!salvage)throw Error('invalid transfer');badGroups.add(gid);for(const x of rows)reject(original.get(x.id),'invalid transfer group');}
   }
-  return {bals,goals:normGoals(d.goals,bals),budgets:normBudgets(d.budgets),tx:tx.filter(x=>!(isTransferType(x.type)&&!x.gid)&&!badGroups.has(x.gid)),quarantine:q.concat(rejected),drop,act:alias.get(d.act)||d.act};
+  return {bals,goals:normGoals(d.goals,bals),budgets:normBudgets(d.budgets),recurring:normRecurring(d.recurring,bals,alias),tx:tx.filter(x=>!(isTransferType(x.type)&&!x.gid)&&!badGroups.has(x.gid)),quarantine:q.concat(rejected),drop,act:alias.get(d.act)||d.act};
 }
 let raw=null,o={},LOCK='',storeOK=true;
 try{raw=localStorage.getItem(K)}catch(e){storeOK=false;LOCK='corrupt'}
@@ -140,7 +143,7 @@ if(!LOCK&&Number.isInteger(o.v)&&o.v>VER)LOCK='newer';
 if(raw&&!LOCK&&(!Array.isArray(o.tx)||!Array.isArray(o.bals)||o.tx.length>200000||o.bals.length>500))LOCK='corrupt';
 if(LOCK)o={};
 const metaDef=()=>({created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''});
-const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4}),4:x=>Object.assign(x,{v:5,quarantine:x.quarantine??[]}),5:x=>Object.assign(x,{v:6,goals:x.goals??[]}),6:x=>Object.assign(x,{v:7,budgets:x.budgets??[]})};
+const MIG={1:x=>Object.assign(x,{v:2}),2:x=>Object.assign(x,{v:3,meta:(x.meta&&typeof x.meta==='object')?x.meta:metaDef()}),3:x=>Object.assign(x,{v:4}),4:x=>Object.assign(x,{v:5,quarantine:x.quarantine??[]}),5:x=>Object.assign(x,{v:6,goals:x.goals??[]}),6:x=>Object.assign(x,{v:7,budgets:x.budgets??[]}),7:x=>Object.assign(x,{v:8,recurring:x.recurring??[]})};
 function migrate(x){let v=Number.isInteger(x.v)&&x.v>=1?x.v:1;if(v>VER)throw new Error('newer');while(v<VER){x=MIG[v](x);v=x.v}return x}
 let migFrom=0;
 if(!LOCK){
@@ -159,7 +162,7 @@ const normalizeRt=r=>r&&r.src==='live'&&typeof r.ts==='string'&&Number.isFinite(
 D.rt=normalizeRt(D.rt);
 if(!D.meta||typeof D.meta!=='object'||Array.isArray(D.meta))D.meta=metaDef();
 ['created','lastExport','snapDay','snooze'].forEach(k=>{if(typeof D.meta[k]!=='string'||(D.meta[k]&&!validDate(D.meta[k].slice(0,10))))D.meta[k]=''});
-{try{const n=norm(D,true);if(raw&&n.drop){const kk=K+'-pre-quarantine';localStorage.setItem(kk,raw);if(localStorage.getItem(kk)!==raw)throw Error('backup')};D.bals=n.bals;D.goals=n.goals;D.budgets=n.budgets;D.tx=n.tx;D.quarantine=n.quarantine;D.act=n.act;dropped=n.drop}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.goals=[];D.budgets=[];D.tx=[]}}
+{try{const n=norm(D,true);if(raw&&n.drop){const kk=K+'-pre-quarantine';localStorage.setItem(kk,raw);if(localStorage.getItem(kk)!==raw)throw Error('backup')};D.bals=n.bals;D.goals=n.goals;D.budgets=n.budgets;D.recurring=n.recurring;D.tx=n.tx;D.quarantine=n.quarantine;D.act=n.act;dropped=n.drop}catch(e){LOCK='corrupt';const n=norm({bals:[],tx:[]});D.bals=n.bals;D.goals=[];D.budgets=[];D.recurring=[];D.tx=[]}}
 D.v=VER;if(D.view!=='sep')D.view='all';if(!CUR[D.cur])D.cur='UAH';
 if(!D.bals.some(b=>b.id===D.act))D.act=D.bals[0].id;
 function saveD(){
@@ -566,7 +569,7 @@ function tabSet(){
 /* ---- резервне копіювання, CSV, імпорт ---- */
 const hash53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
 function makeBackup(){
-  const data={v:VER,budgets:D.budgets,goals:D.goals,quarantine:D.quarantine,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
+  const data={v:VER,recurring:D.recurring,budgets:D.budgets,goals:D.goals,quarantine:D.quarantine,tx:D.tx,bals:D.bals,act:D.act,view:D.view,cur:D.cur,meta:D.meta,rates:D.rates,rt:D.rt};
   return JSON.stringify({format:'r-budget-backup',schema:VER,app:APP_VER,exported:new Date().toISOString(),sum:hash53(JSON.stringify(data)),data});
 }
 function parseBackup(text){
@@ -594,12 +597,12 @@ function parseBackup(text){
 function applyImport(r){
   try{const prev=localStorage.getItem(K);const snapshot=JSON.stringify({at:new Date().toISOString(),data:prev||JSON.stringify(D)});localStorage.setItem(K+'-pre-restore',snapshot);if(localStorage.getItem(K+'-pre-restore')!==snapshot)throw Error('backup')}catch(e){toast(t('saveErr'));return false}
   const old={...D},lock=LOCK,n=r.n;
-  LOCK='';D.bals=n.bals;D.goals=n.goals;D.budgets=n.budgets;D.tx=n.tx;D.quarantine=n.quarantine;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
+  LOCK='';D.bals=n.bals;D.goals=n.goals;D.budgets=n.budgets;D.recurring=n.recurring;D.tx=n.tx;D.quarantine=n.quarantine;D.act=(n.bals.find(z=>z.id===n.act)||n.bals[0]).id;D.view=r.data.view==='sep'?'sep':'all';
   D.cur=CUR[r.data.cur]?r.data.cur:'UAH';D.rates=rateSet(r.data.rates||D.rates);D.rt=normalizeRt(r.data.rt||D.rt);
   D.meta={...metaDef(),...r.data.meta};for(const k of Object.keys(metaDef()))if(typeof D.meta[k]!=='string'||(D.meta[k]&&!validDate(D.meta[k].slice(0,10))))D.meta[k]='';
   D.meta.snapDay=tod();
   if(!saveD()){Object.assign(D,old);LOCK=lock;return false}
-  ds=0;editId=null;editG=null;draft=blank();goalEdit=0;budgetEdit=0;
+  ds=0;editId=null;editG=null;draft=blank();goalEdit=0;budgetEdit=0;recEdit=0;
   return true;
 }
 function dl(name,mime,content){
@@ -701,23 +704,71 @@ function tabBudgets(){
   return `<p class="lbl">${t('bExplain')}</p><div class="card"><label for="bfilter">${t('bMonth')}</label><input id="bfilter" type="month" min="1990-01" max="2100-12" value="${budgetMonth}"></div>${cards||`<p>${t('bEmpty')}</p>`}${form}`;
 }
 
+
+function normRecurring(value,bals,alias=new Map()){
+  if(value===undefined)return [];
+  if(!Array.isArray(value)||value.length>1000)throw Error('invalid recurring');
+  const ids=new Set(),bm=new Map(bals.map(b=>[b.id,b]));
+  return value.map(r=>{const b=r&&bm.get(alias.get(r.bid)||r.bid);
+    if(!b||!Number.isSafeInteger(r.id)||r.id<=0||ids.has(r.id)||typeof r.name!=='string'||!clean(r.name,60)||r.cur!==b.cur||!['in','out'].includes(r.type)||!(r.type==='in'?CI:CO).includes(r.cat)||!Number.isSafeInteger(r.amount)||r.amount<=0||r.amount>99999999999||!['daily','weekly','monthly','yearly'].includes(r.freq)||!validDate(r.next)||!Number.isInteger(r.anchor)||r.anchor<1||r.anchor>31||typeof r.paused!=='boolean'||typeof r.last!=='string'||(r.last&&(!validDate(r.last)||r.last>=r.next)))throw Error('invalid recurring rule');
+    ids.add(r.id);uids.add(r.id);return {id:r.id,bid:b.id,name:clean(r.name,60),cur:b.cur,type:r.type,cat:r.cat,amount:r.amount,freq:r.freq,next:r.next,anchor:r.anchor,paused:r.paused,last:r.last};});
+}
+function nextRecurring(date,freq,anchor){
+  if(freq==='daily'||freq==='weekly')return addDays(date,freq==='daily'?1:7);
+  const [y,m]=date.split('-').map(Number),d=new Date(y,m-1+(freq==='monthly'?1:12),1);
+  const end=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(anchor,end));return isoD(d);
+}
+let recEdit=0;
+function commitRecurring(next,tx=D.tx){const old=D.recurring,oldTx=D.tx;D.recurring=next;D.tx=tx;if(!saveD()){D.recurring=old;D.tx=oldTx;return false}return true}
+function saveRecurring(input,id=0){
+  const old=D.recurring.find(r=>r.id===id),b=D.bals.find(b=>b.id===Number(input.bid)),amount=parseMoney(input.amount,false),name=clean(input.name,60),{type,cat,freq,next}=input;
+  if((id&&!old)||!b||b.ar||!name||!amount||amount<=0||!['in','out'].includes(type)||!(type==='in'?CI:CO).includes(cat)||!['daily','weekly','monthly','yearly'].includes(freq)||!validDate(next)||(old?.last&&next<=old.last)||(!old&&D.recurring.length>=1000)){toast(t('rInvalid'));return false}
+  const r={id:old?old.id:uid(),bid:b.id,name,cur:b.cur,type,cat,amount,freq,next,anchor:old&&old.next===next&&old.freq===freq?old.anchor:Number(next.slice(8)),paused:old?.paused||false,last:old?.last||''};
+  return commitRecurring(old?D.recurring.map(x=>x.id===id?r:x):D.recurring.concat(r));
+}
+function processRecurring(id,date,skip=false){
+  const r=D.recurring.find(x=>x.id===id),b=r&&D.bals.find(x=>x.id===r.bid);
+  if(!r||!b||r.paused||r.next!==date||date>tod()||(!skip&&b.ar)){toast(t('rInvalid'));return false}
+  const next=nextRecurring(date,r.freq,r.anchor);if(!validDate(next)){toast(t('rInvalid'));return false}
+  let tx=D.tx;
+  if(!skip){const now=Date.now(),x={id:uid(),bid:b.id,type:r.type,a:r.amount,cur:r.cur,cat:r.cat,note:r.name,date,rate:1,eq:r.amount,ap:false,rs:'snap',c:now,e:now,gid:0,trate:0,trs:'snap'};
+    x.fx=freezeFx(x,b);x.fxApprox=date!==tod()||D.rt.src!=='live';try{for(const c of CK)conv(x.a,x.fx[c])}catch(e){toast(t('rInvalid'));return false}tx=D.tx.concat(x);}
+  return commitRecurring(D.recurring.map(x=>x.id===id?{...x,next,last:date}:x),tx);
+}
+function recurringOccurrences(from,to){const rows=[];for(const r of D.recurring){if(r.paused||D.bals.find(b=>b.id===r.bid)?.ar)continue;let d=r.next;
+  // Jump close to the window for old daily/weekly schedules, preserving recurrence.
+  if(d<from&&['daily','weekly'].includes(r.freq)){const gap=Math.floor((Date.parse(from+'T00:00:00Z')-Date.parse(d+'T00:00:00Z'))/86400000),step=r.freq==='daily'?1:7;d=addDays(d,Math.floor(gap/step)*step)}
+  for(let i=0;i<1400&&d<=to&&validDate(d);i++){if(d>=from)rows.push({r,date:d});d=nextRecurring(d,r.freq,r.anchor)}
+  }return rows.sort((a,b)=>a.date.localeCompare(b.date)||a.r.id-b.r.id)}
+function recurringForecast(){const [y,m]=tod().split('-').map(Number),from=isoD(new Date(y,m,1)),to=isoD(new Date(y,m+1,0)),cur=dcur(),rows=recurringOccurrences(from,to);let inc=0,out=0;for(const {r} of rows){const a=cvr(r.amount,r.cur,cur);if(r.type==='in')inc+=a;else out+=a}return {from,to,cur,inc,out}}
+function recLink(){return `<button class="sec" style="margin-bottom:12px" data-a="tab" data-t="recurring">🔁 ${t('recurring')} (${D.recurring.length})</button>`}
+function tabRecurring(){
+  const r=D.recurring.find(x=>x.id===recEdit),opts=(items,sel,label)=>items.map(x=>`<option value="${x}" ${x===sel?'selected':''}>${label(x)}</option>`).join(''),accounts=D.bals.filter(b=>!b.ar),freqs=['daily','weekly','monthly','yearly'],fl=x=>t({daily:'rDaily',weekly:'rWeekly',monthly:'rMonthly',yearly:'rYearly'}[x]),type=r?.type||'out';
+  const form=`<div class="card"><h3>${t(r?'rEdit':'rNew')}</h3><label for="rn">${t('rName')}</label><input id="rn" maxlength="60" value="${esc(r?.name||'')}"><label for="rb">${t('rAccount')}</label><select id="rb">${opts(accounts.map(b=>b.id),r?.bid||D.act,x=>{const b=accounts.find(b=>b.id===x);return esc(bn(b))+' · '+b.cur})}</select><label for="rtype">${t('rType')}</label><select id="rtype">${opts(['out','in'],type,x=>t(x==='in'?'rIncome':'rExpense'))}</select><label for="rcat">${t('rCategory')}</label><select id="rcat">${opts(type==='in'?CI:CO,r?.cat||'other',cn)}</select><label for="ramt">${t('rAmount')}</label><input id="ramt" inputmode="decimal" value="${r?(r.amount/100).toFixed(2):''}"><label for="rfreq">${t('rFreq')}</label><select id="rfreq">${opts(freqs,r?.freq||'monthly',fl)}</select><label for="rnext">${t('rNext')}</label><input id="rnext" type="date" value="${r?.next||tod()}"><button class="main" data-a="rsave" ${accounts.length?'':'disabled'}>${t('save')}</button>${r?`<button class="sec" data-a="rcancel">${t('cancel')}</button>`:''}</div>`;
+  const z=recurringForecast(),rows=recurringOccurrences(tod(),addDays(tod(),29));
+  const forecast=`<div class="card"><h3>${t('rForecast')}</h3><p>${z.from.slice(0,7)} · ${t('rEstimate')}</p><p>${t('rIncome')}: ${fm(z.inc,z.cur)}</p><p>${t('rExpense')}: ${fm(z.out,z.cur)}</p></div><div class="card"><h3>${t('rCalendar')}</h3>${rows.slice(0,100).map(({r,date})=>`<p>${date} · ${esc(r.name)} · ${r.type==='in'?'+':'−'}${fm(r.amount,r.cur)}</p>`).join('')||'—'}${rows.length>100?`<p>${t('rMore')}</p>`:''}</div>`;
+  const cards=D.recurring.slice().sort((a,b)=>a.next.localeCompare(b.next)).map(r=>{const b=D.bals.find(b=>b.id===r.bid),due=r.next<=tod()&&!r.paused;return `<div class="card"><h3>${esc(r.name)}</h3><p>${esc(bn(b))} · ${fl(r.freq)} · ${r.type==='in'?'+':'−'}${fm(r.amount,r.cur)}</p><p>${t('rNext')}: ${r.next} ${r.paused?' · '+t('rPaused'):due?' · '+t('rDue'):''}${b.ar?' · '+t('rArchived'):''}</p>${due?`<div class="qa"><button data-a="rconfirm" data-id="${r.id}" data-v="${r.next}" ${b.ar?'disabled':''}>${t('rConfirm')}</button><button data-a="rskip" data-id="${r.id}" data-v="${r.next}">${t('rSkip')}</button></div>`:''}<div class="qa"><button data-a="redit" data-id="${r.id}">${t('edit')}</button><button data-a="rpause" data-id="${r.id}">${t(r.paused?'rResume':'rPause')}</button><button data-a="rdel" data-id="${r.id}">${t('del')}</button></div></div>`}).join('');
+  return `<p class="lbl">${t('rExplain')}</p>${forecast}${cards||`<p>${t('rEmpty')}</p>`}${form}`;
+}
+
 function render(){
   if(LOCK){renderLock();return}
   document.documentElement.lang=ST.lang;
   const b=B(),[y,m]=ym.split('-').map(Number);
   let h=warnBar();
-  if(tab==='budgets')h+=`<div class="ptitle">${t('budgets')}</div>`;
+  if(tab==='recurring')h+=`<div class="ptitle">${t('recurring')}</div>`;
+  else if(tab==='budgets')h+=`<div class="ptitle">${t('budgets')}</div>`;
   else if(tab==='goals')h+=`<div class="ptitle">${t('goals')}</div>`;
   else if(tab==='set')h+=`<div class="ptitle">${t('set')}</div>`;
   else if(tab!=='home'&&tab!=='ana')h+=`<button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><div class="mnav"><button class="ib" data-a="prev" aria-label="${t('prevP')}">‹</button><b>${new Date(y,m-1,1).toLocaleDateString(LOC[ST.lang],{month:'long',year:'numeric'})}</b><button class="ib" data-a="next" aria-label="${t('nextP')}">›</button></div>`;
-  h+={bal:()=>tabBal(),home:()=>goalLink()+budgetLink()+tabDash(),budgets:tabBudgets,goals:tabGoals,ana:()=>tabAna(),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:()=>tabSet()+goalLink()+budgetLink()}[tab]();
+  h+={bal:()=>tabBal(),home:()=>goalLink()+budgetLink()+recLink()+tabDash(),budgets:tabBudgets,recurring:tabRecurring,goals:tabGoals,ana:()=>tabAna(),add:()=>tabAdd(b),tbl:()=>tabTbl(b),set:()=>tabSet()+goalLink()+budgetLink()+recLink()}[tab]();
   $('#app').innerHTML=h;
   if(tab==='set'&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(v=>{const e=$('#pst');if(e)e.textContent=t(v?'yes':'no')}).catch(()=>{});
-  $('#app').classList[['home','ana','bal','tbl','set','goals','budgets'].includes(tab)?'add':'remove']('wide');
+  $('#app').classList[['home','ana','bal','tbl','set','goals','budgets','recurring'].includes(tab)?'add':'remove']('wide');
   const ap=$('#app');if(tab!==lastTab){ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');lastTab=tab;setTimeout(()=>ap.classList.remove('anim'),1300)}
   if(document.querySelectorAll)document.querySelectorAll('#app [data-a]:not(button)').forEach(e=>{e.setAttribute('tabindex','0');e.setAttribute('role','button')});
   const nx={auto:'light',light:'dark',dark:'auto'}[ST.theme];
-  $('#nav').innerHTML=`<div class="nbrand"><img src="icon-192.png" alt="" width="36" height="36"><b>R Бюджет</b></div>`+['home','bal','add','ana','set'].map(k=>`<button data-a="tab" data-t="${k}" class="${tab===k||(k==='bal'&&tab==='tbl')||(k==='home'&&['goals','budgets'].includes(tab))?'on':''}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t(k==='bal'?'nb':k)}</button>`).join('')+`<div class="nfoot"><button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><button class="tsw" data-a="theme" data-v="${nx}">${{auto:'🌓',light:'☀️',dark:'🌙'}[ST.theme]} ${t('theme')}: ${t({auto:'tA',light:'tL',dark:'tD'}[ST.theme])}</button></div>`;
+  $('#nav').innerHTML=`<div class="nbrand"><img src="icon-192.png" alt="" width="36" height="36"><b>R Бюджет</b></div>`+['home','bal','add','ana','set'].map(k=>`<button data-a="tab" data-t="${k}" class="${tab===k||(k==='bal'&&tab==='tbl')||(k==='home'&&['goals','budgets','recurring'].includes(tab))?'on':''}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t(k==='bal'?'nb':k)}</button>`).join('')+`<div class="nfoot"><button class="bchip" style="--bc:${b.color}" data-a="tab" data-t="bal"><i></i><span>${b.ic} ${esc(bn(b))}</span><em>${CUR[b.cur]}</em></button><button class="tsw" data-a="theme" data-v="${nx}">${{auto:'🌓',light:'☀️',dark:'🌙'}[ST.theme]} ${t('theme')}: ${t({auto:'tA',light:'tL',dark:'tD'}[ST.theme])}</button></div>`;
 }
 function txSheet(x,b){
   const f=x.cur!==b.cur,d=x.date;
@@ -822,7 +873,13 @@ document.addEventListener('click',e=>{
   if(e.target.classList&&e.target.classList.contains('ov')){closeM();return}
   const bt=e.target.closest('[data-a]');if(!bt)return;
   const a=bt.dataset.a,id=+bt.dataset.id,v=bt.dataset.v;
-  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;goalEdit=0;budgetEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}tab=bt.dataset.t;goalEdit=0;budgetEdit=0;recEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  else if(a==='rsave'){if(!saveRecurring({name:$('#rn').value,bid:$('#rb').value,type:$('#rtype').value,cat:$('#rcat').value,amount:$('#ramt').value,freq:$('#rfreq').value,next:$('#rnext').value},recEdit))return;recEdit=0;toast(t('saved'))}
+  else if(a==='redit'){recEdit=id}
+  else if(a==='rcancel'){recEdit=0}
+  else if(a==='rconfirm'||a==='rskip'){if(!window.confirm(t(a==='rconfirm'?'rConfirm':'rSkip')+' · '+v))return;if(!processRecurring(id,v,a==='rskip'))return;toast(t('saved'))}
+  else if(a==='rpause'){if(!commitRecurring(D.recurring.map(r=>r.id===id?{...r,paused:!r.paused}:r)))return}
+  else if(a==='rdel'){if(!window.confirm(t('rDelete')))return;if(!commitRecurring(D.recurring.filter(r=>r.id!==id)))return;recEdit=0}
   else if(a==='bsave'){const month=$('#bmonth').value;if(!saveBudget({month,cat:$('#bcat').value,cur:$('#bcur').value,limit:$('#blimit').value},budgetEdit))return;budgetMonth=month;budgetEdit=0;toast(t('saved'))}
   else if(a==='bedit'){budgetEdit=id}
   else if(a==='bcancel'){budgetEdit=0}
@@ -877,11 +934,12 @@ document.addEventListener('click',e=>{
     grabM();const ini=parseMoney(M.init.trim()||'0',true);
     if(ini===null){toast(t('badAmt'));return}
     const nm=clean(M.name,30)||(t('bnew')+' '+(D.bals.length+1));
-    if(M.id){const x=D.bals.find(z=>z.id===M.id);if(x){if(nm!==bn(x)){x.name=nm;x.dn=0}if(!D.tx.some(z=>z.bid===x.id)&&!D.goals.some(g=>g.bid===x.id))x.cur=M.cur;x.color=M.color;x.init=ini;if(TYPES.includes(M.ty)&&!(M.ty==='credit'&&D.goals.some(g=>g.bid===x.id)))x.ty=M.ty;x.ic=ICONS.includes(M.ic)?M.ic:TIC[x.ty]}}
+    if(M.id){const x=D.bals.find(z=>z.id===M.id);if(x){if(nm!==bn(x)){x.name=nm;x.dn=0}if(!D.tx.some(z=>z.bid===x.id)&&!D.goals.some(g=>g.bid===x.id)&&!D.recurring.some(r=>r.bid===x.id))x.cur=M.cur;x.color=M.color;x.init=ini;if(TYPES.includes(M.ty)&&!(M.ty==='credit'&&D.goals.some(g=>g.bid===x.id)))x.ty=M.ty;x.ic=ICONS.includes(M.ic)?M.ic:TIC[x.ty]}}
     else{const nb={id:uid(),name:nm,cur:M.cur,color:M.color,init:ini,dn:0,ty:TYPES.includes(M.ty)?M.ty:'bank',ic:ICONS.includes(M.ic)?M.ic:TIC[TYPES.includes(M.ty)?M.ty:'bank'],ar:0};D.bals.push(nb);D.act=nb.id;D.cur=nb.cur}
     saveD();closeM();
   }
   else if(a==='mdel'){
+    if(D.recurring.some(r=>r.bid===M.id)){toast(t('rBlock'));return}
     if(D.goals.some(g=>g.bid===M.id)){toast(t('gBlock'));return}
     if(askb===M.id){
       const gone=new Set(D.tx.filter(z=>z.bid===M.id&&z.gid).map(z=>z.gid));
@@ -994,13 +1052,13 @@ document.addEventListener('click',e=>{
   else if(a==='rcNew'){
     if(!askFresh){askFresh=true;render();return}
     askFresh=false;try{const kk=K+'-corrupt-'+Date.now();localStorage.setItem(kk,raw||'');if(localStorage.getItem(kk)!==(raw||''))throw Error('backup')}catch(err){toast(t('saveErr'));return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];D.budgets=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];D.budgets=[];D.recurring=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;D.meta=metaDef();LOCK='';saveD();
   }
   else if(a==='delall'){
     if(!askDel){askDel=true;render();return}
     askDel=false;
     try{localStorage.setItem(K+'-pre-restore',JSON.stringify({at:new Date().toISOString(),data:JSON.stringify(D)}))}catch(err){toast(t('saveErr'));render();return}
-    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];D.budgets=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
+    const nb=norm({bals:[],tx:[]});D.bals=nb.bals;D.goals=[];D.budgets=[];D.recurring=[];goalEdit=0;D.tx=[];D.quarantine=[];D.act=D.bals[0].id;ds=0;editId=null;editG=null;draft=blank();if(saveD())toast(t('delDone'));
   }
   else if(a==='rsnooze'){D.meta.snooze=addDays(tod(),7);saveD()}
   else if(a==='checkupdate'){checkAppUpdate(true);return}
@@ -1016,6 +1074,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('pointermove',chartHit);
 document.addEventListener('pointerdown',chartHit);
 document.addEventListener('change',e=>{
+  if(e.target.id==='rtype'){const c=$('#rcat');if(c)c.innerHTML=(e.target.value==='in'?CI:CO).map(x=>`<option value="${x}">${cn(x)}</option>`).join('');return}
   if(e.target.id==='bfilter'){if(validMonth(e.target.value)){budgetMonth=e.target.value;budgetEdit=0;render()}return}
   if(e.target.id==='ifile'){
     const f=e.target.files&&e.target.files[0];if(!f)return;
