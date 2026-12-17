@@ -115,13 +115,14 @@ test('Navigation: More no longer draws a forward chevron',()=>{
   assert.match(css,/\.page-back\{[^}]*min-height:44px/);
 });
 
-function gesture(a,{dx=-100,dy=0,x=180,excluded=false,multi=false,cancel=false,verticalFirst=false}={}){
+function gesture(a,{dx=-100,dy=0,x=180,excluded=false,scrolling=false,button=false,multi=false,cancel=false,verticalFirst=false,jitter=false}={}){
   const pt=(x,y)=>({identifier:1,clientX:x,clientY:y});
-  const target={closest:s=>s==='#app'?{}:excluded?{}:null};
+  const target={closest:s=>s==='#app'?{}:s==='.tw,.bw,.hs2'?(scrolling?{scrollWidth:300,clientWidth:100}:null):excluded?{}:button&&s.includes('button')?{}:null};
   let prevented=0;
   const fire=(type,touches,changedTouches=[])=>a.handlers[type]({target,touches,changedTouches,cancelable:true,preventDefault(){prevented++}});
   fire('touchstart',multi?[pt(x,200),{identifier:2,clientX:200,clientY:200}]:[pt(x,200)]);
   if(verticalFirst)fire('touchmove',[pt(x+1,225)]);
+  if(jitter)fire('touchmove',[pt(x+3,210)]);
   fire('touchmove',[pt(x+dx/2,200+dy/2)]);
   if(cancel)fire('touchcancel',[]);
   fire('touchend',[],[pt(x+dx,200+dy)]);
@@ -146,7 +147,7 @@ test('Swipe: right returns from every More subpage to More, left does not naviga
 });
 test('Swipe: protects vertical scrolling, short and diagonal motions, interactive areas, system edge, multitouch and cancelled gestures',()=>{
   const a=boot();
-  for(const o of [{dx:10},{dx:25,dy:110},{dx:100,dy:100},{excluded:true},{x:8},{multi:true},{cancel:true},{verticalFirst:true}]){
+  for(const o of [{dx:10},{dx:25,dy:110},{dx:100,dy:100},{excluded:true},{x:3},{scrolling:true},{multi:true},{cancel:true},{verticalFirst:true}]){
     assert.equal(gesture(a,o),o.cancel?1:0);assert.equal(a.run('tab'),'home');
   }
 });
@@ -162,4 +163,19 @@ test('Swipe: does not leave transaction entry, edit forms, modals, import or rec
     ["tab='home';imp=null;LOCK='corrupt'","home"]
   ]){a.run(setup);gesture(a,{dx:100});gesture(a);assert.equal(a.run('tab'),tab)}
   assert.equal(a.run('draft.amt'),'123');
+});
+test('Swipe: shorter gestures, finger jitter and starts on ordinary buttons',()=>{
+  const a=boot();
+  assert.ok(gesture(a,{dx:-56,dy:12,button:true,jitter:true})>0);
+  assert.equal(a.run('tab'),'bal');
+  assert.ok(gesture(a,{dx:-70,dy:34})>0);
+  assert.equal(a.run('tab'),'ana');
+  a.click('tab',{t:'more'});a.click('tab',{t:'set'});
+  assert.ok(gesture(a,{dx:56,dy:10,button:true})>0);
+  assert.equal(a.run('tab'),'more');
+});
+test('Swipe: CSS preserves vertical scroll, pinch zoom and native scroller gestures',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');
+  assert.match(css,/#app\{touch-action:pan-y pinch-zoom\}/);
+  assert.match(css,/\.tw,\.bw,\.hs2\{touch-action:pan-x pan-y pinch-zoom\}/);
 });

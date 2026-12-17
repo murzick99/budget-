@@ -244,3 +244,7 @@ textarea{resize:vertical}
   #nav .nfoot{padding-top:12px}
   .quick-nav{display:none}
 }
+
+/* Swipe navigation: reserve horizontal gestures while retaining vertical scroll and zoom. */
+#app{touch-action:pan-y pinch-zoom}
+.tw,.bw,.hs2{touch-action:pan-x pan-y pinch-zoom}

@@ -138,3 +138,9 @@ Monthly and category expense limits, five currencies, budget history, daily allo
 - Add remains a separate button to protect transaction drafts. Gestures ignore active editing, modals, inputs, horizontal scrollers, charts, system edges, multitouch and vertical scrolling.
 - No changes to the layout, financial calculations, or schema 8.
 - 69/69 automated checks (including simulated touch events); real iPhone Safari / PWA gesture behavior still requires device testing.
+
+## 2.3.6-rc.1 — swipe reliability correction
+- Reserve horizontal touch gestures in the app while preserving vertical scroll and pinch zoom; allow ordinary buttons and cards to be swipe start areas.
+- Accept shorter horizontal motions and minor initial vertical jitter. Exclude inputs, charts, active editing and genuinely horizontally scrollable areas.
+- No visual redesign or financial logic changes. Schema 8 unchanged.
+- 71/71 Node.js tests passed, including simulated touch gestures. Physical iPhone testing still pending.
