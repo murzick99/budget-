@@ -1,12 +1,3 @@
-# 2.3.2-rc.1 — компактний інтерфейс і доступність
-
-- Головна сторінка показує поточний капітал, рахунки та останні операції. Інші валюти розгортаються за потреби; блоки можна налаштувати. Детальний огляд доходів, витрат, відсотків і графіків перенесено в «Аналітика → Огляд за період».
-- Стримана нейтральна палітра, приглушені акценти, менш помітна кнопка додавання; збережено світлу, темну та системну теми.
-- Кнопка «Назад» повертає з вкладених розділів до попереднього екрана; окремі кнопки для всіх рахунків, усіх операцій та налаштувань.
-- Локальні налаштування доступності: три розміри тексту, підвищений контраст, зменшення анімацій, видимий фокус, збільшені цілі натискання, покращення семантики та клавіатурної навігації.
-- Збережено схему 8 та попередню фінансову логіку. Налаштування інтерфейсу в `rb-set` не змінюють фінансові записи. Немає нових залежностей.
-- 69/69 автоматичних тестів Node.js; фізичні пристрої та допоміжні технології не протестовано. Браузерна перевірка заблокована політикою середовища.
-
 # 2.2.0-rc.1
 
 Monthly and category expense limits, five currencies, budget history, daily allowance, 80% warnings, schema 7 and 52 automated tests.
@@ -134,3 +125,9 @@ Monthly and category expense limits, five currencies, budget history, daily allo
 - Translated navigation in Ukrainian, Polish and English; existing themes retained.
 - Schema remains 8; financial calculations and stored data format unchanged.
 - 62 Node.js tests passed; browser tests blocked by local environment.
+
+## 2.3.3-rc.1 — navigation-only correction
+- Restores the 2.3.1 interface and removes chevrons from the More menu.
+- Adds a translated Back button above the content on Budgets, Goals, Payments, Transactions and Settings. From More, it returns to More; direct shortcuts return to their source primary screen.
+- Preserves colors, cards, charts, account/transaction functionality and schema 8.
+- 65/65 Node.js tests passed; live browser test unavailable (Chromium executable missing).
