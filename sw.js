@@ -1,5 +1,5 @@
 /* R Budget: versioned offline shell, atomic installation. */
-const V='2.3.3-rc.1',C='rb-'+V;
+const V='2.3.5-rc.1',C='rb-'+V;
 const A=['./','index.html','theme.js?v='+V,'style.css?v='+V,'app.js?v='+V,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const base=self.registration.scope;
 const shell=new Map(A.map(p=>{const u=new URL(p,base),k=new URL(u);k.search='';return [k.href,u.href]}));
