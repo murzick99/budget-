@@ -18,7 +18,7 @@ function boot(seed,options={}){
   function acc(name,cur,init=0){run(`D.bals.push({id:uid(),name:${JSON.stringify(name)},cur:${JSON.stringify(cur)},init:${init},dn:0,ty:'bank',color:COL[0],ic:'🏦',ar:0});D.act=D.bals.at(-1).id;saveD()`);return run('D.act')}
   function tx(bid,type,a,{cur,date,note='',rate='',cat=type==='in'?'salary':'food',edit=null}={}){run(`D.act=${bid};ft=${JSON.stringify(type)};tab='add';editId=${edit??'null'};editG=null;draft={...blank(),amt:${JSON.stringify(String(a))},cur:${JSON.stringify(cur||run('B().cur'))},date:${JSON.stringify(date||run('tod()'))},rate:${JSON.stringify(String(rate))},note:${JSON.stringify(note)},cat:${JSON.stringify(cat)},bid:${bid}}`);click('add');return run('D.tx.at(-1)?.id')}
   function transfer(from,to,amount,fee='',recv='',rate='',edit=null){run(`tab='add';ft='tr';editId=null;editG=${edit??'null'};draft={...blank(),from:${from},to:${to},amt:${JSON.stringify(String(amount))},fee:${JSON.stringify(String(fee))},recv:${JSON.stringify(String(recv))},rate:${JSON.stringify(String(rate))}}`);return run('saveTr()')}
-  return {run,get,click,acc,tx,transfer,store,els,attrs};
+  return {run,get,click,acc,tx,transfer,store,els,attrs,handlers};
 }
 const sample=()=>({v:3,bals:[{id:11,name:'A',cur:'PLN',init:100000}],tx:[{id:12,bid:11,type:'in',cur:'USD',a:10000,eq:40000,rate:4,date:'2026-10-01',cat:'salary'}],rates:{USD:40,EUR:50,GBP:60,PLN:10},act:11});
 
@@ -113,4 +113,53 @@ test('Navigation: More no longer draws a forward chevron',()=>{
   const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');
   assert.doesNotMatch(css,/\.more-item::after/);
   assert.match(css,/\.page-back\{[^}]*min-height:44px/);
+});
+
+function gesture(a,{dx=-100,dy=0,x=180,excluded=false,multi=false,cancel=false,verticalFirst=false}={}){
+  const pt=(x,y)=>({identifier:1,clientX:x,clientY:y});
+  const target={closest:s=>s==='#app'?{}:excluded?{}:null};
+  let prevented=0;
+  const fire=(type,touches,changedTouches=[])=>a.handlers[type]({target,touches,changedTouches,cancelable:true,preventDefault(){prevented++}});
+  fire('touchstart',multi?[pt(x,200),{identifier:2,clientX:200,clientY:200}]:[pt(x,200)]);
+  if(verticalFirst)fire('touchmove',[pt(x+1,225)]);
+  fire('touchmove',[pt(x+dx/2,200+dy/2)]);
+  if(cancel)fire('touchcancel',[]);
+  fire('touchend',[],[pt(x+dx,200+dy)]);
+  return prevented;
+}
+test('Swipe: primary screens in both directions, no wrap or Add action, stored data unchanged',()=>{
+  const a=boot(),before=a.run('JSON.stringify(D)');
+  gesture(a,{dx:100});assert.equal(a.run('tab'),'home');
+  for(const k of ['bal','ana','more']){assert.ok(gesture(a)>0);assert.equal(a.run('tab'),k)}
+  gesture(a);assert.equal(a.run('tab'),'more');
+  for(const k of ['ana','bal','home']){gesture(a,{dx:100});assert.equal(a.run('tab'),k)}
+  assert.equal(a.run('JSON.stringify(D)'),before);
+});
+test('Swipe: right returns from every More subpage to More, left does not navigate',()=>{
+  const a=boot();
+  for(const k of ['set','budgets','goals','recurring','tbl']){
+    a.click('tab',{t:'more'});a.click('tab',{t:k});
+    gesture(a);assert.equal(a.run('tab'),k);
+    assert.ok(gesture(a,{dx:110})>0);assert.equal(a.run('tab'),'more');
+  }
+  a.click('tab',{t:'home'});a.click('tab',{t:'goals'});gesture(a,{dx:100});assert.equal(a.run('tab'),'home');
+});
+test('Swipe: protects vertical scrolling, short and diagonal motions, interactive areas, system edge, multitouch and cancelled gestures',()=>{
+  const a=boot();
+  for(const o of [{dx:10},{dx:25,dy:110},{dx:100,dy:100},{excluded:true},{x:8},{multi:true},{cancel:true},{verticalFirst:true}]){
+    assert.equal(gesture(a,o),o.cancel?1:0);assert.equal(a.run('tab'),'home');
+  }
+});
+test('Swipe: does not leave transaction entry, edit forms, modals, import or recovery',()=>{
+  const a=boot();
+  for(const [setup,tab] of [
+    ["tab='add';draft.amt='123'","add"],
+    ["tab='goals';goalEdit=1","goals"],
+    ["tab='budgets';goalEdit=0;budgetEdit=1","budgets"],
+    ["tab='recurring';budgetEdit=0;recEdit=1","recurring"],
+    ["tab='home';recEdit=0;M={k:'bal'}","home"],
+    ["tab='set';M=null;imp={err:'Format'}","set"],
+    ["tab='home';imp=null;LOCK='corrupt'","home"]
+  ]){a.run(setup);gesture(a,{dx:100});gesture(a);assert.equal(a.run('tab'),tab)}
+  assert.equal(a.run('draft.amt'),'123');
 });

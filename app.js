@@ -32,7 +32,7 @@ Object.assign(T.pl,{"budgets": "Budżety", "bNew": "Nowy limit", "bEdit": "Edytu
 Object.assign(T.uk,{"recurring": "Регулярні платежі", "rNew": "Новий платіж", "rEdit": "Редагувати платіж", "rName": "Назва", "rAccount": "Рахунок", "rType": "Тип", "rAmount": "Сума (валюта рахунку)", "rNext": "Наступна дата", "rFreq": "Періодичність", "rDaily": "Щодня", "rWeekly": "Щотижня", "rMonthly": "Щомісяця", "rYearly": "Щороку", "rCategory": "Категорія", "rConfirm": "Підтвердити операцію", "rSkip": "Пропустити", "rPause": "Призупинити", "rResume": "Відновити", "rDelete": "Видалити правило? Записані операції залишаться.", "rInvalid": "Перевірте дані або дату", "rBlock": "Спочатку видаліть правила цього рахунку", "rExplain": "Заплановані платежі не змінюють баланс до підтвердження. Підтверджуйте лише фактичні операції.", "rEmpty": "Немає регулярних платежів", "rDue": "Очікує підтвердження", "rPaused": "Призупинено", "rForecast": "Прогноз наступного календарного місяця", "rCalendar": "Календар наступних 30 днів", "rMore": "Показано перші 100 операцій", "rArchived": "Рахунок архівовано", "rIncome": "Дохід", "rExpense": "Витрата", "rEstimate": "Оцінка за поточним курсом"});
 Object.assign(T.en,{"recurring": "Recurring payments", "rNew": "New payment", "rEdit": "Edit payment", "rName": "Name", "rAccount": "Account", "rType": "Type", "rAmount": "Amount (account currency)", "rNext": "Next date", "rFreq": "Frequency", "rDaily": "Daily", "rWeekly": "Weekly", "rMonthly": "Monthly", "rYearly": "Yearly", "rCategory": "Category", "rConfirm": "Confirm transaction", "rSkip": "Skip", "rPause": "Pause", "rResume": "Resume", "rDelete": "Delete rule? Posted transactions remain.", "rInvalid": "Check details or date", "rBlock": "Delete rules for this account first", "rExplain": "Scheduled payments do not affect balances until confirmed. Confirm actual transactions only.", "rEmpty": "No recurring payments", "rDue": "Awaiting confirmation", "rPaused": "Paused", "rForecast": "Forecast for next calendar month", "rCalendar": "Next 30 days calendar", "rMore": "First 100 occurrences shown", "rArchived": "Account archived", "rIncome": "Income", "rExpense": "Expense", "rEstimate": "Estimate at current exchange rates"});
 Object.assign(T.pl,{"recurring": "Płatności cykliczne", "rNew": "Nowa płatność", "rEdit": "Edytuj płatność", "rName": "Nazwa", "rAccount": "Konto", "rType": "Typ", "rAmount": "Kwota (waluta konta)", "rNext": "Następna data", "rFreq": "Częstotliwość", "rDaily": "Codziennie", "rWeekly": "Co tydzień", "rMonthly": "Co miesiąc", "rYearly": "Co rok", "rCategory": "Kategoria", "rConfirm": "Potwierdź operację", "rSkip": "Pomiń", "rPause": "Wstrzymaj", "rResume": "Wznów", "rDelete": "Usunąć regułę? Zapisane operacje pozostaną.", "rInvalid": "Sprawdź dane lub datę", "rBlock": "Najpierw usuń reguły tego konta", "rExplain": "Planowane płatności nie zmieniają salda do potwierdzenia. Potwierdzaj tylko faktyczne operacje.", "rEmpty": "Brak płatności cyklicznych", "rDue": "Oczekuje na potwierdzenie", "rPaused": "Wstrzymano", "rForecast": "Prognoza na następny miesiąc kalendarzowy", "rCalendar": "Kalendarz na kolejne 30 dni", "rMore": "Pierwsze 100 operacji", "rArchived": "Konto zarchiwizowane", "rIncome": "Przychód", "rExpense": "Wydatek", "rEstimate": "Szacunek według aktualnego kursu"});
-const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.3.3-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.3.5-rc.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
 let D={v:VER,recurring:[],budgets:[],goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
@@ -887,12 +887,65 @@ async function upd(man){
   }catch(e){}
   fin(null);
 }
+// Swipe and button navigation share the same state transitions.
+function navigateTab(next){
+  grab();
+  if(next!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}
+  if(SUB_TABS.includes(next)&&!SUB_TABS.includes(tab))subBack=tab;
+  tab=next;
+  if(typeof window.scrollTo==='function')window.scrollTo(0,0);
+  goalEdit=0;budgetEdit=0;recEdit=0;askR=false;askDel=false;askRs='';
+  if(tab!=='set'){imp=null;impText=''}
+}
+// The centre Add button is an action, not part of the swipe carousel:
+// never accidentally leave an in-progress transaction by swiping.
+const SWIPE_TABS=['home','bal','ana','more'];
+const SWIPE_EXCLUDE='button,a,input,select,textarea,label,[contenteditable],[role="button"],.tw,.bw,.hs2,.chart,#modal';
+let swipe=null;
+function canSwipe(){
+  return !LOCK&&!M&&tab!=='add'&&!editId&&!editG&&!goalEdit&&!budgetEdit&&!recEdit&&!askR&&!askDel&&!imp&&
+    !(document.activeElement?.matches?.('input,textarea,select,[contenteditable]'))&&
+    (SWIPE_TABS.includes(tab)||SUB_TABS.includes(tab));
+}
+function swipeDestination(dx){
+  if(SUB_TABS.includes(tab))return dx>0?subBack:null;
+  const i=SWIPE_TABS.indexOf(tab);
+  return i>=0?SWIPE_TABS[i+(dx<0?1:-1)]||null:null;
+}
+document.addEventListener('touchstart',e=>{
+  swipe=null;
+  if(!canSwipe()||e.touches.length!==1||!e.target.closest?.('#app')||e.target.closest(SWIPE_EXCLUDE))return;
+  const q=e.touches[0];
+  // Leave the system's edge gestures alone.
+  if(q.clientX<18||(window.innerWidth&&q.clientX>window.innerWidth-18))return;
+  swipe={id:q.identifier,x:q.clientX,y:q.clientY,tab,axis:''};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!swipe)return;
+  if(e.touches.length!==1||swipe.tab!==tab||!canSwipe()){swipe=null;return}
+  const q=e.touches[0];if(q.identifier!==swipe.id){swipe=null;return}
+  const dx=q.clientX-swipe.x,dy=q.clientY-swipe.y,ax=Math.abs(dx),ay=Math.abs(dy);
+  if(!swipe.axis&&Math.max(ax,ay)>=12)swipe.axis=ax>ay*1.5?'x':'y';
+  if(swipe.axis==='y'){swipe=null;return}
+  if(swipe.axis==='x'&&swipeDestination(dx)&&e.cancelable)e.preventDefault();
+},{passive:false});
+document.addEventListener('touchend',e=>{
+  const g=swipe;swipe=null;
+  if(!g||g.tab!==tab||!canSwipe()||e.touches.length!==0)return;
+  const q=Array.from(e.changedTouches).find(touch=>touch.identifier===g.id);if(!q)return;
+  const dx=q.clientX-g.x,dy=q.clientY-g.y;
+  if(g.axis==='y'||Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*1.6)return;
+  const target=swipeDestination(dx);if(!target)return;
+  if(e.cancelable)e.preventDefault();
+  navigateTab(target);render();renderModal();
+},{passive:false});
+document.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
 /* ---- події ---- */
 document.addEventListener('click',e=>{
   if(e.target.classList&&e.target.classList.contains('ov')){closeM();return}
   const bt=e.target.closest('[data-a]');if(!bt)return;
   const a=bt.dataset.a,id=+bt.dataset.id,v=bt.dataset.v;
-  if(a==='tab'){grab();if(bt.dataset.t!=='add'&&(editId||editG)){editId=null;editG=null;draft=blank();ft='out'}if(SUB_TABS.includes(bt.dataset.t)&&!SUB_TABS.includes(tab))subBack=tab;tab=bt.dataset.t;if(typeof window.scrollTo==='function')window.scrollTo(0,0);goalEdit=0;budgetEdit=0;recEdit=0;askR=false;askDel=false;askRs='';if(tab!=='set'){imp=null;impText=''}}
+  if(a==='tab'){navigateTab(bt.dataset.t)}
   else if(a==='rsave'){if(!saveRecurring({name:$('#rn').value,bid:$('#rb').value,type:$('#rtype').value,cat:$('#rcat').value,amount:$('#ramt').value,freq:$('#rfreq').value,next:$('#rnext').value},recEdit))return;recEdit=0;toast(t('saved'))}
   else if(a==='redit'){recEdit=id}
   else if(a==='rcancel'){recEdit=0}

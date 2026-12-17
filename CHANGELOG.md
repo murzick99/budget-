@@ -131,3 +131,10 @@ Monthly and category expense limits, five currencies, budget history, daily allo
 - Adds a translated Back button above the content on Budgets, Goals, Payments, Transactions and Settings. From More, it returns to More; direct shortcuts return to their source primary screen.
 - Preserves colors, cards, charts, account/transaction functionality and schema 8.
 - 65/65 Node.js tests passed; live browser test unavailable (Chromium executable missing).
+
+## 2.3.5-rc.1 — swipe navigation (based on installed 2.3.3)
+- Swipe left/right between Home, Accounts, Analytics and More, without wrapping.
+- Swipe right from a More subpage to its previous primary screen. Back buttons still work.
+- Add remains a separate button to protect transaction drafts. Gestures ignore active editing, modals, inputs, horizontal scrollers, charts, system edges, multitouch and vertical scrolling.
+- No changes to the layout, financial calculations, or schema 8.
+- 69/69 automated checks (including simulated touch events); real iPhone Safari / PWA gesture behavior still requires device testing.
