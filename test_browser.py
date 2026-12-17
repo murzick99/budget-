@@ -62,7 +62,7 @@ class BudgetTests(unittest.TestCase):
         nov=self.ev(f"calc(D.bals.find(b=>b.id==={a}),'2026-11','PLN').H")
         dec=self.ev(f"calc(D.bals.find(b=>b.id==={a}),'2026-12','PLN').H")
         self.assertEqual((nov['open'],nov['inc'],nov['out'],nov['close']), (100000,300000,200000,200000));self.assertEqual((dec['open'],dec['inc'],dec['out'],dec['close']), (200000,0,0,200000));self.assertAlmostEqual(nov['out']/nov['inc']*100,66.6667,places=3)
-        self.transaction('out',1500,'2026-12-01','PLN');self.transaction('in',1000,'2026-12-02','PLN');self.assertIn('150',self.page.locator('.kpis').inner_text());self.assertNotIn('Infinity',self.page.locator('#app').inner_text());self.assertEqual(self.ev('D.tx.length'),4)
+        self.transaction('out',1500,'2026-12-01','PLN');self.transaction('in',1000,'2026-12-02','PLN');self.nav('ana');self.click('[data-t="overview"]');self.assertIn('150',self.page.locator('.kpis').inner_text());self.assertNotIn('Infinity',self.page.locator('#app').inner_text());self.assertEqual(self.ev('D.tx.length'),4)
     def test_rates_history_rounding_and_reload(self):
         self.boot();a=self.account();self.transaction('in','10.01','2026-11-03','USD','4.1')
         before=self.ev(f"CK.map(c=>calc(D.bals.find(b=>b.id==={a}),'2026-11',c).H.inc)")
@@ -106,7 +106,7 @@ class BudgetTests(unittest.TestCase):
         self.boot();self.account();self.transaction('in',100,None,'PLN');self.transaction('out',150,None,'PLN')
         for width in (320,393,768,1366,2560):
             self.page.set_viewport_size({'width':width,'height':800})
-            for name in ('home','bal','add','ana','set','goals','budgets','recurring','tbl'):
+            for name in ('home','bal','add','ana','set','goals','budgets','recurring','tbl','allops'):
                 self.nav(name);self.assertLessEqual(self.ev('document.documentElement.scrollWidth'),width+1,f'{name} at {width}px')
         for lang in ('pl','en','uk'):
             self.nav('set');self.click(f'[data-a="lang"][data-v="{lang}"]');self.assertEqual(self.ev('document.documentElement.lang'),lang)
@@ -114,10 +114,25 @@ class BudgetTests(unittest.TestCase):
             self.click(f'#app [data-a="theme"][data-v="{theme}"]');self.assertEqual(self.ev('ST.theme'),theme)
         self.page.evaluate('navigator.serviceWorker.ready');self.page.wait_for_function('!!navigator.serviceWorker.controller')
         self.ctx.set_offline(True);self.page.reload();self.page.wait_for_function('!busy');self.assertEqual(self.ev('D.tx.length'),2);self.transaction('out',1,None,'PLN');self.assertEqual(self.ev('D.tx.length'),3);self.page.reload();self.page.wait_for_function('!busy');self.assertEqual(self.ev('D.tx.length'),3)
+    def test_compact_home_back_and_accessibility(self):
+        self.boot();self.account('Cash','PLN','1000');self.nav('home')
+        self.assertEqual(self.page.locator('.kpis').count(),0)
+        self.assertEqual(self.page.locator('#home-currencies').count(),0)
+        self.click('[data-a="fxToggle"]');self.assertEqual(self.page.locator('.home-fx-row').count(),4)
+        self.click('[data-a="fxToggle"]');self.assertEqual(self.page.locator('#home-currencies').count(),0)
+        self.page.set_viewport_size({'width':393,'height':852})
+        self.nav('set');self.click('[data-a="pref"][data-v="highContrast"]');self.click('[data-a="textSize"][data-v="xlarge"]')
+        self.assertEqual(self.ev('document.documentElement.dataset.textSize'),'xlarge')
+        self.click('[data-a="pref"][data-v="reduceMotion"]')
+        self.click('[data-a="back"]');self.assertEqual(self.ev('tab'),'more')
+        for name in ('budgets','goals','recurring','set','allops'):
+            self.click(f'#app [data-t="{name}"]');self.assertLessEqual(self.ev('document.documentElement.scrollWidth'),394)
+            self.click('[data-a="back"]');self.assertEqual(self.ev('tab'),'more')
+        self.nav('bal');self.click('[data-a="new"]');self.assertTrue(self.ev('document.querySelector("#app").inert'));self.page.keyboard.press('Escape');self.assertFalse(self.ev('document.querySelector("#app").inert'))
     def test_manifest_and_icons(self):
         self.boot();m=self.ev("async()=>await (await fetch('manifest.webmanifest')).json()")
         for icon in m['icons']:
             n=int(icon['sizes'].split('x')[0]);self.assertEqual(self.ev("async u=>{const i=new Image();i.src=u;await i.decode();return [i.naturalWidth,i.naturalHeight]}",icon['src']),[n,n])
-        self.page.evaluate('navigator.serviceWorker.ready');self.assertTrue(self.ev("async()=>{const c=await caches.open('rb-2.0.0-rc.2');return (await c.keys()).length===9}"))
+        self.page.evaluate('navigator.serviceWorker.ready');self.assertTrue(self.ev("async()=>{const c=await caches.open('rb-2.3.2-rc.1');return (await c.keys()).length===9}"))
 
 if __name__=='__main__':unittest.main(verbosity=2)
