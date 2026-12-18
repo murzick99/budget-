@@ -179,3 +179,31 @@ test('Swipe: CSS preserves vertical scroll, pinch zoom and native scroller gestu
   assert.match(css,/#app\{touch-action:pan-y pinch-zoom\}/);
   assert.match(css,/\.tw,\.bw,\.hs2\{touch-action:pan-x pan-y pinch-zoom\}/);
 });
+test('Store release: privacy and support page reachable from settings in all locales',()=>{
+  const a=boot(),before=a.run('JSON.stringify(D)');
+  for(const [lang,label] of [['uk','Конфіденційність і підтримка'],['en','Privacy and support'],['pl','Prywatność i pomoc']]){
+    a.click('lang',{v:lang});a.click('tab',{t:'set'});
+    const html=a.els['#app'].innerHTML;
+    assert.ok(html.includes('href="privacy.html#'+lang+'"'));
+    assert.ok(html.includes(label));
+    assert.ok(html.includes('2.4.1'));
+  }
+  assert.equal(a.run('D.v'),8);assert.equal(a.run('JSON.stringify(D)'),before);
+  const privacy=fs.readFileSync(path.join(__dirname,'privacy.html'),'utf8');
+  for(const l of ['uk','en','pl'])assert.ok(privacy.includes('id="'+l+'" lang="'+l+'"'));
+  assert.doesNotMatch(privacy,/<script\b/i);
+  assert.match(privacy,/https:\/\/github.com\/murzick99\/budget-\/issues/);
+});
+test('Brand: R Budget displayed consistently, PWA identity retained',()=>{
+  const a=boot(),before=a.run('JSON.stringify(D)');
+  for(const lang of ['uk','en','pl']){
+    a.click('lang',{v:lang});assert.match(a.els['#nav'].innerHTML,/<b>R Budget<\/b>/);
+  }
+  assert.equal(a.run('JSON.stringify(D)'),before);
+  const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'manifest.webmanifest'),'utf8'));
+  assert.equal(manifest.name,'R Budget');assert.equal(manifest.short_name,'R Budget');
+  assert.equal(manifest.id,'./');assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+  assert.match(html,/<title>R Budget<\/title>/);
+  assert.match(html,/name="apple-mobile-web-app-title" content="R Budget"/);
+});

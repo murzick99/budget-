@@ -144,3 +144,13 @@ Monthly and category expense limits, five currencies, budget history, daily allo
 - Accept shorter horizontal motions and minor initial vertical jitter. Exclude inputs, charts, active editing and genuinely horizontally scrollable areas.
 - No visual redesign or financial logic changes. Schema 8 unchanged.
 - 71/71 Node.js tests passed, including simulated touch gestures. Physical iPhone testing still pending.
+
+## 2.4.0 — Microsoft Store preparation
+- Based on the user-tested 2.3.6 navigation and swipe release; no financial or layout redesign.
+- Privacy and support page in Ukrainian, English and Polish, linked from Settings and included in offline cache.
+- Version alignment across app, HTML, service worker and recovery updater. Data schema 8 and manifest identity unchanged.
+- Store listing copy and submission guide supplied. Microsoft Store identity, screenshot capture, PWABuilder validation and Store certification still pending.
+
+## 2.4.1 — English brand name
+- Unified the displayed application name as R Budget in every language, including the PWA manifest, browser title, iOS home screen title, sidebar, sharing, privacy page and recovery updater.
+- App identity, scope, data schema 8, themes, icons, financial logic and navigation unchanged.
