@@ -1,6 +1,6 @@
 /* R Budget: versioned offline shell, atomic installation. */
-const V='2.4.1',C='rb-'+V;
-const A=['./','index.html','theme.js?v='+V,'style.css?v='+V,'app.js?v='+V,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','privacy.html'];
+const V='2.5.0',C='rb-'+V;
+const A=['./','index.html','welcome.js?v='+V,'theme.js?v='+V,'style.css?v='+V,'app.js?v='+V,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','privacy.html'];
 const base=self.registration.scope;
 const shell=new Map(A.map(p=>{const u=new URL(p,base),k=new URL(u);k.search='';return [k.href,u.href]}));
 self.addEventListener('install',e=>{

@@ -186,7 +186,7 @@ test('Store release: privacy and support page reachable from settings in all loc
     const html=a.els['#app'].innerHTML;
     assert.ok(html.includes('href="privacy.html#'+lang+'"'));
     assert.ok(html.includes(label));
-    assert.ok(html.includes('2.4.1'));
+    assert.ok(html.includes('2.5.0'));
   }
   assert.equal(a.run('D.v'),8);assert.equal(a.run('JSON.stringify(D)'),before);
   const privacy=fs.readFileSync(path.join(__dirname,'privacy.html'),'utf8');

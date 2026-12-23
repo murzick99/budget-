@@ -1,3 +1,9 @@
+# 2.5.0
+
+- First launch terms and privacy notice in Ukrainian, English and Polish. Local acknowledgement by policy version.
+- Daily snapshot download, keyboard focus, live notifications, reduced motion and reusable number formatters.
+- Schema 8 unchanged. Back up your records before updating. Include welcome.js in deployment.
+
 # 2.2.0-rc.1
 
 Monthly and category expense limits, five currencies, budget history, daily allowance, 80% warnings, schema 7 and 52 automated tests.

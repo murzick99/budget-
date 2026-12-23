@@ -248,3 +248,18 @@ textarea{resize:vertical}
 /* Swipe navigation: reserve horizontal gestures while retaining vertical scroll and zoom. */
 #app{touch-action:pan-y pinch-zoom}
 .tw,.bw,.hs2{touch-action:pan-x pan-y pinch-zoom}
+
+#welcome{width:min(460px,92vw);max-height:90dvh;padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--tx);box-shadow:var(--sh);line-height:1.55}
+#welcome::backdrop{background:var(--bg)}
+#welcome header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#welcome select{width:auto;margin-left:auto;max-width:100%}
+#welcome h1{font-size:1.55rem;margin:22px 0 8px}
+#welcome a{display:block;color:var(--acc);padding:10px 0;text-decoration:underline}
+#welcome label{display:flex;align-items:flex-start;gap:12px;font-size:1rem;color:inherit;margin-top:12px;cursor:pointer}
+#welcome input{appearance:auto;flex:none;width:22px;height:22px;margin:2px 0;accent-color:var(--acc)}
+#welcome button{min-height:46px;width:100%}
+#welcome button:disabled{opacity:.55;cursor:default}
+#welcome [role=alert]{color:var(--out)}
+:where(button,a,select,input,textarea,[role=button]):focus-visible{outline:3px solid var(--acc)!important;outline-offset:3px}
+#app:focus{outline:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

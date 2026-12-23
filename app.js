@@ -32,7 +32,7 @@ Object.assign(T.pl,{"budgets": "Budżety", "bNew": "Nowy limit", "bEdit": "Edytu
 Object.assign(T.uk,{"recurring": "Регулярні платежі", "rNew": "Новий платіж", "rEdit": "Редагувати платіж", "rName": "Назва", "rAccount": "Рахунок", "rType": "Тип", "rAmount": "Сума (валюта рахунку)", "rNext": "Наступна дата", "rFreq": "Періодичність", "rDaily": "Щодня", "rWeekly": "Щотижня", "rMonthly": "Щомісяця", "rYearly": "Щороку", "rCategory": "Категорія", "rConfirm": "Підтвердити операцію", "rSkip": "Пропустити", "rPause": "Призупинити", "rResume": "Відновити", "rDelete": "Видалити правило? Записані операції залишаться.", "rInvalid": "Перевірте дані або дату", "rBlock": "Спочатку видаліть правила цього рахунку", "rExplain": "Заплановані платежі не змінюють баланс до підтвердження. Підтверджуйте лише фактичні операції.", "rEmpty": "Немає регулярних платежів", "rDue": "Очікує підтвердження", "rPaused": "Призупинено", "rForecast": "Прогноз наступного календарного місяця", "rCalendar": "Календар наступних 30 днів", "rMore": "Показано перші 100 операцій", "rArchived": "Рахунок архівовано", "rIncome": "Дохід", "rExpense": "Витрата", "rEstimate": "Оцінка за поточним курсом"});
 Object.assign(T.en,{"recurring": "Recurring payments", "rNew": "New payment", "rEdit": "Edit payment", "rName": "Name", "rAccount": "Account", "rType": "Type", "rAmount": "Amount (account currency)", "rNext": "Next date", "rFreq": "Frequency", "rDaily": "Daily", "rWeekly": "Weekly", "rMonthly": "Monthly", "rYearly": "Yearly", "rCategory": "Category", "rConfirm": "Confirm transaction", "rSkip": "Skip", "rPause": "Pause", "rResume": "Resume", "rDelete": "Delete rule? Posted transactions remain.", "rInvalid": "Check details or date", "rBlock": "Delete rules for this account first", "rExplain": "Scheduled payments do not affect balances until confirmed. Confirm actual transactions only.", "rEmpty": "No recurring payments", "rDue": "Awaiting confirmation", "rPaused": "Paused", "rForecast": "Forecast for next calendar month", "rCalendar": "Next 30 days calendar", "rMore": "First 100 occurrences shown", "rArchived": "Account archived", "rIncome": "Income", "rExpense": "Expense", "rEstimate": "Estimate at current exchange rates"});
 Object.assign(T.pl,{"recurring": "Płatności cykliczne", "rNew": "Nowa płatność", "rEdit": "Edytuj płatność", "rName": "Nazwa", "rAccount": "Konto", "rType": "Typ", "rAmount": "Kwota (waluta konta)", "rNext": "Następna data", "rFreq": "Częstotliwość", "rDaily": "Codziennie", "rWeekly": "Co tydzień", "rMonthly": "Co miesiąc", "rYearly": "Co rok", "rCategory": "Kategoria", "rConfirm": "Potwierdź operację", "rSkip": "Pomiń", "rPause": "Wstrzymaj", "rResume": "Wznów", "rDelete": "Usunąć regułę? Zapisane operacje pozostaną.", "rInvalid": "Sprawdź dane lub datę", "rBlock": "Najpierw usuń reguły tego konta", "rExplain": "Planowane płatności nie zmieniają salda do potwierdzenia. Potwierdzaj tylko faktyczne operacje.", "rEmpty": "Brak płatności cyklicznych", "rDue": "Oczekuje na potwierdzenie", "rPaused": "Wstrzymano", "rForecast": "Prognoza na następny miesiąc kalendarzowy", "rCalendar": "Kalendarz na kolejne 30 dni", "rMore": "Pierwsze 100 operacji", "rArchived": "Konto zarchiwizowane", "rIncome": "Przychód", "rExpense": "Wydatek", "rEstimate": "Szacunek według aktualnego kursu"});
-const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.4.1',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
+const K='budget-v1',KS='rb-set',VER=8,APP_VER='2.5.0',DEF={USD:45.035,EUR:48.9118,PLN:11.0231,GBP:58.36};
 let ST={theme:'auto',lang:'uk',dc:'auto'};
 let D={v:VER,recurring:[],budgets:[],goals:[],quarantine:[],tx:[],bals:[],act:0,view:'all',cur:'UAH',meta:{created:new Date().toISOString(),lastExport:'',snapDay:'',snooze:''},rates:Object.assign({},DEF),rt:{src:'snap',ts:'2026-12-08'}};
 let tab='home',ym=tod().slice(0,7),ft='out',ask=null,askb=null,askR=false,M=null,editId=null,editG=null,rerr=0,busy=false,tt,saveFail=false,lastSig='',lastAt=0,dropped=0;
@@ -186,9 +186,15 @@ if(dropped)setTimeout(()=>toast(t('dropped',dropped)),600);
 const dcur=()=>CUR[ST.dc]?ST.dc:B().cur;
 const bn=b=>b.dn?t('def'):b.name;
 const B=()=>D.bals.find(b=>b.id===D.act)||D.bals[0];
-const fm=(c,cu)=>(c/100).toLocaleString(LOC[ST.lang],{minimumFractionDigits:2,maximumFractionDigits:2})+' '+CUR[cu];
-const fr=(n,cu)=>n.toLocaleString(LOC[ST.lang],{maximumFractionDigits:n<1?6:4})+' '+CUR[cu];
-const pf=n=>n.toLocaleString(LOC[ST.lang],{maximumFractionDigits:1})+'%';
+const numberFormats=new Map();
+function numeric(value,min,max){
+  const key=ST.lang+'-'+min+'-'+max;
+  if(!numberFormats.has(key))numberFormats.set(key,new Intl.NumberFormat(LOC[ST.lang],{minimumFractionDigits:min,maximumFractionDigits:max}));
+  return numberFormats.get(key).format(value);
+}
+const fm=(c,cu)=>numeric(c/100,2,2)+' '+CUR[cu];
+const fr=(n,cu)=>numeric(n,0,n<1?6:4)+' '+CUR[cu];
+const pf=n=>numeric(n,0,1)+'%';
 const sg=n=>(n>0?'+':n<0?'−':'')+'';
 const cn=k=>t('c_'+k);
 const isTr=x=>x.type==='tin'||x.type==='tout';
@@ -552,6 +558,9 @@ function tabTbl(b){
   else h+=tbl(list,true,dc,esc(bn(b))+' · '+CUR[dc],H.open,base,b);
   return h+planned;
 }
+Object.assign(T.uk,{"terms": "Умови використання", "snapDownload": "Завантажити щоденну копію"});
+Object.assign(T.en,{"terms": "Terms of use", "snapDownload": "Download daily backup"});
+Object.assign(T.pl,{"terms": "Warunki korzystania", "snapDownload": "Pobierz dzienną kopię"});
 function tabSet(){
   const m=D.meta,last=m.lastExport?t('bkLast',fmtD(m.lastExport.slice(0,10))):t('bkNever');
   const kb=Math.round(stoBytes()/1024),pc=Math.min(100,Math.round(kb*1024/5242880*100));
@@ -559,11 +568,11 @@ function tabSet(){
   return `<div class="sgrid"><div class="card"><h3>${t('theme')}</h3>${segS(seg([['auto',t('tA')],['light',t('tL')],['dark',t('tD')]],ST.theme,'theme'))}</div>
   <div class="card"><h3>${t('lang')}</h3>${segS(seg([['uk','Українська'],['en','English'],['pl','Polski']],ST.lang,'lang'))}</div>
   <div class="card"><h3>${t('dcur')}</h3><div class="lbl">${t('dcn')}</div>${segS(seg([['auto','Auto'],...CK.map(c=>[c,CUR[c]])],ST.dc,'dc'))}</div>
-  <div class="card"><h3>${t('bkT')}</h3><div class="lbl">${t('bkNote')}</div><div class="lbl" style="margin-top:6px"><b>${last}</b></div><button class="sec" data-a="bkpfile">${t('bkDl')}</button>${canShare?`<button class="sec" data-a="bkpshare">${t('bkShare')}</button>`:''}<button class="sec" data-a="bkpcopy">${t('bkCopy')}</button></div>
+  <div class="card"><h3>${t('bkT')}</h3><div class="lbl">${t('bkNote')}</div><div class="lbl" style="margin-top:6px"><b>${last}</b></div><button class="sec" data-a="bkpfile">${t('bkDl')}</button>${sn?`<button class="sec" data-a="snapdownload">${t('snapDownload')} · ${sn}</button>`:''}${canShare?`<button class="sec" data-a="bkpshare">${t('bkShare')}</button>`:''}<button class="sec" data-a="bkpcopy">${t('bkCopy')}</button></div>
   <div class="card"><h3>${t('csvT')}</h3><div class="lbl">${t('csvNote')}</div><button class="sec" data-a="csvall">${t('csvAll')}</button><button class="sec" data-a="csvflt">${t('csvFlt')}</button></div>
   <div class="card"><h3>${t('impT')}</h3>${impCard()}</div>
   ${(sn||pr)?`<div class="card"><h3>${t('rstT')}</h3>${sn?`<button class="sec${askRs==='snap'?' dng':''}" data-a="rstsnap">${askRs==='snap'?t('impSure'):t('rstSnap',sn)}</button>`:''}${pr?`<button class="sec${askRs==='pre'?' dng':''}" data-a="rstpre">${askRs==='pre'?t('impSure'):t('rstPre',pr)}</button>`:''}</div>`:''}
-  <div class="card"><h3>${t('stoT')}</h3><div class="lbl">${t('stoUse',kb,pc,D.tx.length)}</div><div class="lbl">${t('stoPers','<b id="pst">…</b>')}</div><div class="lbl" style="margin-top:8px">${t('ver',APP_VER,VER)}</div><button class="sec" data-a="checkupdate">${t('checkUpdate')}</button><a href="update-rc3.html" style="display:block;margin-top:12px">${t('updateRepair')}</a><a href="privacy.html#${ST.lang}" style="display:block;margin-top:12px;color:var(--acc)">${t('privacySupport')}</a></div>
+  <div class="card"><h3>${t('stoT')}</h3><div class="lbl">${t('stoUse',kb,pc,D.tx.length)}</div><div class="lbl">${t('stoPers','<b id="pst">…</b>')}</div><div class="lbl" style="margin-top:8px">${t('ver',APP_VER,VER)}</div><button class="sec" data-a="checkupdate">${t('checkUpdate')}</button><a href="update-rc3.html" style="display:block;margin-top:12px">${t('updateRepair')}</a><a href="privacy.html#${ST.lang}" style="display:block;margin-top:12px;color:var(--acc)">${t('privacySupport')}</a><a href="privacy.html#terms-${ST.lang}" style="display:block;margin-top:12px;color:var(--acc)">${t('terms')}</a></div>
   <div class="card"><h3>${t('dgT')}</h3><button class="sec dng" data-a="delall">${askDel?t('delSure'):t('delAll')}</button></div></div>`;
 }
 /* ---- резервне копіювання, CSV, імпорт ---- */
@@ -635,7 +644,7 @@ function impCard(){
     if(r.err)res=`<div class="lbl out" style="margin-top:8px">✕ ${t('e'+r.err)}</div>`;
     else{const i=r.info;res=`<div class="lbl in" style="margin-top:8px">✓ ${t('impOk',i.acc,i.tx)}</div>${i.from?`<div class="lbl">${t('impPer',fmtD(i.from),fmtD(i.to))}</div>`:''}${i.drop?`<div class="lbl out">${t('impDrop',i.drop)}</div>`:''}${r.warn.includes('legacy')?`<div class="lbl">${t('impLeg')}</div>`:''}<button class="sec${askR?' dng':''}" data-a="imapply">${askR?t('impSure'):t('impApply')}</button>`}
   }
-  return `<label for="ifile">${t('impPick')}</label><input id="ifile" type="file" accept=".json,application/json,text/plain"><textarea id="rs" rows="3" style="margin-top:8px" placeholder="${esc(t('rstPh'))}">${esc(impText)}</textarea><button class="sec" data-a="imcheck">${t('impChk')}</button>${res}`;
+  return `<label for="ifile">${t('impPick')}</label><input id="ifile" type="file" accept=".json,application/json,text/plain"><textarea aria-label="${esc(t('rstPh'))}" id="rs" rows="3" style="margin-top:8px" placeholder="${esc(t('rstPh'))}">${esc(impText)}</textarea><button class="sec" data-a="imcheck">${t('impChk')}</button>${res}`;
 }
 function renderLock(){
   document.documentElement.lang=ST.lang;
@@ -1088,6 +1097,17 @@ document.addEventListener('click',e=>{
   else if(a==='qexport'){
     const data={...D,tx:D.tx.concat(D.quarantine.map(z=>z.record)),quarantine:[]};
     if(dl('r-budget-repair-'+tod()+'.json','application/json',JSON.stringify(data,null,2)))toast(t('quarantineHelp'));else toast(t('bkFail'));
+  }
+  else if(a==='snapdownload'){
+    try{
+      const {day,data}=JSON.parse(localStorage.getItem(K+'-snap'));
+      if(!validDate(day)||!parseBackup(data).ok)throw Error();
+      const saved=JSON.parse(data);
+      const backup=JSON.stringify({format:'r-budget-backup',schema:saved.v||VER,app:APP_VER,exported:new Date().toISOString(),sum:hash53(JSON.stringify(saved)),data:saved});
+      if(!dl('r-budget-snapshot-'+day+'.json','application/json',backup))throw Error();
+      toast(t('bkDone'));
+    }catch{toast(t('bkFail'))}
+    return;
   }
   else if(a==='bkpfile'){
     const ok1=dl('r-budget-backup-'+tod()+'.json','application/json',makeBackup());

@@ -14,14 +14,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=2.4.1">
-<script src="theme.js?v=2.4.1"></script>
+<link rel="stylesheet" href="style.css?v=2.5.0">
+<script src="theme.js?v=2.5.0"></script>
 </head>
 <body>
-<div id="app"></div>
+<main id="app" tabindex="-1"></main>
 <nav id="nav"></nav>
 <div id="modal"></div>
-<div id="toast"></div>
-<script src="app.js?v=2.4.1"></script>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="welcome" aria-labelledby="welcomeTitle"></dialog>
+<script src="welcome.js?v=2.5.0" data-app="app.js?v=2.5.0"></script>
 </body>
 </html>
