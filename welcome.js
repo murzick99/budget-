@@ -1,17 +1,18 @@
 // Only load the finance module (including exchange-rate requests) after acceptance.
 (()=>{
-  const src=document.currentScript.dataset.app, key='rb-legal', revision='2026-12-23';
+  const src=document.currentScript.dataset.app, key='rb-legal', revision='3-beta-1';
   const dialog=document.querySelector('#welcome');
   const copy={
-    uk:['Перед початком','Записи зберігаються на цьому пристрої. Для оновлення курсів застосунок звертається до зовнішніх сервісів.','Умови використання','Політика конфіденційності','Приймаю умови використання та підтверджую, що ознайомився(-лася) з політикою конфіденційності.','Продовжити','Не зараз','Можна закрити вкладку або повернутися до умов.','Повернутися','Не вдалося зберегти вибір. Перевір доступ до сховища браузера.','Не вдалося завантажити застосунок. Онови сторінку.'],
-    en:['Before you start','Your records stay on this device. The app contacts external services to update exchange rates.','Terms of use','Privacy policy','I accept the terms of use and acknowledge that I have read the privacy policy.','Continue','Not now','You can close this tab or return to the terms.','Go back','Could not save your choice. Check browser storage permissions.','Could not load the app. Refresh this page.'],
-    pl:['Zanim zaczniesz','Dane pozostają na tym urządzeniu. Aplikacja pobiera kursy walut z zewnętrznych serwisów.','Warunki korzystania','Polityka prywatności','Akceptuję warunki korzystania i potwierdzam zapoznanie się z polityką prywatności.','Kontynuuj','Nie teraz','Możesz zamknąć kartę lub wrócić do warunków.','Wróć','Nie udało się zapisać wyboru. Sprawdź ustawienia pamięci przeglądarki.','Nie udało się uruchomić aplikacji. Odśwież stronę.']
+    uk:['Перед початком','Бета-версія для тестових записів. Бюджет зберігається на пристрої. Якщо відкрити хмарний профіль, його дані синхронізуватимуться через Supabase. Для оновлення курсів застосунок звертається до зовнішніх сервісів.','Умови використання','Політика конфіденційності','Приймаю умови використання та підтверджую, що ознайомився(-лася) з політикою конфіденційності.','Продовжити','Не зараз','Можна закрити вкладку або повернутися до умов.','Повернутися','Не вдалося зберегти вибір. Перевір доступ до сховища браузера.','Не вдалося завантажити застосунок. Онови сторінку.'],
+    en:['Before you start','Beta for test records only. Budgets are saved on this device. Opening a cloud profile syncs its data via Supabase. The app contacts external services to update exchange rates.','Terms of use','Privacy policy','I accept the terms of use and acknowledge that I have read the privacy policy.','Continue','Not now','You can close this tab or return to the terms.','Go back','Could not save your choice. Check browser storage permissions.','Could not load the app. Refresh this page.'],
+    pl:['Zanim zaczniesz','Wersja beta do testów. Budżet jest zapisany na urządzeniu. Otwarcie profilu w chmurze włącza synchronizację jego danych przez Supabase. Aplikacja pobiera kursy walut z zewnętrznych serwisów.','Warunki korzystania','Polityka prywatności','Akceptuję warunki korzystania i potwierdzam zapoznanie się z polityką prywatności.','Kontynuuj','Nie teraz','Możesz zamknąć kartę lub wrócić do warunków.','Wróć','Nie udało się zapisać wyboru. Sprawdź ustawienia pamięci przeglądarki.','Nie udało się uruchomić aplikacji. Odśwież stronę.']
   };
   let lang=navigator.language.slice(0,2),accepted=false;
   try{lang=JSON.parse(localStorage.getItem('rb-set'))?.lang||lang}catch{}
   if(!Object.hasOwn(copy,lang))lang='uk';
   try{accepted=JSON.parse(localStorage.getItem(key))?.revision===revision}catch{}
-  function start(){
+  async function start(){
+    await window.rbInit();
     if(dialog.open)dialog.close();
     const js=document.createElement('script');
     js.src=src;

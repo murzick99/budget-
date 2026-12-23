@@ -263,3 +263,10 @@ textarea{resize:vertical}
 :where(button,a,select,input,textarea,[role=button]):focus-visible{outline:3px solid var(--acc)!important;outline-offset:3px}
 #app:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#cloud{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(420px,92vw);max-height:88dvh;overflow:auto;box-shadow:var(--sh)}
+#cloud::backdrop{background:rgba(10,25,20,.55)}
+#cloud h2{margin:0 0 12px;font-size:1.35rem}
+#cloud label{display:block;color:inherit;margin-top:12px}
+#cloud input,#cloud button{width:100%;min-height:44px;margin-top:8px}
+#cloud [role=alert]{color:var(--out);margin-top:8px}
+#rbstatus{overflow-wrap:anywhere}

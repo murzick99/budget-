@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://bank.gov.ua; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://bank.gov.ua https://czbwiwyhaqlbkvjptmas.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>R Budget</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,8 +14,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=2.5.0">
-<script src="theme.js?v=2.5.0"></script>
+<link rel="stylesheet" href="style.css?v=3.0.0-beta.2">
+<script src="theme.js?v=3.0.0-beta.2"></script>
 </head>
 <body>
 <main id="app" tabindex="-1"></main>
@@ -23,6 +23,9 @@
 <div id="modal"></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <dialog id="welcome" aria-labelledby="welcomeTitle"></dialog>
-<script src="welcome.js?v=2.5.0" data-app="app.js?v=2.5.0"></script>
+<dialog id="cloud" aria-labelledby="cloudTitle"></dialog>
+<script src="auth-sdk.js?v=3.0.0-beta.2"></script>
+<script src="cloud.js?v=3.0.0-beta.2"></script>
+<script src="welcome.js?v=3.0.0-beta.2" data-app="app.js?v=3.0.0-beta.2"></script>
 </body>
 </html>
